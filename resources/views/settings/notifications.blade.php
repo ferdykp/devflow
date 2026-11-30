@@ -2,7 +2,7 @@
 @section('title', 'Notifikasi')
 @section('page-heading', 'Pusat notifikasi')
 @section('content')
-<x-ui.page-heading title="Pusat notifikasi." description="Pembaruan komentar tugas, scope, dan Change Request untuk proyek yang kamu ikuti."><a href="{{ route('settings.index') }}" class="text-sm font-medium text-blue-700">Atur pengingat</a></x-ui.page-heading>
+<x-ui.page-heading title="Pusat notifikasi." description="Pengingat commit harian dan pembaruan proyek yang kamu ikuti."><a href="{{ route('settings.index') }}" class="text-sm font-medium text-blue-700">Atur pengingat</a></x-ui.page-heading>
 
 <x-ui.panel>
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -29,7 +29,7 @@
         <div class="border-t border-zinc-100 py-10 text-center">
             <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-zinc-100 text-xl text-zinc-500"><i class="fa-regular fa-bell-slash" aria-hidden="true"></i></span>
             <h2 class="mt-4 font-semibold">Belum ada notifikasi</h2>
-            <p class="mt-1 text-sm leading-6 text-zinc-500">Pembaruan proyek baru akan muncul di sini. Pengingat tugas dan rutinitas terjadwal belum dikirim otomatis.</p>
+            <p class="mt-1 text-sm leading-6 text-zinc-500">Pengingat commit dan pembaruan proyek akan muncul di sini.</p>
             <a href="{{ route('projects.index') }}" class="mt-4 inline-flex min-h-10 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white">Buka proyek</a>
         </div>
     @endforelse

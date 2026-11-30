@@ -112,6 +112,7 @@ class UserSettingsController extends Controller
     public function updateNotifications(Request $request): RedirectResponse
     {
         $data = $request->validate([
+            'daily_commit_reminder' => ['nullable', 'boolean'],
             'task_reminders' => ['nullable', 'boolean'],
             'routine_reminders' => ['nullable', 'boolean'],
             'learning_reminders' => ['nullable', 'boolean'],
@@ -121,6 +122,7 @@ class UserSettingsController extends Controller
         ]);
         $preferences = $request->user()->preferences ?? [];
         $preferences['notifications'] = [
+            'daily_commit_reminder' => (bool) ($data['daily_commit_reminder'] ?? false),
             'task_reminders' => (bool) ($data['task_reminders'] ?? false),
             'routine_reminders' => (bool) ($data['routine_reminders'] ?? false),
             'learning_reminders' => (bool) ($data['learning_reminders'] ?? false),
