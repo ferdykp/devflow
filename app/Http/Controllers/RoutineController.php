@@ -86,6 +86,14 @@ class RoutineController extends Controller
         return back()->with('success', 'Status rutinitas diperbarui.');
     }
 
+    public function destroy(Request $request, int $routine): RedirectResponse
+    {
+        $routineModel = $request->user()->routines()->findOrFail($routine);
+        $routineModel->delete();
+
+        return redirect()->route('routines.index')->with('success', 'Rutinitas dan riwayat check-in dihapus.');
+    }
+
     public function checkIn(Request $request, int $routine): RedirectResponse|JsonResponse
     {
         $routineModel = $request->user()->routines()->findOrFail($routine);

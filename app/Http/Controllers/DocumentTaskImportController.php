@@ -135,4 +135,15 @@ class DocumentTaskImportController extends Controller
 
         return redirect()->route('task-imports.show', [$project, $import])->with('success', 'Tugas terpilih berhasil dibuat.');
     }
+
+    public function destroy(int $project, int $import): RedirectResponse
+    {
+        $projectModel = ProjectAccess::find($project);
+        $importModel = $projectModel->taskImports()->findOrFail($import);
+        abort_if($importModel->committed_at !== null, 422, 'Draf yang sudah menjadi tugas tidak dapat dihapus.');
+        $importModel->delete();
+
+        return redirect()->route('projects.show', ['project' => $projectModel, 'section' => 'prd'])
+            ->with('success', 'Draf tugas dihapus.');
+    }
 }

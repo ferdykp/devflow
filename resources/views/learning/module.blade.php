@@ -6,6 +6,10 @@
     <x-ui.button :href="route('learning.paths.show', $path)" variant="secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Kembali ke topik</x-ui.button>
     <x-ui.button :href="route('learning.modules.edit', [$path, $module])" variant="secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Ubah modul</x-ui.button>
     <x-ui.button :href="route('learning.materials.create', [$path, $module])"><i class="fa-solid fa-plus" aria-hidden="true"></i>Catat materi</x-ui.button>
+    <form method="POST" action="{{ route('learning.modules.destroy', [$path, $module]) }}" data-confirm="Hapus modul ini beserta seluruh materi dan lampirannya?">
+        @csrf @method('DELETE')
+        <x-ui.button variant="danger"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus modul</x-ui.button>
+    </form>
 </x-ui.page-heading>
 
 <x-ui.panel>

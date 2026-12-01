@@ -21,4 +21,20 @@ class WorkspaceController extends Controller
         return redirect()->route('projects.create', ['workspace' => $workspace->id])
             ->with('success', 'Ruang kerja berhasil dibuat. Tambahkan proyek pertamamu.');
     }
+
+    public function update(Request $request, int $workspace): RedirectResponse
+    {
+        $workspaceModel = $request->user()->workspaces()->findOrFail($workspace);
+        $workspaceModel->update($request->validate(['name' => ['required', 'string', 'max:100']]));
+
+        return redirect()->route('workspaces.members.show', $workspaceModel)->with('success', 'Nama ruang kerja diperbarui.');
+    }
+
+    public function destroy(Request $request, int $workspace): RedirectResponse
+    {
+        $workspaceModel = $request->user()->workspaces()->findOrFail($workspace);
+        $workspaceModel->delete();
+
+        return redirect()->route('projects.index')->with('success', 'Ruang kerja dan seluruh proyek di dalamnya dihapus.');
+    }
 }

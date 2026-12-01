@@ -19,6 +19,23 @@ class ProjectExtrasController extends Controller
         return back()->with('success', 'Catatan berhasil disimpan.');
     }
 
+    public function updateNote(Request $r, int $project, int $note): RedirectResponse
+    {
+        $p = ProjectAccess::find($project);
+        $noteModel = $p->notes()->where('user_id', $r->user()->id)->findOrFail($note);
+        $noteModel->update($r->validate(['title' => ['required', 'string', 'max:180'], 'content' => ['nullable', 'string', 'max:15000']]));
+
+        return back()->with('success', 'Catatan proyek diperbarui.');
+    }
+
+    public function destroyNote(Request $r, int $project, int $note): RedirectResponse
+    {
+        $p = ProjectAccess::find($project);
+        $p->notes()->where('user_id', $r->user()->id)->findOrFail($note)->delete();
+
+        return back()->with('success', 'Catatan proyek dihapus.');
+    }
+
     public function milestone(Request $r, int $project)
     {
         $p = ProjectAccess::find($project);
@@ -27,12 +44,52 @@ class ProjectExtrasController extends Controller
         return back()->with('success', 'Tahapan berhasil dibuat.');
     }
 
+    public function updateMilestone(Request $r, int $project, int $milestone): RedirectResponse
+    {
+        $p = ProjectAccess::find($project);
+        $p->milestones()->findOrFail($milestone)->update($r->validate([
+            'title' => ['required', 'string', 'max:180'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'due_date' => ['nullable', 'date'],
+        ]));
+
+        return back()->with('success', 'Tahapan diperbarui.');
+    }
+
+    public function destroyMilestone(int $project, int $milestone): RedirectResponse
+    {
+        $p = ProjectAccess::find($project);
+        $p->milestones()->findOrFail($milestone)->delete();
+
+        return back()->with('success', 'Tahapan dihapus. Tugas terkait tetap ada tanpa tahapan.');
+    }
+
     public function backlog(Request $r, int $project)
     {
         $p = ProjectAccess::find($project);
         $p->backlogItems()->create($r->validate(['title' => ['required', 'string', 'max:180'], 'description' => ['nullable', 'string', 'max:3000'], 'bucket' => ['required', Rule::in(['future', 'research', 'someday'])]]) + ['source' => 'manual']);
 
         return back()->with('success', 'Ide berhasil disimpan untuk nanti.');
+    }
+
+    public function updateBacklog(Request $r, int $project, int $item): RedirectResponse
+    {
+        $p = ProjectAccess::find($project);
+        $p->backlogItems()->findOrFail($item)->update($r->validate([
+            'title' => ['required', 'string', 'max:180'],
+            'description' => ['nullable', 'string', 'max:3000'],
+            'bucket' => ['required', Rule::in(['future', 'research', 'someday'])],
+        ]));
+
+        return back()->with('success', 'Ide diperbarui.');
+    }
+
+    public function destroyBacklog(int $project, int $item): RedirectResponse
+    {
+        $p = ProjectAccess::find($project);
+        $p->backlogItems()->findOrFail($item)->delete();
+
+        return back()->with('success', 'Ide dihapus dari antrean.');
     }
 
     public function baseline(Request $r, int $project): RedirectResponse

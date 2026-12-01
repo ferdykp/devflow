@@ -7,6 +7,10 @@
     <button type="button" data-create-open="routine-edit" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">
         <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Edit rutinitas
     </button>
+    <form method="POST" action="{{ route('routines.destroy', $routine) }}" data-confirm="Hapus rutinitas ini beserta seluruh riwayat check-in?">
+        @csrf @method('DELETE')
+        <x-ui.button variant="danger"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus rutinitas</x-ui.button>
+    </form>
 </x-ui.page-heading>
 
 <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.75fr)]">

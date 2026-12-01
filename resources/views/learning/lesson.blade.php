@@ -5,6 +5,10 @@
 <x-ui.page-heading eyebrow="{{ $lesson->module->path->title }} · {{ $lesson->module->title }}" :title="$lesson->title" description="Catatan materi pembelajaran.">
     <x-ui.button :href="route('learning.modules.show', [$lesson->module->path, $lesson->module])" variant="secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Kembali ke modul</x-ui.button>
     <x-ui.button :href="route('learning.materials.edit', $lesson)"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Ubah catatan</x-ui.button>
+    <form method="POST" action="{{ route('learning.lessons.destroy', [$lesson->module->path, $lesson]) }}" data-confirm="Hapus materi ini beserta semua lampirannya?">
+        @csrf @method('DELETE')
+        <x-ui.button variant="danger"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus materi</x-ui.button>
+    </form>
 </x-ui.page-heading>
 
 <div class="grid min-h-[max(30rem,calc(100svh-20rem))] grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,0.34fr)]">
@@ -40,7 +44,13 @@
         </form>
         <ul class="mt-4 grid gap-2">
             @forelse($lesson->materials as $material)
-                <li><a href="{{ route('learning.materials.download', $material) }}" class="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-[var(--df-edge)] bg-[var(--df-paper)] px-3 py-2 text-sm text-[var(--df-ink)] transition hover:border-[var(--df-action)] hover:bg-[var(--df-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)]"><span class="flex min-w-0 items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span><span class="min-w-0"><span class="block break-words font-medium group-hover:text-[var(--df-action)]">{{ $material->original_name }}</span><span class="mt-0.5 block text-xs text-[var(--df-muted)]">{{ number_format($material->file_size / 1024, 0) }} KB</span></span></span><i class="fa-solid fa-download shrink-0 text-xs text-[var(--df-muted)] group-hover:text-[var(--df-action)]" aria-hidden="true"></i></a></li>
+                <li class="flex items-center gap-2 rounded-xl border border-[var(--df-edge)] bg-[var(--df-paper)] p-2">
+                    <a href="{{ route('learning.materials.download', $material) }}" class="group flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg px-1 text-sm text-[var(--df-ink)] transition hover:bg-[var(--df-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)]"><span class="flex min-w-0 items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span><span class="min-w-0"><span class="block break-words font-medium group-hover:text-[var(--df-action)]">{{ $material->original_name }}</span><span class="mt-0.5 block text-xs text-[var(--df-muted)]">{{ number_format($material->file_size / 1024, 0) }} KB</span></span></span><i class="fa-solid fa-download shrink-0 text-xs text-[var(--df-muted)] group-hover:text-[var(--df-action)]" aria-hidden="true"></i></a>
+                    <form method="POST" action="{{ route('learning.materials.destroy', $material) }}" data-confirm="Hapus lampiran {{ $material->original_name }}?">
+                        @csrf @method('DELETE')
+                        <x-ui.button variant="danger" class="min-h-10 px-3" aria-label="Hapus lampiran {{ $material->original_name }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></x-ui.button>
+                    </form>
+                </li>
             @empty
                 <li class="rounded-xl border border-dashed border-[var(--df-edge)] px-4 py-5 text-center text-sm text-[var(--df-muted)]">Belum ada lampiran.</li>
             @endforelse

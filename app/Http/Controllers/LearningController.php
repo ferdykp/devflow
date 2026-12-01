@@ -7,6 +7,7 @@ use App\Models\LearningMaterial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -53,6 +54,19 @@ class LearningController extends Controller
         return redirect()->route('learning.paths.show', $pathModel)->with('success', 'Topik pembelajaran diperbarui.');
     }
 
+    public function destroyPath(Request $request, int $path): RedirectResponse
+    {
+        $pathModel = $request->user()->learningPaths()->with('modules.lessons.materials')->findOrFail($path);
+        $storagePaths = $pathModel->modules->flatMap(fn ($module) => $module->lessons)
+            ->flatMap(fn ($lesson) => $lesson->materials)
+            ->pluck('storage_path');
+
+        DB::transaction(fn () => $pathModel->delete());
+        Storage::disk('local')->delete($storagePaths->all());
+
+        return redirect()->route('learning.index')->with('success', 'Topik dan seluruh isi pembelajarannya dihapus.');
+    }
+
     public function createModule(Request $request, int $path): View
     {
         $pathModel = $request->user()->learningPaths()->findOrFail($path);
@@ -84,6 +98,18 @@ class LearningController extends Controller
         $moduleModel->update($request->validate(['title' => ['required', 'string', 'max:200']]));
 
         return redirect()->route('learning.modules.show', [$pathModel, $moduleModel])->with('success', 'Modul diperbarui.');
+    }
+
+    public function destroyModule(Request $request, int $path, int $module): RedirectResponse
+    {
+        $pathModel = $request->user()->learningPaths()->findOrFail($path);
+        $moduleModel = $pathModel->modules()->with('lessons.materials')->findOrFail($module);
+        $storagePaths = $moduleModel->lessons->flatMap(fn ($lesson) => $lesson->materials)->pluck('storage_path');
+
+        DB::transaction(fn () => $moduleModel->delete());
+        Storage::disk('local')->delete($storagePaths->all());
+
+        return redirect()->route('learning.paths.show', $pathModel)->with('success', 'Modul dan seluruh materinya dihapus.');
     }
 
     public function createLesson(Request $request, int $path, int $module): View
@@ -139,6 +165,21 @@ class LearningController extends Controller
         return redirect()->route('learning.materials.show', $lessonModel)->with('success', 'Catatan materi diperbarui.');
     }
 
+    public function destroyLesson(Request $request, int $path, int $lesson): RedirectResponse
+    {
+        $pathModel = $request->user()->learningPaths()->findOrFail($path);
+        $lessonModel = LearningLesson::query()->whereKey($lesson)
+            ->whereHas('module', fn ($module) => $module->where('learning_path_id', $pathModel->id))
+            ->with('materials')->firstOrFail();
+        $storagePaths = $lessonModel->materials->pluck('storage_path');
+        $moduleId = $lessonModel->learning_module_id;
+
+        DB::transaction(fn () => $lessonModel->delete());
+        Storage::disk('local')->delete($storagePaths->all());
+
+        return redirect()->route('learning.modules.show', [$pathModel, $moduleId])->with('success', 'Materi dan lampirannya dihapus.');
+    }
+
     public function storeMaterial(Request $request, int $path, int $lesson): RedirectResponse
     {
         $pathModel = $request->user()->learningPaths()->findOrFail($path);
@@ -158,6 +199,20 @@ class LearningController extends Controller
         abort_unless(Storage::disk('local')->exists($materialModel->storage_path), 404);
 
         return Storage::disk('local')->download($materialModel->storage_path, $materialModel->original_name);
+    }
+
+    public function destroyMaterial(Request $request, int $material): RedirectResponse
+    {
+        $materialModel = LearningMaterial::query()->where('owner_id', $request->user()->id)
+            ->whereHas('lesson.module.path', fn ($path) => $path->where('owner_id', $request->user()->id))
+            ->findOrFail($material);
+        $lessonId = $materialModel->learning_lesson_id;
+        $storagePath = $materialModel->storage_path;
+
+        DB::transaction(fn () => $materialModel->delete());
+        Storage::disk('local')->delete($storagePath);
+
+        return redirect()->route('learning.materials.show', $lessonId)->with('success', 'Lampiran dihapus.');
     }
 
     private function storeUploadedMaterial(Request $request, LearningLesson $lesson, ?UploadedFile $file): void

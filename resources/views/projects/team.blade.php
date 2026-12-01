@@ -22,6 +22,18 @@
     @if($workspace->user_id === auth()->id())
         <div class="min-w-0 space-y-6">
             <x-ui.panel>
+                <h2 class="text-lg font-semibold">Pengaturan ruang kerja</h2>
+                <form action="{{ route('workspaces.update', $workspace) }}" method="POST" class="mt-4 flex flex-wrap items-end gap-3">
+                    @csrf @method('PATCH')
+                    <div class="min-w-64 flex-1"><x-ui.field name="name" label="Nama ruang kerja" :value="$workspace->name" required maxlength="100" /></div>
+                    <x-ui.button>Simpan nama</x-ui.button>
+                </form>
+                <form action="{{ route('workspaces.destroy', $workspace) }}" method="POST" class="mt-5 border-t border-zinc-100 pt-4" data-confirm="Hapus ruang kerja ini beserta seluruh proyek, tugas, catatan, dan riwayat di dalamnya? Tindakan ini tidak dapat dibatalkan.">
+                    @csrf @method('DELETE')
+                    <x-ui.button variant="danger"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus ruang kerja</x-ui.button>
+                </form>
+            </x-ui.panel>
+            <x-ui.panel>
                 <h2 class="text-lg font-semibold">Undang anggota</h2>
                 <p class="mt-2 text-sm leading-6 text-zinc-500">Buat tautan untuk satu alamat email. Calon anggota perlu masuk atau mendaftar dengan email tersebut. Berlaku tujuh hari.</p>
                 <form action="{{ route('workspaces.invitations.store', $workspace) }}" method="POST" class="mt-5 space-y-4">@csrf

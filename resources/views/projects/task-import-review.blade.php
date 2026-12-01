@@ -5,6 +5,12 @@
 @include('projects._workspace_navigation', ['section' => 'prd'])
 <x-ui.page-heading :title="$import->committed_at ? 'Tugas berhasil dibuat' : 'Tinjau draf tugas'" :description="($import->version?->document?->title ?? 'Dokumen') . ' · ' . count($import->draft_tasks) . ' draf'">
     <x-ui.button :href="route('projects.show', ['project' => $project, 'section' => 'tasks', 'view' => 'list'])" variant="secondary">Buka tugas</x-ui.button>
+    @unless($import->committed_at)
+        <form method="POST" action="{{ route('task-imports.destroy', [$project, $import]) }}" data-confirm="Hapus draf tugas ini? Dokumen sumber tidak ikut terhapus.">
+            @csrf @method('DELETE')
+            <x-ui.button variant="danger"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus draf</x-ui.button>
+        </form>
+    @endunless
 </x-ui.page-heading>
 @if($import->committed_at)
     <x-ui.panel><p class="text-sm leading-6 text-zinc-600">{{ $import->created_count }} tugas telah dibuat dari dokumen ini. Mengirim ulang konfirmasi tidak akan membuat tugas tambahan.</p><ul class="mt-4 divide-y divide-zinc-100">@foreach($tasks as $task)<li><a href="{{ route('tasks.show', [$project, $task]) }}" class="block break-words py-3 text-sm font-medium text-blue-700 hover:underline">{{ $task->title }}</a></li>@endforeach</ul><div class="mt-4">{{ $tasks->links() }}</div></x-ui.panel>
