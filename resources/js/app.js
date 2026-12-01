@@ -89,11 +89,31 @@ confirmation?.addEventListener('input', updateMatch);
 const createDialogs = [...document.querySelectorAll('[data-create-dialog]')];
 const openCreateDialog = (type) => {
   const dialog = createDialogs.find((candidate) => candidate.dataset.createType === type);
-  if (dialog && !dialog.open) dialog.showModal();
+  if (!dialog) return false;
+  if (!dialog.open) dialog.showModal();
+  return true;
 };
 document.querySelectorAll('[data-create-open]').forEach((button) => {
-  button.addEventListener('click', () => {
-    openCreateDialog(button.dataset.createOpen);
+  button.addEventListener('click', (event) => {
+    const dialog = createDialogs.find((candidate) => candidate.dataset.createType === button.dataset.createOpen);
+    if (openCreateDialog(button.dataset.createOpen)) event.preventDefault();
+
+    if (dialog && button.dataset.eventStart) {
+      const form = dialog.querySelector('form');
+      const startField = form?.elements.namedItem('starts_at');
+      const endField = form?.elements.namedItem('ends_at');
+      const [datePart, timePart] = button.dataset.eventStart.split('T');
+      const [year, month, day] = datePart.split('-').map(Number);
+      const [hour, minute] = timePart.split(':').map(Number);
+      const end = new Date(Date.UTC(year, month - 1, day, hour, minute + 60));
+      const pad = (value) => String(value).padStart(2, '0');
+
+      if (startField) startField.value = button.dataset.eventStart;
+      if (endField) {
+        endField.value = `${end.getUTCFullYear()}-${pad(end.getUTCMonth() + 1)}-${pad(end.getUTCDate())}T${pad(end.getUTCHours())}:${pad(end.getUTCMinutes())}`;
+      }
+    }
+
     if (!button.dataset.routineTemplate) return;
     const form = createDialogs.find((dialog) => dialog.dataset.createType === 'routine')?.querySelector('form');
     if (!form) return;

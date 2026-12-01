@@ -9,7 +9,7 @@
     <a href="{{ route('tasks.index') }}" class="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold {{ $taskActive ? 'text-[#651d32]' : 'text-zinc-500 hover:text-zinc-900' }}" @if($taskActive) aria-current="page" @endif>
         <i class="fa-solid fa-list-check text-[15px]" aria-hidden="true"></i><span>Tugas</span>
     </a>
-    <a href="{{ route('tasks.index', ['quick_add' => 'task']) }}" aria-label="Buat tugas baru" class="grid place-items-center">
+    <a href="{{ route('tasks.index', ['quick_add' => 'task']) }}" data-create-open="task" aria-label="Buat tugas baru" class="grid place-items-center">
         <span class="grid size-11 place-items-center rounded-2xl bg-[#651d32] text-lg text-white shadow-md shadow-[#651d32]/20 transition hover:-translate-y-0.5 hover:bg-[#501528]"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
     </a>
     <a href="{{ route('projects.index') }}" class="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold {{ $workspaceActive ? 'text-[#651d32]' : 'text-zinc-500 hover:text-zinc-900' }}" @if($workspaceActive) aria-current="page" @endif>

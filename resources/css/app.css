@@ -395,23 +395,29 @@ dialog[open]::backdrop { background-color: rgb(9 13 22 / 48%); backdrop-filter: 
 
 html[data-theme="dark"] [data-task-column="not_started"] {
     --df-column-accent: #a8c7fa;
-    --df-column-soft: #203146;
-    --df-column-border: #38516e;
+    --df-column-soft: #202b3a;
+    --df-column-border: #506e93;
 }
 
 html[data-theme="dark"] [data-task-column="in_progress"] {
     --df-column-accent: #f4ca75;
-    --df-column-soft: #382f1d;
-    --df-column-border: #61502c;
+    --df-column-soft: #382c1d;
+    --df-column-border: #87642e;
 }
 
 html[data-theme="dark"] [data-task-column="done"] {
     --df-column-accent: #8cd5a6;
-    --df-column-soft: #1e3428;
-    --df-column-border: #345940;
+    --df-column-soft: #1e3328;
+    --df-column-border: #477957;
 }
 
 [data-task-column] {
+    border-color: var(--df-column-border) !important;
+    border-top: 3px solid var(--df-column-accent) !important;
+    background-color: var(--df-column-soft) !important;
+}
+
+html[data-theme="dark"] [data-task-column] {
     border-color: var(--df-column-border) !important;
     border-top: 3px solid var(--df-column-accent) !important;
     background-color: var(--df-column-soft) !important;
@@ -434,4 +440,43 @@ html[data-theme="dark"] [data-task-column="done"] {
 [data-task-column].is-over {
     background-color: color-mix(in srgb, var(--df-column-soft) 78%, var(--df-column-accent)) !important;
     outline-color: var(--df-column-accent) !important;
+}
+
+/* Keep tinted semantic utilities paired with dark surfaces and readable accents. */
+html[data-theme="dark"] [class~="bg-emerald-50/70"],
+html[data-theme="dark"] [class~="bg-emerald-100"] {
+    background-color: #1f3b30 !important;
+}
+
+html[data-theme="dark"] [class~="hover:bg-emerald-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-emerald-100"]:hover {
+    background-color: #2b4a37 !important;
+}
+
+html[data-theme="dark"] [class~="bg-red-100"] {
+    background-color: #40262a !important;
+}
+
+html[data-theme="dark"] [class~="hover:bg-red-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-red-100"]:hover {
+    background-color: #523036 !important;
+}
+
+html[data-theme="dark"] [class~="bg-violet-50"] {
+    background-color: #332a45 !important;
+}
+
+html[data-theme="dark"] [class~="text-violet-700"],
+html[data-theme="dark"] [class~="text-violet-800"] {
+    color: #c4a5ff !important;
+}
+
+html[data-theme="dark"] [class~="border-emerald-200"],
+html[data-theme="dark"] [class~="border-emerald-300"] {
+    border-color: #345940 !important;
+}
+
+html[data-theme="dark"] [class~="border-red-200"],
+html[data-theme="dark"] [class~="border-red-300"] {
+    border-color: #68404a !important;
 }
