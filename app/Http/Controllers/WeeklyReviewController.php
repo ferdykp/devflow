@@ -26,16 +26,14 @@ class WeeklyReviewController extends Controller
             ->orWhereHas('project.workspace', fn ($workspace) => $workspace->accessibleTo($userId)));
         $completedTasks = (clone $tasksQuery)->whereBetween('completed_at', [$fromUtc, $toUtc])->with('project:id,name')->orderByDesc('completed_at')->get();
         $incompleteTasks = (clone $tasksQuery)->whereNot('status', 'done')->whereBetween('due_date', [$weekStart->toDateString(), $weekEnd->toDateString()])->with('project:id,name')->orderBy('due_date')->get();
-        $learningSessions = $request->user()->learningSessions()->whereBetween('occurred_on', [$weekStart->toDateString(), $weekEnd->toDateString()])->with(['path:id,title', 'lesson:id,title'])->latest('occurred_on')->get();
         $routines = $request->user()->routines()->with(['checkIns' => fn ($query) => $query->whereBetween('occurred_on', [$weekStart->toDateString(), $weekEnd->toDateString()])])->orderBy('title')->get();
-        $goals = $request->user()->personalGoals()->where('status', 'active')->with(['progressEntries' => fn ($query) => $query->whereBetween('recorded_on', [$weekStart->toDateString(), $weekEnd->toDateString()])->latest('recorded_on'), 'milestones'])->orderBy('target_date')->get();
         $events = $request->user()->calendarEvents()->where('status', 'planned')->where('starts_at', '<=', $toUtc)->with('exceptions')->get();
         $occurrences = $planner->occurrences($events, $weekStart, $weekEnd, $timezone);
         $conflictPairs = $this->findConflicts($occurrences);
         $review = $request->user()->weeklyReviews()->whereDate('week_starts_on', $weekStart->toDateString())->first();
         $history = $this->history($request, $timezone, $weekStart);
 
-        return view('weekly-review.index', compact('weekStart', 'weekEnd', 'completedTasks', 'incompleteTasks', 'learningSessions', 'routines', 'goals', 'occurrences', 'conflictPairs', 'review', 'history', 'timezone'));
+        return view('weekly-review.index', compact('weekStart', 'weekEnd', 'completedTasks', 'incompleteTasks', 'routines', 'occurrences', 'conflictPairs', 'review', 'history', 'timezone'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -112,7 +110,6 @@ class WeeklyReviewController extends Controller
                 'start' => $start,
                 'completed' => Task::query()->whereNotNull('completed_at')->whereBetween('completed_at', [$start->startOfDay()->utc(), $end->endOfDay()->utc()])
                     ->where(fn ($query) => $query->where('owner_id', $request->user()->id)->orWhereHas('project.workspace', fn ($workspace) => $workspace->accessibleTo($request->user()->id)))->count(),
-                'learning_minutes' => $request->user()->learningSessions()->whereBetween('occurred_on', [$start->toDateString(), $end->toDateString()])->sum('duration_minutes'),
                 'routines_completed' => $request->user()->routines()->whereHas('checkIns', fn ($query) => $query->whereBetween('occurred_on', [$start->toDateString(), $end->toDateString()])->where('status', 'completed'))->withCount(['checkIns as completed_count' => fn ($query) => $query->whereBetween('occurred_on', [$start->toDateString(), $end->toDateString()])->where('status', 'completed')])->get()->sum('completed_count'),
             ];
         }

@@ -8,7 +8,6 @@
                 <span>{{ $task->project?->name ?? 'Pribadi' }}</span>
                 <span>Prioritas {{ ['high' => 'tinggi', 'normal' => 'normal', 'low' => 'rendah'][$task->priority] ?? $task->priority }}</span>
                 @if($task->due_date)<span>Tenggat {{ $task->due_date->format('d/m/Y') }}</span>@endif
-                @if($task->personalGoal)<span>Goal: {{ $task->personalGoal->title }}</span>@endif
                 @if($task->learningLesson)<span>Belajar: {{ $task->learningLesson->title }}</span>@endif
                 @if($task->category)<span>{{ $task->category }}</span>@endif
             </div>

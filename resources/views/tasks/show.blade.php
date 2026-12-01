@@ -66,8 +66,7 @@
             <h2 class="font-semibold">Konteks</h2>
             <dl class="mt-3 space-y-3 text-sm">
                 <div><dt class="text-xs text-zinc-500">Proyek</dt><dd>{{ $task->project?->name ?? 'Pribadi' }}</dd></div>
-                @if($task->personalGoal)<div><dt class="text-xs text-zinc-500">Goal</dt><dd><a class="font-medium text-blue-700 underline-offset-4 hover:underline" href="{{ route('goals.show', $task->personalGoal) }}">{{ $task->personalGoal->title }}</a></dd></div>@endif
-                @if($task->learningLesson)<div><dt class="text-xs text-zinc-500">Pelajaran</dt><dd><a class="font-medium text-blue-700 underline-offset-4 hover:underline" href="{{ route('learning.lessons.show', $task->learningLesson) }}">{{ $task->learningLesson->title }}</a></dd></div>@endif
+                @if($task->learningLesson)<div><dt class="text-xs text-zinc-500">Materi belajar</dt><dd><a class="font-medium text-blue-700 underline-offset-4 hover:underline" href="{{ route('learning.materials.show', $task->learningLesson) }}">{{ $task->learningLesson->title }}</a></dd></div>@endif
                 @if($task->assignee)<div><dt class="text-xs text-zinc-500">Penanggung jawab</dt><dd>{{ $task->assignee->name }}</dd></div>@endif
             </dl>
         </x-ui.panel>

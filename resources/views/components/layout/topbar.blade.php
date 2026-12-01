@@ -28,8 +28,7 @@
                 <a href="{{ route('calendar.index', ['quick_add' => 'event']) }}" data-create-open="event" class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-zinc-700 hover:bg-[#f1e2e5] hover:text-[#651d32]"><i class="fa-solid fa-calendar-plus w-4 text-center" aria-hidden="true"></i>Agenda baru</a>
                 <a href="{{ route('personal-notes.index', ['quick_add' => 'note']) }}" data-create-open="note" class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-zinc-700 hover:bg-[#f1e2e5] hover:text-[#651d32]"><i class="fa-solid fa-note-sticky w-4 text-center" aria-hidden="true"></i>Catatan baru</a>
                 <a href="{{ route('routines.index', ['create' => 'routine']) }}" data-create-open="routine" class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-zinc-700 hover:bg-[#f1e2e5] hover:text-[#651d32]"><i class="fa-solid fa-repeat w-4 text-center" aria-hidden="true"></i>Rutinitas baru</a>
-                <a href="{{ route('goals.index', ['create' => 'goal']) }}" data-create-open="goal" class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-zinc-700 hover:bg-[#f1e2e5] hover:text-[#651d32]"><i class="fa-solid fa-flag-checkered w-4 text-center" aria-hidden="true"></i>Tujuan baru</a>
-                <a href="{{ route('learning.index', ['create' => 'learning-path']) }}" data-create-open="learning-path" class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-zinc-700 hover:bg-[#f1e2e5] hover:text-[#651d32]"><i class="fa-solid fa-graduation-cap w-4 text-center" aria-hidden="true"></i>Jalur belajar</a>
+                <a href="{{ route('learning.topics.create') }}" class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-zinc-700 hover:bg-[#f1e2e5] hover:text-[#651d32]"><i class="fa-solid fa-graduation-cap w-4 text-center" aria-hidden="true"></i>Topik belajar baru</a>
             </div>
         </details>
 

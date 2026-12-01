@@ -36,10 +36,9 @@
             <h2 class="font-semibold">Tautkan ke</h2>
             <p class="mt-1 text-xs text-zinc-500">Hubungkan catatan dengan konteks kerja.</p>
             <div class="mt-3 space-y-3">
-                <x-ui.select label="Goal" name="personal_goal_id" :options="['' => 'Tanpa goal'] + $goals->mapWithKeys(fn ($item) => [$item->id => $item->title])->all()" :value="$note->personal_goal_id" data-note-field />
                 <x-ui.select label="Tugas" name="task_id" :options="['' => 'Tanpa tugas'] + $tasks->mapWithKeys(fn ($item) => [$item->id => $item->title])->all()" :value="$note->task_id" data-note-field />
                 <x-ui.select label="Proyek" name="project_id" :options="['' => 'Tanpa proyek'] + $projects->mapWithKeys(fn ($item) => [$item->id => $item->name])->all()" :value="$note->project_id" data-note-field />
-                <x-ui.select label="Pelajaran" name="learning_lesson_id" :options="['' => 'Tanpa pelajaran'] + $lessons->mapWithKeys(fn ($item) => [$item->id => $item->title])->all()" :value="$note->learning_lesson_id" data-note-field />
+                <x-ui.select label="Materi belajar" name="learning_lesson_id" :options="['' => 'Tanpa materi'] + $lessons->mapWithKeys(fn ($item) => [$item->id => $item->title])->all()" :value="$note->learning_lesson_id" data-note-field />
                 <p class="text-xs text-zinc-500" data-note-save-status aria-live="polite">Perubahan tersimpan otomatis.</p>
                 <button type="button" data-note-save-retry disabled class="min-h-10 rounded-lg border border-zinc-300 px-3 text-sm font-medium text-zinc-700 enabled:hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50">Coba simpan lagi</button>
             </div>

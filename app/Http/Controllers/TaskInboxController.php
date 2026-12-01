@@ -55,7 +55,7 @@ class TaskInboxController extends Controller
             })
             ->with([
                 'project:id,name,workspace_id', 'project.workspace:id,user_id',
-                'personalGoal:id,title', 'learningLesson:id,title', 'comments.user:id,name',
+                'learningLesson:id,title', 'comments.user:id,name',
                 'history' => fn ($history) => $history->with('user:id,name')->latest()->limit(5),
             ])
             ->when($status === 'open', fn ($tasks) => $tasks->whereNot('status', 'done'))
@@ -78,7 +78,6 @@ class TaskInboxController extends Controller
         $tasks = $query->orderByRaw("CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 WHEN 'low' THEN 2 ELSE 3 END")
             ->orderBy('due_date')->orderByDesc('created_at')->paginate(25)->withQueryString();
 
-        $goals = $user->personalGoals()->where('status', 'active')->orderBy('title')->get(['id', 'title']);
         $projects = Project::query()->whereHas('workspace', fn ($workspace) => $workspace->accessibleTo($user->id))
             ->where('status', 'active')->orderBy('name')->get(['id', 'name']);
         $lessons = LearningLesson::query()->whereHas('module.path', fn ($path) => $path->where('owner_id', $user->id)->where('status', 'active'))
@@ -94,7 +93,7 @@ class TaskInboxController extends Controller
         $statusGroups = TaskWorkflow::groupedStatuses();
         $boardColumns = TaskWorkflow::boardColumns();
 
-        return view('tasks.index', compact('tasks', 'goals', 'projects', 'lessons', 'search', 'status', 'priority', 'projectId', 'dueFilter', 'savedViews', 'filterState', 'statusGroups', 'boardColumns'));
+        return view('tasks.index', compact('tasks', 'projects', 'lessons', 'search', 'status', 'priority', 'projectId', 'dueFilter', 'savedViews', 'filterState', 'statusGroups', 'boardColumns'));
     }
 
     public function storeView(Request $request): RedirectResponse
@@ -217,7 +216,6 @@ class TaskInboxController extends Controller
             'category' => ['nullable', 'string', 'max:100'],
             'tags' => ['nullable', 'string', 'max:500'],
             'checklist_text' => ['nullable', 'string', 'max:25000'],
-            'personal_goal_id' => ['nullable', 'integer', Rule::exists('personal_goals', 'id')->where('owner_id', $request->user()->id)],
             'learning_lesson_id' => ['nullable', 'integer'],
             'project_id' => ['nullable', 'integer', Rule::exists('projects', 'id')],
             'recurrence_frequency' => ['nullable', Rule::in(['none', 'daily', 'weekly', 'monthly'])],
@@ -262,10 +260,9 @@ class TaskInboxController extends Controller
         if ($projectId !== null) {
             $project = ProjectAccess::find((int) $projectId);
             abort_unless($project->status === 'active', 404);
-            if (! empty($data['personal_goal_id']) || ! empty($data['learning_lesson_id'])) {
-                return back()->withErrors(['project_id' => 'Tautan goal dan pelajaran pribadi hanya tersedia untuk tugas personal.'])->withInput();
+            if (! empty($data['learning_lesson_id'])) {
+                return back()->withErrors(['project_id' => 'Tautan materi belajar hanya tersedia untuk tugas personal.'])->withInput();
             }
-            unset($data['personal_goal_id']);
             $data['tags'] = $tags;
             $task = $project->tasks()->create($data);
         } else {

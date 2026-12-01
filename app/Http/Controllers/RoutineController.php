@@ -18,10 +18,9 @@ class RoutineController extends Controller
         $end = $start->copy()->endOfWeek();
         $insightStart = today($timezone)->subDays(27);
         $routines = $request->user()->routines()->with([
-            'goal:id,title', 'learningPath:id,title',
+            'learningPath:id,title',
             'checkIns' => fn ($query) => $query->whereBetween('occurred_on', [$insightStart->toDateString(), today($timezone)->toDateString()])->orderBy('occurred_on'),
         ])->orderBy('status')->orderBy('preferred_time')->get();
-        $goals = $request->user()->personalGoals()->where('status', 'active')->orderBy('title')->get(['id', 'title']);
         $learningPaths = $request->user()->learningPaths()->where('status', 'active')->orderBy('title')->get(['id', 'title']);
         $templates = [
             ['title' => 'Belajar software engineering', 'frequency' => 'weekly', 'days' => [1, 3, 5], 'target' => 3, 'minutes' => 45, 'minimum' => 'Buka materi dan baca 5 menit', 'normal' => 'Pelajari satu topik', 'extended' => 'Belajar dan selesaikan latihan'],
@@ -29,7 +28,7 @@ class RoutineController extends Controller
             ['title' => 'Review malam', 'frequency' => 'daily', 'days' => [], 'target' => 7, 'minutes' => 10, 'minimum' => 'Catat satu hal penting', 'normal' => 'Tinjau hari ini', 'extended' => 'Tinjau hari ini dan rencanakan besok'],
         ];
 
-        return view('routines.index', compact('routines', 'goals', 'learningPaths', 'templates', 'start', 'end'));
+        return view('routines.index', compact('routines', 'learningPaths', 'templates', 'start', 'end'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -46,7 +45,6 @@ class RoutineController extends Controller
             'minimum_action' => ['nullable', 'string', 'max:200'],
             'normal_action' => ['nullable', 'string', 'max:200'],
             'extended_action' => ['nullable', 'string', 'max:200'],
-            'personal_goal_id' => ['nullable', 'integer', Rule::exists('personal_goals', 'id')->where('owner_id', $request->user()->id)],
             'learning_path_id' => ['nullable', 'integer', Rule::exists('learning_paths', 'id')->where('owner_id', $request->user()->id)],
         ]);
         $data['days_of_week'] = $data['frequency'] === 'weekly' ? array_values(array_unique($data['days_of_week'] ?? [])) : null;
@@ -75,7 +73,6 @@ class RoutineController extends Controller
             'minimum_action' => ['sometimes', 'nullable', 'string', 'max:200'],
             'normal_action' => ['sometimes', 'nullable', 'string', 'max:200'],
             'extended_action' => ['sometimes', 'nullable', 'string', 'max:200'],
-            'personal_goal_id' => ['sometimes', 'nullable', 'integer', Rule::exists('personal_goals', 'id')->where('owner_id', $request->user()->id)],
             'learning_path_id' => ['sometimes', 'nullable', 'integer', Rule::exists('learning_paths', 'id')->where('owner_id', $request->user()->id)],
         ]);
         if (isset($data['frequency'])) {

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\CalendarEvent;
 use App\Models\CalendarEventException;
 use App\Models\LearningLesson;
-use App\Models\LearningSession;
 use App\Models\Task;
 use App\Services\Calendar\CalendarPlanner;
 use App\Services\TaskRecurrenceService;
@@ -45,7 +44,6 @@ class CalendarController extends Controller
         }
         $tasks = Task::query()->whereNot('status', 'done')->where(fn ($query) => $query->where('owner_id', $request->user()->id)->whereNull('project_id')->orWhereHas('project.workspace', fn ($workspace) => $workspace->accessibleTo($request->user()->id)))
             ->with('project:id,name')->orderBy('due_date')->limit(100)->get();
-        $goals = $request->user()->personalGoals()->where('status', 'active')->orderBy('title')->get(['id', 'title']);
         $routines = $request->user()->routines()->where('status', 'active')->orderBy('title')->get(['id', 'title']);
         $lessons = LearningLesson::query()->whereHas('module.path', fn ($path) => $path->where('owner_id', $request->user()->id)->where('status', 'active'))->orderBy('title')->get(['id', 'learning_module_id', 'title']);
         $previousDate = match ($viewType) {
@@ -63,7 +61,7 @@ class CalendarController extends Controller
         $unscheduledTasks = $tasks->whereNull('scheduled_at')->values();
         $workSchedule = data_get($request->user()->preferences ?? [], 'work_schedule', ['days' => [1, 2, 3, 4, 5], 'start' => '09:00', 'end' => '17:00']);
 
-        return view('calendar.index', compact('date', 'viewType', 'periodStart', 'periodEnd', 'dayGroups', 'tasks', 'goals', 'routines', 'lessons', 'previousDate', 'nextDate', 'timezone', 'conflicts', 'timelineHours', 'unscheduledTasks', 'workSchedule'));
+        return view('calendar.index', compact('date', 'viewType', 'periodStart', 'periodEnd', 'dayGroups', 'tasks', 'routines', 'lessons', 'previousDate', 'nextDate', 'timezone', 'conflicts', 'timelineHours', 'unscheduledTasks', 'workSchedule'));
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
@@ -79,7 +77,6 @@ class CalendarController extends Controller
             'task_id' => ['nullable', 'integer'],
             'routine_id' => ['nullable', 'integer', Rule::exists('routines', 'id')->where('owner_id', $request->user()->id)],
             'learning_lesson_id' => ['nullable', 'integer'],
-            'personal_goal_id' => ['nullable', 'integer', Rule::exists('personal_goals', 'id')->where('owner_id', $request->user()->id)],
             'recurrence_frequency' => ['nullable', Rule::in(['none', 'daily', 'weekly', 'monthly'])],
             'recurrence_interval' => ['nullable', 'integer', 'min:1', 'max:12'],
             'recurrence_days' => ['nullable', 'array', 'max:7'],
@@ -117,7 +114,6 @@ class CalendarController extends Controller
             'task_id' => $task?->id,
             'routine_id' => $data['routine_id'] ?? null,
             'learning_lesson_id' => $data['learning_lesson_id'] ?? null,
-            'personal_goal_id' => $data['personal_goal_id'] ?? null,
             'title' => $data['title'],
             'description' => $data['description'] ?? null,
             'starts_at' => $startsAt,
@@ -289,18 +285,6 @@ class CalendarController extends Controller
             $activityDate = $plannedStart->setTimezone($eventModel->timezone)->toDateString();
             if ($eventModel->routine) {
                 $eventModel->routine->checkIns()->updateOrCreate(['occurred_on' => $activityDate], ['status' => 'completed', 'activity_level' => 'normal']);
-            }
-            if ($eventModel->lesson) {
-                LearningSession::query()->create([
-                    'owner_id' => $request->user()->id,
-                    'learning_path_id' => $eventModel->lesson->module->learning_path_id,
-                    'learning_lesson_id' => $eventModel->learning_lesson_id,
-                    'calendar_event_id' => $eventModel->id,
-                    'session_type' => 'study',
-                    'planned_minutes' => min(1440, $plannedMinutes),
-                    'duration_minutes' => $actualMinutes,
-                    'occurred_on' => $activityDate,
-                ]);
             }
         });
 

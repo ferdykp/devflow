@@ -20,12 +20,11 @@
         <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
                 <span class="grid size-11 place-items-center rounded-xl bg-violet-50 text-violet-700"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
-                <div><h2 class="font-semibold">AI dan Smart Coach</h2><p class="mt-1 text-sm text-zinc-500">Analisis opsional untuk insight proyek.</p></div>
+                <div><h2 class="font-semibold">AI untuk insight proyek</h2><p class="mt-1 text-sm text-zinc-500">Analisis opsional untuk membantu meninjau proyek.</p></div>
             </div>
             <span class="rounded-full px-2.5 py-1 text-xs {{ $aiConfigured ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">{{ $aiConfigured ? 'AI aktif' : 'AI tidak tersedia' }}</span>
         </div>
         <p class="mt-4 text-sm leading-6 text-zinc-600">@if($aiConfigured)Kredensial AI server tersedia. Hasil tetap ditampilkan sebagai saran yang bisa ditinjau sebelum tindakan.@elseAI belum aktif. Insight berbasis data lokal yang tersedia tetap bisa dibuka tanpa AI.@endif</p>
-        <a href="{{ route('smart-coach.index') }}" class="mt-4 inline-flex min-h-10 items-center rounded-lg bg-zinc-100 px-3 text-sm font-semibold text-zinc-700">Buka Smart Coach</a>
     </x-ui.panel>
 
     <x-ui.panel>

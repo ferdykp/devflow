@@ -22,12 +22,10 @@
         [
             'label' => 'Tumbuh & tinjau',
             'items' => [
-                ['route' => 'goals.index', 'label' => 'Tujuan', 'short' => 'Tujuan', 'icon' => 'fa-flag-checkered', 'active' => request()->routeIs('goals.*')],
                 ['route' => 'routines.index', 'label' => 'Rutinitas', 'short' => 'Rutin', 'icon' => 'fa-repeat', 'active' => request()->routeIs('routines.*')],
                 ['route' => 'learning.index', 'label' => 'Belajar', 'short' => 'Belajar', 'icon' => 'fa-graduation-cap', 'active' => request()->routeIs('learning.*')],
                 ['route' => 'personal-notes.index', 'label' => 'Catatan', 'short' => 'Catatan', 'icon' => 'fa-note-sticky', 'active' => request()->routeIs('personal-notes.*')],
                 ['route' => 'weekly-review.index', 'label' => 'Review mingguan', 'short' => 'Review', 'icon' => 'fa-chart-simple', 'active' => request()->routeIs('weekly-review.*')],
-                ['route' => 'smart-coach.index', 'label' => 'Smart Coach', 'short' => 'Coach', 'icon' => 'fa-lightbulb', 'active' => request()->routeIs('smart-coach.*')],
             ],
         ],
     ];

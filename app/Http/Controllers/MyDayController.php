@@ -33,12 +33,11 @@ class MyDayController extends Controller
         })->whereNot('status', 'done')->where(function ($query) use ($localDate, $focusedIds, $dayStartUtc, $dayEndUtc): void {
             $query->whereDate('due_date', $localDate)->orWhereIn('id', $focusedIds)
                 ->orWhereBetween('scheduled_at', [$dayStartUtc, $dayEndUtc]);
-        })->with(['project:id,name', 'personalGoal:id,title'])->orderByRaw("CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 WHEN 'low' THEN 2 ELSE 3 END")
+        })->with('project:id,name')->orderByRaw("CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 WHEN 'low' THEN 2 ELSE 3 END")
             ->orderBy('scheduled_at')->orderBy('due_date')->get();
         $routines = $user->routines()->where('status', 'active')->with(['checkIns' => fn ($query) => $query->whereDate('occurred_on', $localDate)])
             ->orderBy('preferred_time')->get()->filter(fn (Routine $routine) => $this->routineApplies($routine, $date));
         $events = $user->calendarEvents()->where('status', 'planned')->whereBetween('starts_at', [$dayStartUtc, $dayEndUtc])->orderBy('starts_at')->get();
-        $sessions = $user->learningSessions()->whereDate('occurred_on', $localDate)->with('lesson')->latest()->get();
         $reflection = $user->dailyReflections()->whereDate('reflection_date', $localDate)->first();
         $completedToday = Task::query()->whereNotNull('completed_at')->whereDate('completed_at', $localDate)
             ->where(fn ($query) => $query->where('owner_id', $user->id)->orWhereHas('project.workspace', fn ($workspace) => $workspace->accessibleTo($user->id)))->count();
@@ -73,7 +72,7 @@ class MyDayController extends Controller
         $availableMinutes = max(0, ((int) substr($workSchedule['end'] ?? '17:00', 0, 2) * 60 + (int) substr($workSchedule['end'] ?? '17:00', 3, 2)) - ((int) substr($workSchedule['start'] ?? '09:00', 0, 2) * 60 + (int) substr($workSchedule['start'] ?? '09:00', 3, 2)));
         $plannedLoadPercent = $availableMinutes > 0 ? min(100, (int) round($plannedMinutes / $availableMinutes * 100)) : 0;
 
-        return view('my-day.index', compact('tasks', 'priorityTasks', 'unscheduledTasks', 'agendaItems', 'routines', 'events', 'sessions', 'reflection', 'completedToday', 'date', 'localDate', 'timezone', 'plannedMinutes', 'availableMinutes', 'plannedLoadPercent'));
+        return view('my-day.index', compact('tasks', 'priorityTasks', 'unscheduledTasks', 'agendaItems', 'routines', 'events', 'reflection', 'completedToday', 'date', 'localDate', 'timezone', 'plannedMinutes', 'availableMinutes', 'plannedLoadPercent'));
     }
 
     public function complete(Request $request, int $task, TaskRecurrenceService $recurrenceService): RedirectResponse|JsonResponse

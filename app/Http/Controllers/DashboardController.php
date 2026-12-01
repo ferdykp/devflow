@@ -35,9 +35,7 @@ class DashboardController extends Controller
         $nextActivity = $upcomingAgenda[0] ?? null;
         $routines = $user->routines()->where('status', 'active')->with(['checkIns' => fn ($query) => $query->whereDate('occurred_on', $today->toDateString())])->orderBy('title')->get();
         $routineCompleted = $routines->filter(fn ($routine) => $routine->checkIns->contains('status', 'completed'))->count();
-        $learningSessions = $user->learningSessions()->whereBetween('occurred_on', [$today->toDateString(), $today->toDateString()])->sum('duration_minutes');
-        $learningCommitments = count(array_filter($todayAgenda, fn (array $occurrence) => $occurrence['event']->learning_lesson_id !== null));
-        $goals = $user->personalGoals()->where('status', 'active')->withCount(['milestones as milestones_total', 'milestones as milestones_completed' => fn ($query) => $query->whereNotNull('completed_at')])->orderBy('target_date')->limit(5)->get();
+        $learningTopics = $user->learningPaths()->count();
         $projectCount = Project::query()->whereHas('workspace', fn ($workspace) => $workspace->accessibleTo($user->id))->where('status', 'active')->count();
         $projects = Project::query()->whereHas('workspace', fn ($workspace) => $workspace->accessibleTo($user->id))
             ->where('status', 'active')->with('workspace:id,name')->orderBy('name')->limit(5)->get();
@@ -46,9 +44,8 @@ class DashboardController extends Controller
         $openTasks = $taskScope(Task::query())->whereNot('status', 'done')->count();
         $completedToday = Task::query()->whereBetween('completed_at', [$todayStartUtc, $todayEndUtc])->tap($taskScope)->count();
         $conflicts = $this->conflictCount($todayAgenda);
-        $recommendationCount = $user->coachRecommendations()->where('status', 'pending')->count();
 
-        return view('dashboard.index', compact('user', 'timezone', 'today', 'priorityTasks', 'overdueTasks', 'upcomingTasks', 'todayAgenda', 'nextActivity', 'routines', 'routineCompleted', 'learningSessions', 'learningCommitments', 'goals', 'projectCount', 'projects', 'activities', 'openTasks', 'completedToday', 'conflicts', 'recommendationCount'));
+        return view('dashboard.index', compact('user', 'timezone', 'today', 'priorityTasks', 'overdueTasks', 'upcomingTasks', 'todayAgenda', 'nextActivity', 'routines', 'routineCompleted', 'learningTopics', 'projectCount', 'projects', 'activities', 'openTasks', 'completedToday', 'conflicts'));
     }
 
     private function conflictCount(array $occurrences): int

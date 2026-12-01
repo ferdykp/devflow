@@ -9,7 +9,6 @@ use App\Support\ProjectAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PersonalNoteController extends Controller
@@ -18,20 +17,19 @@ class PersonalNoteController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $showArchived = $request->boolean('archived');
-        $notes = $request->user()->personalNotes()->with(['goal:id,title', 'task:id,title', 'project:id,name', 'lesson:id,title'])
+        $notes = $request->user()->personalNotes()->with(['task:id,title', 'project:id,name', 'lesson:id,title'])
             ->when($showArchived, fn ($query) => $query->whereNotNull('archived_at'), fn ($query) => $query->whereNull('archived_at'))
             ->when($search !== '', fn ($query) => $query->where(function ($notes) use ($search): void {
                 $notes->where('title', 'like', '%'.$search.'%')->orWhere('content', 'like', '%'.$search.'%')
                     ->orWhere('collection', 'like', '%'.$search.'%')->orWhere('tags', 'like', '%'.$search.'%');
             }))
             ->orderByDesc('is_pinned')->orderByDesc('updated_at')->paginate(20)->withQueryString();
-        $goals = $request->user()->personalGoals()->where('status', '!=', 'archived')->orderBy('title')->get(['id', 'title']);
         $projects = Project::query()->whereHas('workspace', fn ($workspace) => $workspace->accessibleTo($request->user()->id))->orderBy('name')->get(['id', 'name']);
         $tasks = Task::query()->where(fn ($query) => $query->where('owner_id', $request->user()->id)->whereNull('project_id')->orWhereHas('project.workspace', fn ($workspace) => $workspace->accessibleTo($request->user()->id)))
             ->orderBy('title')->limit(100)->get(['id', 'title']);
         $lessons = LearningLesson::query()->whereHas('module.path', fn ($path) => $path->where('owner_id', $request->user()->id))->orderBy('title')->get(['id', 'title']);
 
-        return view('notes.index', compact('notes', 'goals', 'projects', 'tasks', 'lessons', 'search', 'showArchived'));
+        return view('notes.index', compact('notes', 'projects', 'tasks', 'lessons', 'search', 'showArchived'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -108,7 +106,6 @@ class PersonalNoteController extends Controller
             'collection' => ['sometimes', 'nullable', 'string', 'max:100'],
             'tags_input' => ['sometimes', 'nullable', 'string', 'max:1000'],
             'tags' => ['sometimes', 'nullable', 'string', 'max:1000'],
-            'personal_goal_id' => ['sometimes', 'nullable', 'integer', Rule::exists('personal_goals', 'id')->where('owner_id', $request->user()->id)],
             'task_id' => ['sometimes', 'nullable', 'integer'],
             'project_id' => ['sometimes', 'nullable', 'integer'],
             'learning_lesson_id' => ['sometimes', 'nullable', 'integer'],
