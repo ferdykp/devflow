@@ -373,3 +373,65 @@ dialog[open]::backdrop { background-color: rgb(9 13 22 / 48%); backdrop-filter: 
 @media (prefers-reduced-motion: reduce) {
     .landing-3d-device { transition: none; }
 }
+
+/* Status colors keep each task board column easy to scan in either theme. */
+[data-task-column="not_started"] {
+    --df-column-accent: #315f9f;
+    --df-column-soft: #edf4ff;
+    --df-column-border: #cbdcf4;
+}
+
+[data-task-column="in_progress"] {
+    --df-column-accent: #8b5d16;
+    --df-column-soft: #fff5df;
+    --df-column-border: #ead5a5;
+}
+
+[data-task-column="done"] {
+    --df-column-accent: #276c4f;
+    --df-column-soft: #edf7f0;
+    --df-column-border: #c9e2d1;
+}
+
+html[data-theme="dark"] [data-task-column="not_started"] {
+    --df-column-accent: #a8c7fa;
+    --df-column-soft: #203146;
+    --df-column-border: #38516e;
+}
+
+html[data-theme="dark"] [data-task-column="in_progress"] {
+    --df-column-accent: #f4ca75;
+    --df-column-soft: #382f1d;
+    --df-column-border: #61502c;
+}
+
+html[data-theme="dark"] [data-task-column="done"] {
+    --df-column-accent: #8cd5a6;
+    --df-column-soft: #1e3428;
+    --df-column-border: #345940;
+}
+
+[data-task-column] {
+    border-color: var(--df-column-border) !important;
+    border-top: 3px solid var(--df-column-accent) !important;
+    background-color: var(--df-column-soft) !important;
+}
+
+[data-task-column] > header h2 {
+    color: var(--df-column-accent) !important;
+}
+
+[data-task-column] [data-task-column-count] {
+    border: 1px solid var(--df-column-border);
+    background-color: var(--df-column-soft) !important;
+    color: var(--df-column-accent) !important;
+}
+
+[data-task-column] [data-task-column-empty] {
+    border-color: var(--df-column-border) !important;
+}
+
+[data-task-column].is-over {
+    background-color: color-mix(in srgb, var(--df-column-soft) 78%, var(--df-column-accent)) !important;
+    outline-color: var(--df-column-accent) !important;
+}
