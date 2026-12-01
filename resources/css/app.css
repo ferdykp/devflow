@@ -112,12 +112,28 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--df-action); }
 .df-page-description { color: var(--df-muted); font-size: .9375rem; line-height: 1.6; }
 .df-input { border-color: var(--df-edge) !important; border-radius: 11px !important; background: var(--df-paper) !important; color: var(--df-ink) !important; box-shadow: none !important; }
 .df-input:focus { border-color: var(--df-action) !important; box-shadow: 0 0 0 3px rgb(101 29 50 / 12%) !important; }
+.df-button { min-height: 44px; text-decoration: none; }
 .df-button-primary { border: 1px solid var(--df-action); background: var(--df-action); color: #fff; }
 .df-button-primary:hover { border-color: var(--df-action-hover); background: var(--df-action-hover); }
 .df-button-secondary { border: 1px solid var(--df-edge); background: var(--df-paper); color: var(--df-ink); }
 .df-button-secondary:hover { border-color: color-mix(in srgb, var(--df-action) 30%, var(--df-edge)); background: var(--df-canvas); }
 .df-button-ghost { color: var(--df-muted); }
 .df-button-ghost:hover { background: var(--df-canvas); color: var(--df-ink); }
+.df-page-heading > div:last-child > a:not(.df-button) {
+    display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: .5rem;
+    border: 1px solid var(--df-edge); border-radius: 11px; background: var(--df-paper); padding: .5rem .875rem;
+    color: var(--df-ink); font-size: .875rem; font-weight: 600; text-decoration: none;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.df-page-heading > div:last-child > a:not(.df-button):hover {
+    border-color: color-mix(in srgb, var(--df-action) 45%, var(--df-edge)); background: var(--df-hover); color: var(--df-action);
+}
+.df-page-heading > div:last-child > a:not(.df-button):focus-visible { outline: 2px solid var(--df-focus); outline-offset: 2px; }
+.df-clickable-card { position: relative; transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.df-clickable-card:hover { border-color: color-mix(in srgb, var(--df-action) 42%, var(--df-edge)); background: var(--df-hover); box-shadow: 0 8px 24px rgb(var(--df-shadow) / 7%); }
+.df-clickable-card:has(.df-stretched-link:focus-visible) { outline: 2px solid var(--df-focus); outline-offset: 3px; }
+.df-stretched-link::after { position: absolute; inset: 0; z-index: 0; content: ""; border-radius: inherit; }
+.df-card-action { position: relative; z-index: 1; }
 
 /* Circuit workspace shell */
 .df-workspace { grid-template-columns: 256px minmax(0, 1fr) !important; }
@@ -274,7 +290,7 @@ html[data-theme="dark"] [class~="border-[#e7cfd2]"], html[data-theme="dark"] [cl
 
 /* Shared interaction and compact-screen polish. */
 :where(a, button, summary, [role="button"], input, select, textarea) {
-    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
     transition-duration: 180ms;
     transition-timing-function: cubic-bezier(.2, .75, .25, 1);
 }
@@ -282,6 +298,8 @@ html[data-theme="dark"] [class~="border-[#e7cfd2]"], html[data-theme="dark"] [cl
 :where(button, summary, [role="button"]) {
     cursor: pointer;
 }
+
+body button:not(:disabled) { min-width: 44px; min-height: 44px; }
 
 @media (hover: hover) {
     body a:hover:not([class*="bg-"]) {
@@ -293,11 +311,23 @@ html[data-theme="dark"] [class~="border-[#e7cfd2]"], html[data-theme="dark"] [cl
         background-color: var(--df-hover);
     }
 
+    body button:not(:disabled):hover {
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--df-action) 24%, transparent);
+        filter: brightness(1.06);
+    }
+
+    body button:not(:disabled):active { transform: translateY(1px); }
+
     .df-panel:has(a:hover),
     .df-panel:has(button:hover:not(:disabled)) {
         border-color: color-mix(in srgb, var(--df-action) 28%, var(--df-edge));
         box-shadow: 0 2px 5px rgb(var(--df-shadow) / 5%), 0 14px 34px rgb(var(--df-shadow) / 6%);
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .df-page-heading > div:last-child > a:not(.df-button) { transition: none; }
+    .df-clickable-card { transition: none; }
 }
 
 @media (max-width: 639px) {

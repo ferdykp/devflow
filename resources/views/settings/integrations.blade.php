@@ -13,7 +13,7 @@
             <span class="rounded-full px-2.5 py-1 text-xs {{ $githubConfigured ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">{{ $githubConfigured ? 'App terkonfigurasi' : 'Belum dikonfigurasi' }}</span>
         </div>
         <p class="mt-4 text-sm leading-6 text-zinc-600">@if($githubConfigured)GitHub App tersedia di server. Buka proyek untuk menyambungkan repositori yang kamu gunakan.@elseGitHub App belum memiliki konfigurasi kredensial di server. Hubungi administrator untuk menyiapkan GitHub App sebelum menghubungkan repositori.@endif</p>
-        <a href="{{ route('projects.index') }}" class="mt-4 inline-flex min-h-10 items-center rounded-lg bg-zinc-100 px-3 text-sm font-semibold text-zinc-700">Lihat proyek</a>
+        <x-ui.button :href="route('projects.index')" variant="secondary" class="mt-4">Lihat proyek</x-ui.button>
     </x-ui.panel>
 
     <x-ui.panel>

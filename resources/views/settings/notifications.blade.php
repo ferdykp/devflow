@@ -30,7 +30,7 @@
             <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-zinc-100 text-xl text-zinc-500"><i class="fa-regular fa-bell-slash" aria-hidden="true"></i></span>
             <h2 class="mt-4 font-semibold">Belum ada notifikasi</h2>
             <p class="mt-1 text-sm leading-6 text-zinc-500">Pengingat commit dan pembaruan proyek akan muncul di sini.</p>
-            <a href="{{ route('projects.index') }}" class="mt-4 inline-flex min-h-10 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white">Buka proyek</a>
+            <x-ui.button :href="route('projects.index')" class="mt-4">Buka proyek</x-ui.button>
         </div>
     @endforelse
     @if($notifications->hasPages())<div class="mt-4 border-t border-zinc-100 pt-4">{{ $notifications->links() }}</div>@endif

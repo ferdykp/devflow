@@ -3,7 +3,7 @@
 @section('page-heading', 'Belajar')
 @section('content')
 <x-ui.page-heading eyebrow="{{ $path->title }} · {{ $module->title }}" :title="$lesson?->title ?? 'Catat materi baru'" description="Tulis catatan materi dengan format yang nyaman dibaca.">
-    <a href="{{ $lesson ? route('learning.materials.show', $lesson) : route('learning.modules.show', [$path, $module]) }}" class="inline-flex min-h-10 items-center text-sm font-medium text-blue-700">← Kembali</a>
+    <x-ui.button :href="$lesson ? route('learning.materials.show', $lesson) : route('learning.modules.show', [$path, $module])" variant="secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Kembali</x-ui.button>
 </x-ui.page-heading>
 <form method="POST" enctype="multipart/form-data" action="{{ $lesson ? route('learning.lessons.update', [$path, $lesson]) : route('learning.lessons.store', $path) }}" class="mx-auto max-w-4xl space-y-4">
     @csrf
@@ -48,7 +48,7 @@
                 @endunless
             </div>
         </details>
-        <div class="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4"><a href="{{ $lesson ? route('learning.materials.show', $lesson) : route('learning.modules.show', [$path, $module]) }}" class="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-zinc-600 hover:bg-zinc-100">Batal</a><x-ui.button>{{ $lesson ? 'Simpan catatan' : 'Simpan materi' }}</x-ui.button></div>
+        <div class="flex flex-wrap justify-end gap-2 border-t border-[var(--df-edge)] pt-4"><x-ui.button :href="$lesson ? route('learning.materials.show', $lesson) : route('learning.modules.show', [$path, $module])" variant="secondary">Batal</x-ui.button><x-ui.button>{{ $lesson ? 'Simpan catatan' : 'Simpan materi' }}</x-ui.button></div>
     </x-ui.panel>
 </form>
 @endsection

@@ -3,25 +3,22 @@
 @section('page-heading', 'Topik pembelajaran')
 @section('content')
 <x-ui.page-heading eyebrow="Belajar" :title="$path->title" :description="$path->description ?: 'Kumpulan modul dan materi untuk topik ini.'">
-    <a href="{{ route('learning.index') }}" class="inline-flex min-h-10 items-center text-sm font-medium text-blue-700">← Semua topik</a>
-    <a href="{{ route('learning.topics.edit', $path) }}" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Ubah topik</a>
-    <a href="{{ route('learning.modules.create', $path) }}" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"><i class="fa-solid fa-plus" aria-hidden="true"></i>Tambah modul</a>
+    <x-ui.button :href="route('learning.index')" variant="secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Semua topik</x-ui.button>
+    <x-ui.button :href="route('learning.topics.edit', $path)" variant="secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Ubah topik</x-ui.button>
+    <x-ui.button :href="route('learning.modules.create', $path)"><i class="fa-solid fa-plus" aria-hidden="true"></i>Tambah modul</x-ui.button>
 </x-ui.page-heading>
 
-<section class="space-y-4" aria-label="Modul dalam topik">
+<section class="grid grid-cols-1 gap-4 2xl:grid-cols-2" aria-label="Modul dalam topik">
     @forelse($path->modules as $module)
-        <x-ui.panel>
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0">
-                    <h2 class="text-lg font-semibold"><a href="{{ route('learning.modules.show', [$path, $module]) }}" class="hover:text-blue-700">{{ $loop->iteration }}. {{ $module->title }}</a></h2>
-                    <p class="mt-1 text-sm text-zinc-500">{{ $module->lessons->count() }} materi</p>
-                </div>
-                <a href="{{ route('learning.modules.show', [$path, $module]) }}" class="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">Buka modul <i class="fa-solid fa-arrow-right ml-2 text-xs" aria-hidden="true"></i></a>
-            </div>
+        <x-ui.panel class="df-clickable-card flex flex-col">
+            <a href="{{ route('learning.modules.show', [$path, $module]) }}" class="df-stretched-link group flex min-h-16 items-start justify-between gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--df-focus)]">
+                <span class="min-w-0"><span class="block break-words text-lg font-semibold group-hover:text-[var(--df-action)]">{{ $loop->iteration }}. {{ $module->title }}</span><span class="mt-1 block text-sm text-[var(--df-muted)]">{{ $module->lessons->count() }} materi</span></span>
+                <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[var(--df-action-soft)] text-[var(--df-action)] transition group-hover:translate-x-0.5" aria-hidden="true"><i class="fa-solid fa-arrow-right text-sm"></i></span>
+            </a>
             @if($module->lessons->isNotEmpty())
-                <ul class="mt-3 divide-y divide-zinc-100 border-t border-zinc-100">
+                <ul class="mt-4 grid grid-cols-1 gap-2 border-t border-[var(--df-edge)] pt-4 sm:grid-cols-2">
                     @foreach($module->lessons as $lesson)
-                        <li><a href="{{ route('learning.materials.show', $lesson) }}" class="flex min-h-12 items-center justify-between gap-3 py-2 text-sm"><span class="truncate text-zinc-700">{{ $lesson->title }}</span><span class="shrink-0 text-xs text-zinc-400">Buka materi →</span></a></li>
+                        <li><a href="{{ route('learning.materials.show', $lesson) }}" class="relative z-10 group flex min-h-16 items-center justify-between gap-3 rounded-xl border border-[var(--df-edge)] bg-[var(--df-canvas)] px-3 py-2.5 text-sm text-[var(--df-ink)] transition hover:border-[var(--df-action)] hover:bg-[var(--df-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)]"><span class="min-w-0 break-words font-medium group-hover:text-[var(--df-action)]">{{ $lesson->title }}</span><span class="grid size-8 shrink-0 place-items-center rounded-lg text-[var(--df-muted)] group-hover:bg-[var(--df-action-soft)] group-hover:text-[var(--df-action)]" aria-hidden="true"><i class="fa-solid fa-chevron-right text-xs"></i></span></a></li>
                     @endforeach
                 </ul>
             @endif
@@ -30,7 +27,7 @@
         <x-ui.panel>
             <h2 class="font-semibold">Belum ada modul</h2>
             <p class="mt-2 text-sm text-zinc-600">Tambahkan modul pertama untuk mulai mengelompokkan materi.</p>
-            <a href="{{ route('learning.modules.create', $path) }}" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"><i class="fa-solid fa-plus" aria-hidden="true"></i>Tambah modul</a>
+            <x-ui.button :href="route('learning.modules.create', $path)" class="mt-4"><i class="fa-solid fa-plus" aria-hidden="true"></i>Tambah modul</x-ui.button>
         </x-ui.panel>
     @endforelse
 </section>

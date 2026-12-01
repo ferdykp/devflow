@@ -3,28 +3,29 @@
 @section('page-heading', 'Belajar')
 @section('content')
 <x-ui.page-heading title="Catatan pembelajaran" description="Susun topik, kelompokkan modul, lalu catat materi yang ingin kamu pelajari.">
-    <a href="{{ route('learning.topics.create') }}" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"><i class="fa-solid fa-plus" aria-hidden="true"></i>Buat topik</a>
+    <x-ui.button :href="route('learning.topics.create')"><i class="fa-solid fa-plus" aria-hidden="true"></i>Buat topik</x-ui.button>
 </x-ui.page-heading>
 
-<section class="space-y-4" aria-label="Daftar topik pembelajaran">
+<section class="grid grid-cols-1 gap-4 xl:grid-cols-2 2xl:grid-cols-3" aria-label="Daftar topik pembelajaran">
     @forelse($paths as $path)
-        <x-ui.panel>
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div class="min-w-0">
-                    <h2 class="text-lg font-semibold"><a href="{{ route('learning.paths.show', $path) }}" class="hover:text-blue-700">{{ $path->title }}</a></h2>
-                    @if($path->description)<p class="mt-2 whitespace-pre-wrap text-sm text-zinc-600">{{ $path->description }}</p>@endif
-                    <p class="mt-2 text-xs text-zinc-500">{{ $path->modules->count() }} modul · {{ $path->modules->sum(fn ($module) => $module->lessons->count()) }} materi</p>
-                </div>
-                <a href="{{ route('learning.paths.show', $path) }}" class="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">Buka topik <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
-            </div>
-        </x-ui.panel>
+        <a href="{{ route('learning.paths.show', $path) }}" class="group flex min-h-56 flex-col justify-between rounded-2xl border border-[var(--df-edge)] bg-[var(--df-paper)] p-5 text-[var(--df-ink)] shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-[var(--df-action)] hover:bg-[var(--df-hover)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)] motion-reduce:transform-none">
+            <span class="flex items-start justify-between gap-4">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                <span class="grid size-9 place-items-center rounded-lg bg-[var(--df-surface-muted)] text-[var(--df-muted)] transition group-hover:bg-[var(--df-action-soft)] group-hover:text-[var(--df-action)]" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </span>
+            <span class="mt-5 block min-w-0">
+                <span class="block break-words text-lg font-semibold leading-6 group-hover:text-[var(--df-action)]">{{ $path->title }}</span>
+                @if($path->description)<span class="mt-2 block line-clamp-2 whitespace-pre-wrap text-sm leading-6 text-[var(--df-muted)]">{{ $path->description }}</span>@endif
+            </span>
+            <span class="mt-5 flex items-center justify-between gap-3 border-t border-[var(--df-edge)] pt-3 text-xs text-[var(--df-muted)]"><span>{{ $path->modules->count() }} modul · {{ $path->modules->sum(fn ($module) => $module->lessons->count()) }} materi</span><span class="font-semibold text-[var(--df-action)]">Buka topik</span></span>
+        </a>
     @empty
         <x-ui.panel>
             <div class="max-w-xl">
-                <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                <span class="grid size-11 place-items-center rounded-xl bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
                 <h2 class="mt-4 font-semibold">Belum ada topik pembelajaran</h2>
                 <p class="mt-2 text-sm leading-6 text-zinc-600">Mulai dari satu topik. Kamu bisa menambahkan modul dan beberapa materi di dalam setiap modul.</p>
-                <a href="{{ route('learning.topics.create') }}" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"><i class="fa-solid fa-plus" aria-hidden="true"></i>Buat topik pertama</a>
+                <x-ui.button :href="route('learning.topics.create')" class="mt-4"><i class="fa-solid fa-plus" aria-hidden="true"></i>Buat topik pertama</x-ui.button>
             </div>
         </x-ui.panel>
     @endforelse

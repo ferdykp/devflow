@@ -3,23 +3,39 @@
 @section('page-heading', 'Modul pembelajaran')
 @section('content')
 <x-ui.page-heading eyebrow="{{ $path->title }}" :title="$module->title" description="Catatan materi dalam modul ini.">
-    <a href="{{ route('learning.paths.show', $path) }}" class="inline-flex min-h-10 items-center text-sm font-medium text-blue-700">← Kembali ke topik</a>
-    <a href="{{ route('learning.modules.edit', [$path, $module]) }}" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Ubah modul</a>
-    <a href="{{ route('learning.materials.create', [$path, $module]) }}" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"><i class="fa-solid fa-plus" aria-hidden="true"></i>Catat materi</a>
+    <x-ui.button :href="route('learning.paths.show', $path)" variant="secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Kembali ke topik</x-ui.button>
+    <x-ui.button :href="route('learning.modules.edit', [$path, $module])" variant="secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Ubah modul</x-ui.button>
+    <x-ui.button :href="route('learning.materials.create', [$path, $module])"><i class="fa-solid fa-plus" aria-hidden="true"></i>Catat materi</x-ui.button>
 </x-ui.page-heading>
 
 <x-ui.panel>
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div><h2 class="font-semibold">Materi</h2><p class="mt-1 text-sm text-zinc-500">{{ $module->lessons->count() }} catatan</p></div>
-        @if($module->lessons->isNotEmpty())
-            <a href="{{ route('learning.materials.create', [$path, $module]) }}" class="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-plus" aria-hidden="true"></i>Catat materi</a>
-        @endif
     </div>
-    <ul class="mt-3 divide-y divide-zinc-100">
+    <ul class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3" aria-label="Daftar materi">
         @forelse($module->lessons as $lesson)
-            <li><a href="{{ route('learning.materials.show', $lesson) }}" class="flex min-h-14 items-center justify-between gap-3 py-3"><span class="min-w-0"><span class="block truncate font-medium text-zinc-900">{{ $lesson->title }}</span><span class="mt-1 block text-xs text-zinc-500">{{ $lesson->materials_markdown ? \Illuminate\Support\Str::limit(strip_tags($lesson->materials_markdown), 120) : 'Belum ada isi catatan' }}</span></span><i class="fa-solid fa-chevron-right shrink-0 text-xs text-zinc-400" aria-hidden="true"></i></a></li>
+            <li class="min-w-0">
+                <a href="{{ route('learning.materials.show', $lesson) }}" class="group flex min-h-44 h-full flex-col justify-between gap-5 rounded-xl border border-[var(--df-edge)] bg-[var(--df-paper)] p-5 text-[var(--df-ink)] shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-[var(--df-action)] hover:bg-[var(--df-hover)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)] motion-reduce:transform-none">
+                    <span class="flex min-w-0 items-start justify-between gap-4">
+                        <span class="min-w-0">
+                            <span class="block break-words text-base font-semibold leading-6 group-hover:text-[var(--df-action)]">{{ $lesson->title }}</span>
+                            <span class="mt-2 block text-sm leading-6 text-[var(--df-muted)]">{{ $lesson->materials_markdown ? \Illuminate\Support\Str::limit(strip_tags($lesson->materials_markdown), 140) : 'Belum ada isi catatan.' }}</span>
+                        </span>
+                        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--df-surface-muted)] text-[var(--df-muted)] transition group-hover:bg-[var(--df-action-soft)] group-hover:text-[var(--df-action)]" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+                    </span>
+                    <span class="flex items-center justify-between gap-3 border-t border-[var(--df-edge)] pt-3 text-xs text-[var(--df-muted)]">
+                        <span>{{ $lesson->materials->count() }} lampiran</span>
+                        <span class="font-semibold text-[var(--df-action)]">Buka catatan</span>
+                    </span>
+                </a>
+            </li>
         @empty
-            <li class="py-6 text-center"><p class="text-sm text-zinc-500">Belum ada materi di modul ini.</p><a href="{{ route('learning.materials.create', [$path, $module]) }}" class="mt-3 inline-flex min-h-10 items-center rounded-lg bg-blue-50 px-3 text-sm font-semibold text-blue-700 hover:bg-blue-100">Catat materi pertama</a></li>
+            <li class="col-span-full rounded-xl border border-dashed border-[var(--df-edge)] bg-[var(--df-canvas)] px-5 py-10 text-center">
+                <span class="mx-auto grid size-11 place-items-center rounded-xl bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i></span>
+                <h3 class="mt-3 font-semibold text-[var(--df-ink)]">Belum ada materi</h3>
+                <p class="mt-1 text-sm text-[var(--df-muted)]">Mulai catat materi pertama untuk modul ini.</p>
+                <x-ui.button :href="route('learning.materials.create', [$path, $module])" class="mt-4"><i class="fa-solid fa-plus" aria-hidden="true"></i>Catat materi</x-ui.button>
+            </li>
         @endforelse
     </ul>
 </x-ui.panel>
