@@ -15,20 +15,26 @@ class PushSubscriptionController extends Controller
 {
     public function test(Request $request, WebPushDelivery $webPushDelivery): JsonResponse
     {
-        $sentCount = $webPushDelivery->sendToUser($request->user(), [
+        $data = $request->validate([
+            'endpoint' => ['required', 'string', 'url', 'starts_with:https://', 'max:4096'],
+        ]);
+
+        $acceptedCount = $webPushDelivery->sendToUser($request->user(), [
             'title' => 'Notifikasi DevFlow berhasil',
             'body' => 'Push dari perangkat ini sudah diterima.',
             'url' => route('settings.index'),
             'tag' => 'devflow-push-test',
-        ]);
+        ], hash('sha256', $data['endpoint']));
 
-        if ($sentCount === 0) {
+        if ($acceptedCount === 0) {
             return response()->json([
-                'message' => 'Server belum berhasil mengirim push ke perangkat ini. Periksa konfigurasi VAPID, langganan perangkat, dan log server.',
+                'message' => 'Layanan push belum menerima notifikasi untuk perangkat ini. Periksa langganan dan log server.',
             ], 422);
         }
 
-        return response()->json(['message' => 'Push percobaan dikirim. Periksa notifikasi di HP.']);
+        return response()->json([
+            'message' => 'Layanan push menerima tes untuk perangkat ini. Ini belum memastikan notifikasi tampil di HP.',
+        ]);
     }
 
     public function store(Request $request): JsonResponse

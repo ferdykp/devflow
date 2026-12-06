@@ -398,18 +398,29 @@ if (webPushControls) {
     pushStatus.textContent = 'Mengirim notifikasi percobaan…';
 
     try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.getSubscription();
+
+      if (!subscription) {
+        throw new Error('Perangkat ini belum memiliki langganan push.');
+      }
+
       const response = await fetch(webPushControls.dataset.testUrl, {
         method: 'POST',
         credentials: 'same-origin',
         headers: {
           'Accept': 'application/json',
+          'Content-Type': 'application/json',
           'X-CSRF-TOKEN': csrfToken,
         },
+        body: JSON.stringify({ endpoint: subscription.endpoint }),
       });
       const result = await response.json();
       pushStatus.textContent = result.message || 'Server tidak memberikan status pengiriman.';
-    } catch {
-      pushStatus.textContent = 'Tidak dapat menghubungi server untuk mengirim tes push.';
+    } catch (error) {
+      pushStatus.textContent = error instanceof Error
+        ? error.message
+        : 'Tidak dapat menghubungi server untuk mengirim tes push.';
     } finally {
       testPushButton.disabled = false;
     }

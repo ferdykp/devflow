@@ -15,7 +15,7 @@ class WebPushDelivery
     /**
      * @param  array<string, mixed>  $payload
      */
-    public function sendToUser(User $user, array $payload): int
+    public function sendToUser(User $user, array $payload, ?string $endpointHash = null): int
     {
         $subject = config('services.webpush.subject');
         $publicKey = config('services.webpush.public_key');
@@ -27,7 +27,13 @@ class WebPushDelivery
         }
 
         try {
-            $subscriptions = DB::table('push_subscriptions')->where('user_id', $user->id)->get();
+            $subscriptionQuery = DB::table('push_subscriptions')->where('user_id', $user->id);
+
+            if ($endpointHash !== null) {
+                $subscriptionQuery->where('endpoint_hash', $endpointHash);
+            }
+
+            $subscriptions = $subscriptionQuery->get();
         } catch (Throwable $exception) {
             Log::warning('DevFlow could not load push subscriptions.', [
                 'user_id' => $user->id,
