@@ -17,6 +17,7 @@ class PushSubscriptionController extends Controller
     {
         $data = $request->validate([
             'endpoint' => ['required', 'string', 'url', 'starts_with:https://', 'max:4096'],
+            'test_id' => ['required', 'uuid'],
         ]);
 
         $acceptedCount = $webPushDelivery->sendToUser($request->user(), [
@@ -24,6 +25,7 @@ class PushSubscriptionController extends Controller
             'body' => 'Push dari perangkat ini sudah diterima.',
             'url' => route('settings.index'),
             'tag' => 'devflow-push-test',
+            'test_id' => $data['test_id'],
         ], hash('sha256', $data['endpoint']));
 
         if ($acceptedCount === 0) {
@@ -33,7 +35,7 @@ class PushSubscriptionController extends Controller
         }
 
         return response()->json([
-            'message' => 'Layanan push menerima tes untuk perangkat ini. Ini belum memastikan notifikasi tampil di HP.',
+            'message' => 'Layanan push menerima tes untuk perangkat ini. Menunggu konfirmasi dari HP…',
         ]);
     }
 

@@ -396,6 +396,8 @@ if (webPushControls) {
   const testPush = async () => {
     testPushButton.disabled = true;
     pushStatus.textContent = 'Mengirim notifikasi percobaan…';
+    let timeoutId;
+    let messageHandler;
 
     try {
       const registration = await navigator.serviceWorker.ready;
@@ -405,6 +407,23 @@ if (webPushControls) {
         throw new Error('Perangkat ini belum memiliki langganan push.');
       }
 
+      const testId = crypto.randomUUID();
+      const pushDeliveryConfirmation = new Promise((resolve) => {
+        messageHandler = (event) => {
+          if (event.data?.type !== 'devflow-push-test-received' || event.data?.testId !== testId) return;
+
+          window.navigator.serviceWorker.removeEventListener('message', messageHandler);
+          window.clearTimeout(timeoutId);
+          resolve(true);
+        };
+
+        window.navigator.serviceWorker.addEventListener('message', messageHandler);
+        timeoutId = window.setTimeout(() => {
+          window.navigator.serviceWorker.removeEventListener('message', messageHandler);
+          resolve(false);
+        }, 15000);
+      });
+
       const response = await fetch(webPushControls.dataset.testUrl, {
         method: 'POST',
         credentials: 'same-origin',
@@ -413,15 +432,25 @@ if (webPushControls) {
           'Content-Type': 'application/json',
           'X-CSRF-TOKEN': csrfToken,
         },
-        body: JSON.stringify({ endpoint: subscription.endpoint }),
+        body: JSON.stringify({ endpoint: subscription.endpoint, test_id: testId }),
       });
       const result = await response.json();
       pushStatus.textContent = result.message || 'Server tidak memberikan status pengiriman.';
+
+      if (!response.ok) return;
+
+      const receivedByServiceWorker = await pushDeliveryConfirmation;
+
+      pushStatus.textContent = receivedByServiceWorker
+        ? 'HP menerima tes dan browser meminta Android menampilkan notifikasi. Periksa panel notifikasi.'
+        : 'Layanan push menerima tes, tetapi HP tidak mengonfirmasi push diterima dalam 15 detik.';
     } catch (error) {
       pushStatus.textContent = error instanceof Error
         ? error.message
         : 'Tidak dapat menghubungi server untuk mengirim tes push.';
     } finally {
+      if (timeoutId) window.clearTimeout(timeoutId);
+      if (messageHandler) window.navigator.serviceWorker.removeEventListener('message', messageHandler);
       testPushButton.disabled = false;
     }
   };

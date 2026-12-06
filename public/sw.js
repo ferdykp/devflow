@@ -45,6 +45,14 @@ self.addEventListener('push', (event) => {
     badge: '/icons/icon-192.png',
     tag: payload.tag || 'devflow-reminder',
     data: { url: safeUrl },
+  }).then(async () => {
+    if (!payload.test_id) return;
+
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    clients.forEach((client) => client.postMessage({
+      type: 'devflow-push-test-received',
+      testId: payload.test_id,
+    }));
   }));
 });
 
