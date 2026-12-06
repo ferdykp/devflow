@@ -91,14 +91,30 @@ class WebPushDelivery
         try {
             foreach ($webPush->flush() as $report) {
                 $subscriptionId = $subscriptionIdsByEndpoint[$report->getEndpoint()] ?? null;
+                $statusCode = $report->getResponse()?->getStatusCode();
+                $endpointHost = parse_url($report->getEndpoint(), PHP_URL_HOST);
 
                 if ($report->isSuccess()) {
                     $sentCount++;
+
+                    Log::info('DevFlow push service accepted delivery.', [
+                        'user_id' => $user->id,
+                        'subscription_id' => $subscriptionId,
+                        'endpoint_host' => $endpointHost,
+                        'status_code' => $statusCode,
+                    ]);
 
                     continue;
                 }
 
                 if ($report->isSubscriptionExpired() && $subscriptionId !== null) {
+                    Log::warning('DevFlow push subscription expired.', [
+                        'user_id' => $user->id,
+                        'subscription_id' => $subscriptionId,
+                        'endpoint_host' => $endpointHost,
+                        'status_code' => $statusCode,
+                    ]);
+
                     DB::table('push_subscriptions')->where('id', $subscriptionId)->delete();
 
                     continue;
@@ -107,6 +123,8 @@ class WebPushDelivery
                 Log::warning('DevFlow push delivery failed.', [
                     'user_id' => $user->id,
                     'subscription_id' => $subscriptionId,
+                    'endpoint_host' => $endpointHost,
+                    'status_code' => $statusCode,
                     'reason' => $report->getReason(),
                 ]);
             }
