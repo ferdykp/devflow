@@ -208,6 +208,8 @@ Route::middleware(['auth', 'cache-history'])->group(function () {
     Route::patch('/settings/profile', [UserSettingsController::class, 'updateProfile'])->name('settings.profile.update');
     Route::patch('/settings/work-schedule', [UserSettingsController::class, 'updateWorkSchedule'])->name('settings.work-schedule.update');
     Route::patch('/settings/notifications', [UserSettingsController::class, 'updateNotifications'])->name('settings.notifications.update');
+    Route::post('/settings/notifications/push-test', [PushSubscriptionController::class, 'test'])
+        ->middleware('throttle:5,1')->name('settings.push-subscriptions.test');
     Route::post('/settings/notifications/push-subscriptions', [PushSubscriptionController::class, 'store'])
         ->middleware('throttle:30,1')->name('settings.push-subscriptions.store');
     Route::delete('/settings/notifications/push-subscriptions', [PushSubscriptionController::class, 'destroy'])

@@ -382,6 +382,7 @@ const webPushControls = document.querySelector('[data-webpush-controls]');
 if (webPushControls) {
   const enablePushButton = webPushControls.querySelector('[data-webpush-enable]');
   const disablePushButton = webPushControls.querySelector('[data-webpush-disable]');
+  const testPushButton = webPushControls.querySelector('[data-webpush-test]');
   const pushStatus = webPushControls.querySelector('[data-webpush-status]');
   const vapidPublicKey = webPushControls.dataset.publicKey;
   const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
@@ -389,6 +390,29 @@ if (webPushControls) {
   const setPushEnabled = (enabled) => {
     enablePushButton.hidden = enabled;
     disablePushButton.hidden = !enabled;
+    testPushButton.hidden = !enabled;
+  };
+
+  const testPush = async () => {
+    testPushButton.disabled = true;
+    pushStatus.textContent = 'Mengirim notifikasi percobaan…';
+
+    try {
+      const response = await fetch(webPushControls.dataset.testUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Accept': 'application/json',
+          'X-CSRF-TOKEN': csrfToken,
+        },
+      });
+      const result = await response.json();
+      pushStatus.textContent = result.message || 'Server tidak memberikan status pengiriman.';
+    } catch {
+      pushStatus.textContent = 'Tidak dapat menghubungi server untuk mengirim tes push.';
+    } finally {
+      testPushButton.disabled = false;
+    }
   };
 
   const base64UrlToUint8Array = (value) => {
@@ -511,6 +535,8 @@ if (webPushControls) {
       disablePushButton.disabled = false;
     }
   });
+
+  testPushButton.addEventListener('click', testPush);
 
   checkPushSubscription();
 }

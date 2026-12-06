@@ -21,10 +21,12 @@
             <div class="mt-4" data-webpush-controls
                 data-public-key="{{ $webPushPublicKey }}"
                 data-store-url="{{ route('settings.push-subscriptions.store', [], false) }}"
-                data-delete-url="{{ route('settings.push-subscriptions.destroy', [], false) }}">
+                data-delete-url="{{ route('settings.push-subscriptions.destroy', [], false) }}"
+                data-test-url="{{ route('settings.push-subscriptions.test', [], false) }}">
                 <div class="flex flex-wrap gap-2">
                     <button type="button" data-webpush-enable class="min-h-10 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700">Aktifkan di perangkat ini</button>
                     <button type="button" data-webpush-disable hidden class="min-h-10 rounded-lg border border-zinc-300 px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">Matikan di perangkat ini</button>
+                    <button type="button" data-webpush-test hidden class="min-h-10 rounded-lg border border-zinc-300 px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">Kirim tes push</button>
                 </div>
                 <p class="mt-2 text-sm text-zinc-500" data-webpush-status aria-live="polite">Memeriksa dukungan notifikasi perangkat…</p>
             </div>

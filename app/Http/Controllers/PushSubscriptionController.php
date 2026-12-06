@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\WebPushDelivery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -12,6 +13,24 @@ use Illuminate\Validation\ValidationException;
 
 class PushSubscriptionController extends Controller
 {
+    public function test(Request $request, WebPushDelivery $webPushDelivery): JsonResponse
+    {
+        $sentCount = $webPushDelivery->sendToUser($request->user(), [
+            'title' => 'Notifikasi DevFlow berhasil',
+            'body' => 'Push dari perangkat ini sudah diterima.',
+            'url' => route('settings.index'),
+            'tag' => 'devflow-push-test',
+        ]);
+
+        if ($sentCount === 0) {
+            return response()->json([
+                'message' => 'Server belum berhasil mengirim push ke perangkat ini. Periksa konfigurasi VAPID, langganan perangkat, dan log server.',
+            ], 422);
+        }
+
+        return response()->json(['message' => 'Push percobaan dikirim. Periksa notifikasi di HP.']);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
