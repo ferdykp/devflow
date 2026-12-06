@@ -13,9 +13,9 @@ use Throwable;
 class WebPushDelivery
 {
     /**
-     * @param  array<string, mixed>  $payload
+     * @param  array<string, mixed>|null  $payload
      */
-    public function sendToUser(User $user, array $payload, ?string $endpointHash = null): int
+    public function sendToUser(User $user, ?array $payload, ?string $endpointHash = null): int
     {
         $subject = config('services.webpush.subject');
         $publicKey = config('services.webpush.public_key');
@@ -75,7 +75,7 @@ class WebPushDelivery
                         ],
                         'contentEncoding' => $storedSubscription->content_encoding,
                     ]),
-                    json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
+                    $payload === null ? null : json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
                 );
             } catch (Throwable $exception) {
                 Log::warning('DevFlow could not prepare a push subscription.', [

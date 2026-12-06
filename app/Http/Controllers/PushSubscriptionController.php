@@ -17,16 +17,20 @@ class PushSubscriptionController extends Controller
     {
         $data = $request->validate([
             'endpoint' => ['required', 'string', 'url', 'starts_with:https://', 'max:4096'],
-            'test_id' => ['required', 'uuid'],
+            'test_id' => ['nullable', 'uuid'],
+            'without_payload' => ['nullable', 'boolean'],
         ]);
 
-        $acceptedCount = $webPushDelivery->sendToUser($request->user(), [
+        $withoutPayload = (bool) ($data['without_payload'] ?? false);
+        $payload = $withoutPayload ? null : [
             'title' => 'Notifikasi DevFlow berhasil',
             'body' => 'Push dari perangkat ini sudah diterima.',
             'url' => route('settings.index'),
             'tag' => 'devflow-push-test',
             'test_id' => $data['test_id'],
-        ], hash('sha256', $data['endpoint']));
+        ];
+
+        $acceptedCount = $webPushDelivery->sendToUser($request->user(), $payload, hash('sha256', $data['endpoint']));
 
         if ($acceptedCount === 0) {
             return response()->json([
@@ -35,7 +39,9 @@ class PushSubscriptionController extends Controller
         }
 
         return response()->json([
-            'message' => 'Layanan push menerima tes untuk perangkat ini. Menunggu konfirmasi dari HP…',
+            'message' => $withoutPayload
+                ? 'Layanan push menerima tes tanpa payload. Periksa panel notifikasi HP.'
+                : 'Layanan push menerima tes untuk perangkat ini. Menunggu konfirmasi dari HP…',
         ]);
     }
 

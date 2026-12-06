@@ -383,6 +383,7 @@ if (webPushControls) {
   const enablePushButton = webPushControls.querySelector('[data-webpush-enable]');
   const disablePushButton = webPushControls.querySelector('[data-webpush-disable]');
   const testPushButton = webPushControls.querySelector('[data-webpush-test]');
+  const rawTestPushButton = webPushControls.querySelector('[data-webpush-raw-test]');
   const localTestPushButton = webPushControls.querySelector('[data-webpush-local-test]');
   const pushStatus = webPushControls.querySelector('[data-webpush-status]');
   const vapidPublicKey = webPushControls.dataset.publicKey;
@@ -392,6 +393,7 @@ if (webPushControls) {
     enablePushButton.hidden = enabled;
     disablePushButton.hidden = !enabled;
     testPushButton.hidden = !enabled;
+    rawTestPushButton.hidden = !enabled;
     localTestPushButton.hidden = !enabled;
   };
 
@@ -418,9 +420,10 @@ if (webPushControls) {
     }
   };
 
-  const testPush = async () => {
-    testPushButton.disabled = true;
-    pushStatus.textContent = 'Mengirim notifikasi percobaan…';
+  const testPush = async (withoutPayload = false) => {
+    const activeButton = withoutPayload ? rawTestPushButton : testPushButton;
+    activeButton.disabled = true;
+    pushStatus.textContent = withoutPayload ? 'Mengirim tes push tanpa payload…' : 'Mengirim notifikasi percobaan…';
     let timeoutId;
     let messageHandler;
 
@@ -449,7 +452,7 @@ if (webPushControls) {
         throw new Error('Perangkat ini belum memiliki langganan push.');
       }
 
-      const testId = crypto.randomUUID();
+      const testId = withoutPayload ? null : crypto.randomUUID();
       const pushDeliveryConfirmation = new Promise((resolve) => {
         messageHandler = (event) => {
           if (!['devflow-push-test-shown', 'devflow-push-test-failed'].includes(event.data?.type)
@@ -475,7 +478,7 @@ if (webPushControls) {
           'Content-Type': 'application/json',
           'X-CSRF-TOKEN': csrfToken,
         },
-        body: JSON.stringify({ endpoint: subscription.endpoint, test_id: testId }),
+        body: JSON.stringify({ endpoint: subscription.endpoint, test_id: testId, without_payload: withoutPayload }),
       });
       const result = await response.json();
       pushStatus.textContent = result.message || 'Server tidak memberikan status pengiriman.';
@@ -483,6 +486,18 @@ if (webPushControls) {
       if (!response.ok) return;
 
       const pushStatusResult = await pushDeliveryConfirmation;
+
+      if (withoutPayload) {
+        if (pushStatusResult === 'devflow-push-test-shown') {
+          pushStatus.textContent = 'Push tanpa payload diterima browser dan notifikasi diminta tampil. Ini mengarah ke masalah payload terenkripsi.';
+        } else if (pushStatusResult === 'devflow-push-test-failed') {
+          pushStatus.textContent = 'Push tanpa payload sampai ke browser, tetapi notifikasi gagal ditampilkan.';
+        } else {
+          pushStatus.textContent = 'Layanan push menerima tes tanpa payload, tetapi browser tidak mengonfirmasi dalam 15 detik.';
+        }
+
+        return;
+      }
 
       if (pushStatusResult === 'devflow-push-test-shown') {
         pushStatus.textContent = 'Push diterima browser dan Android diminta menampilkan notifikasi. Periksa panel notifikasi.';
@@ -498,7 +513,7 @@ if (webPushControls) {
     } finally {
       if (timeoutId) window.clearTimeout(timeoutId);
       if (messageHandler) window.navigator.serviceWorker.removeEventListener('message', messageHandler);
-      testPushButton.disabled = false;
+      activeButton.disabled = false;
     }
   };
 
@@ -623,7 +638,8 @@ if (webPushControls) {
     }
   });
 
-  testPushButton.addEventListener('click', testPush);
+  testPushButton.addEventListener('click', () => testPush(false));
+  rawTestPushButton.addEventListener('click', () => testPush(true));
   localTestPushButton.addEventListener('click', testLocalNotification);
 
   checkPushSubscription();
