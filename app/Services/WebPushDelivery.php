@@ -50,7 +50,7 @@ class WebPushDelivery
         try {
             $webPush = new WebPush(
                 ['VAPID' => ['subject' => $subject, 'publicKey' => $publicKey, 'privateKey' => $privateKey]],
-                ['TTL' => 3600, 'urgency' => 'normal', 'topic' => 'daily-commit', 'contentType' => 'application/json'],
+                ['TTL' => 3600, 'urgency' => 'high', 'topic' => 'daily-commit', 'contentType' => 'application/json'],
             );
         } catch (Throwable $exception) {
             Log::warning('DevFlow Web Push configuration is invalid.', [
