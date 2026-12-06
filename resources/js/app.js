@@ -378,6 +378,143 @@ if ('serviceWorker' in navigator && (window.isSecureContext || location.hostname
     });
 }
 
+const webPushControls = document.querySelector('[data-webpush-controls]');
+if (webPushControls) {
+  const enablePushButton = webPushControls.querySelector('[data-webpush-enable]');
+  const disablePushButton = webPushControls.querySelector('[data-webpush-disable]');
+  const pushStatus = webPushControls.querySelector('[data-webpush-status]');
+  const vapidPublicKey = webPushControls.dataset.publicKey;
+  const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+
+  const setPushEnabled = (enabled) => {
+    enablePushButton.hidden = enabled;
+    disablePushButton.hidden = !enabled;
+  };
+
+  const base64UrlToUint8Array = (value) => {
+    const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+    const paddedBase64 = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+    const rawData = window.atob(paddedBase64);
+
+    return Uint8Array.from(rawData, (character) => character.charCodeAt(0));
+  };
+
+  const saveSubscription = async (subscription) => {
+    const response = await fetch(webPushControls.dataset.storeUrl, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': csrfToken,
+      },
+      body: JSON.stringify(subscription),
+    });
+
+    if (!response.ok) {
+      throw new Error('DevFlow gagal menyimpan langganan push perangkat ini.');
+    }
+  };
+
+  const checkPushSubscription = async () => {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      pushStatus.textContent = 'Browser di perangkat ini belum mendukung notifikasi push.';
+      enablePushButton.disabled = true;
+
+      return;
+    }
+
+    if (Notification.permission === 'denied') {
+      pushStatus.textContent = 'Izin notifikasi diblokir. Ubah izin DevFlow di pengaturan browser atau perangkat.';
+
+      return;
+    }
+
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.getSubscription();
+
+      if (subscription) {
+        await saveSubscription(subscription.toJSON());
+        setPushEnabled(true);
+        pushStatus.textContent = 'Push aktif pada perangkat ini.';
+
+        return;
+      }
+
+      setPushEnabled(false);
+      pushStatus.textContent = 'Push belum aktif pada perangkat ini.';
+    } catch {
+      pushStatus.textContent = 'DevFlow belum dapat memeriksa langganan push perangkat ini.';
+    }
+  };
+
+  enablePushButton.addEventListener('click', async () => {
+    enablePushButton.disabled = true;
+    pushStatus.textContent = 'Meminta izin notifikasi…';
+
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        pushStatus.textContent = 'Izin notifikasi belum diberikan.';
+
+        return;
+      }
+
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: base64UrlToUint8Array(vapidPublicKey),
+      });
+
+      await saveSubscription(subscription.toJSON());
+      setPushEnabled(true);
+      pushStatus.textContent = 'Push aktif pada perangkat ini.';
+    } catch {
+      pushStatus.textContent = 'Push gagal diaktifkan. Pastikan DevFlow dibuka lewat HTTPS dan izin notifikasi tersedia.';
+    } finally {
+      enablePushButton.disabled = false;
+    }
+  });
+
+  disablePushButton.addEventListener('click', async () => {
+    disablePushButton.disabled = true;
+
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.getSubscription();
+
+      if (subscription) {
+        const response = await fetch(webPushControls.dataset.deleteUrl, {
+          method: 'DELETE',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+          },
+          body: JSON.stringify({ endpoint: subscription.endpoint }),
+        });
+
+        if (!response.ok) {
+          throw new Error('Subscription deletion failed.');
+        }
+
+        await subscription.unsubscribe();
+      }
+
+      setPushEnabled(false);
+      pushStatus.textContent = 'Push dinonaktifkan pada perangkat ini.';
+    } catch {
+      pushStatus.textContent = 'Push gagal dinonaktifkan. Coba lagi.';
+    } finally {
+      disablePushButton.disabled = false;
+    }
+  });
+
+  checkPushSubscription();
+}
+
 // Command palette (progressive enhancement; links always navigate normally).
 const navigationProgress = document.getElementById('df-navigation-progress');
 document.addEventListener('click', (event) => {

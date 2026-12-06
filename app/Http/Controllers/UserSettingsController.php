@@ -15,6 +15,10 @@ class UserSettingsController extends Controller
         return view('settings.index', [
             'timezone' => $request->user()->timezone ?: 'Asia/Jakarta',
             'preferences' => $request->user()->preferences ?? [],
+            'webPushEnabled' => filled(config('services.webpush.subject'))
+                && filled(config('services.webpush.public_key'))
+                && filled(config('services.webpush.private_key')),
+            'webPushPublicKey' => config('services.webpush.public_key'),
         ]);
     }
 

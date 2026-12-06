@@ -23,6 +23,7 @@ use App\Http\Controllers\ProjectDevelopmentContextController;
 use App\Http\Controllers\ProjectExtrasController;
 use App\Http\Controllers\ProjectInsightsController;
 use App\Http\Controllers\ProjectResumeController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\RoutineController;
 use App\Http\Controllers\ScopeController;
 use App\Http\Controllers\TaskChecklistController;
@@ -207,6 +208,10 @@ Route::middleware(['auth', 'cache-history'])->group(function () {
     Route::patch('/settings/profile', [UserSettingsController::class, 'updateProfile'])->name('settings.profile.update');
     Route::patch('/settings/work-schedule', [UserSettingsController::class, 'updateWorkSchedule'])->name('settings.work-schedule.update');
     Route::patch('/settings/notifications', [UserSettingsController::class, 'updateNotifications'])->name('settings.notifications.update');
+    Route::post('/settings/notifications/push-subscriptions', [PushSubscriptionController::class, 'store'])
+        ->middleware('throttle:30,1')->name('settings.push-subscriptions.store');
+    Route::delete('/settings/notifications/push-subscriptions', [PushSubscriptionController::class, 'destroy'])
+        ->middleware('throttle:30,1')->name('settings.push-subscriptions.destroy');
     Route::get('/notifications', [UserSettingsController::class, 'notificationCenter'])->name('notifications.index');
     Route::patch('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
     Route::patch('/notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');

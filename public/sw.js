@@ -26,3 +26,41 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
   }
 });
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+
+  try {
+    payload = event.data?.json() || {};
+  } catch {
+    payload = { body: event.data?.text() || '' };
+  }
+
+  const notificationUrl = new URL(payload.url || '/notifications', self.location.origin);
+  const safeUrl = notificationUrl.origin === self.location.origin ? notificationUrl.href : self.location.origin + '/notifications';
+
+  event.waitUntil(self.registration.showNotification(payload.title || 'Pengingat DevFlow', {
+    body: payload.body || 'Ada pengingat baru di DevFlow.',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    tag: payload.tag || 'devflow-reminder',
+    data: { url: safeUrl },
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+
+  const targetUrl = new URL(event.notification.data?.url || '/notifications', self.location.origin);
+  const safeUrl = targetUrl.origin === self.location.origin ? targetUrl.href : self.location.origin + '/notifications';
+
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+    const existingClient = clients.find((client) => client.url.startsWith(self.location.origin));
+
+    if (existingClient) {
+      return existingClient.navigate(safeUrl).then(() => existingClient.focus());
+    }
+
+    return self.clients.openWindow(safeUrl);
+  }));
+});

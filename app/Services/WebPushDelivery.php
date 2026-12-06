@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\User;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Minishlink\WebPush\Subscription;
+use Minishlink\WebPush\WebPush;
+use Throwable;
+
+class WebPushDelivery
+{
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public function sendToUser(User $user, array $payload): int
+    {
+        $subject = config('services.webpush.subject');
+        $publicKey = config('services.webpush.public_key');
+        $privateKey = config('services.webpush.private_key');
+
+        if (! is_string($subject) || ! is_string($publicKey) || ! is_string($privateKey)
+            || $subject === '' || $publicKey === '' || $privateKey === '') {
+            return 0;
+        }
+
+        try {
+            $subscriptions = DB::table('push_subscriptions')->where('user_id', $user->id)->get();
+        } catch (Throwable $exception) {
+            Log::warning('DevFlow could not load push subscriptions.', [
+                'user_id' => $user->id,
+                'exception_type' => $exception::class,
+            ]);
+
+            return 0;
+        }
+
+        if ($subscriptions->isEmpty()) {
+            return 0;
+        }
+
+        try {
+            $webPush = new WebPush(
+                ['VAPID' => ['subject' => $subject, 'publicKey' => $publicKey, 'privateKey' => $privateKey]],
+                ['TTL' => 3600, 'urgency' => 'normal', 'topic' => 'daily-commit', 'contentType' => 'application/json'],
+            );
+        } catch (Throwable $exception) {
+            Log::warning('DevFlow Web Push configuration is invalid.', [
+                'exception_type' => $exception::class,
+            ]);
+
+            return 0;
+        }
+        $subscriptionIdsByEndpoint = [];
+
+        foreach ($subscriptions as $storedSubscription) {
+            try {
+                $endpoint = Crypt::decryptString($storedSubscription->endpoint);
+                $subscriptionIdsByEndpoint[$endpoint] = $storedSubscription->id;
+
+                $webPush->queueNotification(
+                    Subscription::create([
+                        'endpoint' => $endpoint,
+                        'keys' => [
+                            'p256dh' => $storedSubscription->public_key,
+                            'auth' => Crypt::decryptString($storedSubscription->auth_token),
+                        ],
+                        'contentEncoding' => $storedSubscription->content_encoding,
+                    ]),
+                    json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
+                );
+            } catch (Throwable $exception) {
+                Log::warning('DevFlow could not prepare a push subscription.', [
+                    'user_id' => $user->id,
+                    'subscription_id' => $storedSubscription->id,
+                    'exception_type' => $exception::class,
+                ]);
+            }
+        }
+
+        $sentCount = 0;
+
+        try {
+            foreach ($webPush->flush() as $report) {
+                $subscriptionId = $subscriptionIdsByEndpoint[$report->getEndpoint()] ?? null;
+
+                if ($report->isSuccess()) {
+                    $sentCount++;
+
+                    continue;
+                }
+
+                if ($report->isSubscriptionExpired() && $subscriptionId !== null) {
+                    DB::table('push_subscriptions')->where('id', $subscriptionId)->delete();
+
+                    continue;
+                }
+
+                Log::warning('DevFlow push delivery failed.', [
+                    'user_id' => $user->id,
+                    'subscription_id' => $subscriptionId,
+                    'reason' => $report->getReason(),
+                ]);
+            }
+        } catch (Throwable $exception) {
+            Log::warning('DevFlow push delivery could not reach the push service.', [
+                'user_id' => $user->id,
+                'exception_type' => $exception::class,
+            ]);
+        }
+
+        return $sentCount;
+    }
+}
