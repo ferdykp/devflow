@@ -383,6 +383,7 @@ if (webPushControls) {
   const enablePushButton = webPushControls.querySelector('[data-webpush-enable]');
   const disablePushButton = webPushControls.querySelector('[data-webpush-disable]');
   const testPushButton = webPushControls.querySelector('[data-webpush-test]');
+  const localTestPushButton = webPushControls.querySelector('[data-webpush-local-test]');
   const pushStatus = webPushControls.querySelector('[data-webpush-status]');
   const vapidPublicKey = webPushControls.dataset.publicKey;
   const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
@@ -391,6 +392,30 @@ if (webPushControls) {
     enablePushButton.hidden = enabled;
     disablePushButton.hidden = !enabled;
     testPushButton.hidden = !enabled;
+    localTestPushButton.hidden = !enabled;
+  };
+
+  const testLocalNotification = async () => {
+    localTestPushButton.disabled = true;
+    pushStatus.textContent = 'Meminta Android menampilkan notifikasi lokal…';
+
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.showNotification('Tes notifikasi DevFlow', {
+        body: 'Jika terlihat, izin dan tampilan notifikasi Android berfungsi.',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        tag: `devflow-local-test-${Date.now()}`,
+        data: { url: window.location.href },
+      });
+      pushStatus.textContent = 'Browser menerima permintaan menampilkan notifikasi lokal. Periksa panel HP.';
+    } catch (error) {
+      pushStatus.textContent = error instanceof Error
+        ? `Notifikasi lokal gagal: ${error.name}. Periksa izin notifikasi Android.`
+        : 'Notifikasi lokal gagal. Periksa izin notifikasi Android.';
+    } finally {
+      localTestPushButton.disabled = false;
+    }
   };
 
   const testPush = async () => {
@@ -599,6 +624,7 @@ if (webPushControls) {
   });
 
   testPushButton.addEventListener('click', testPush);
+  localTestPushButton.addEventListener('click', testLocalNotification);
 
   checkPushSubscription();
 }
