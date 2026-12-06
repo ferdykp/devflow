@@ -50,8 +50,17 @@ self.addEventListener('push', (event) => {
 
     const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     clients.forEach((client) => client.postMessage({
-      type: 'devflow-push-test-received',
+      type: 'devflow-push-test-shown',
       testId: payload.test_id,
+    }));
+  }).catch(async (error) => {
+    if (!payload.test_id) return;
+
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    clients.forEach((client) => client.postMessage({
+      type: 'devflow-push-test-failed',
+      testId: payload.test_id,
+      errorName: error?.name || 'NotificationError',
     }));
   }));
 });

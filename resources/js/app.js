@@ -401,6 +401,23 @@ if (webPushControls) {
 
     try {
       const registration = await navigator.serviceWorker.ready;
+      await registration.update();
+
+      if (registration.installing) {
+        const installingWorker = registration.installing;
+        await new Promise((resolve) => {
+          const finishWhenReady = () => {
+            if (installingWorker.state !== 'activated' && installingWorker.state !== 'redundant') return;
+
+            installingWorker.removeEventListener('statechange', finishWhenReady);
+            resolve();
+          };
+
+          installingWorker.addEventListener('statechange', finishWhenReady);
+          finishWhenReady();
+        });
+      }
+
       const subscription = await registration.pushManager.getSubscription();
 
       if (!subscription) {
@@ -410,17 +427,18 @@ if (webPushControls) {
       const testId = crypto.randomUUID();
       const pushDeliveryConfirmation = new Promise((resolve) => {
         messageHandler = (event) => {
-          if (event.data?.type !== 'devflow-push-test-received' || event.data?.testId !== testId) return;
+          if (!['devflow-push-test-shown', 'devflow-push-test-failed'].includes(event.data?.type)
+            || event.data?.testId !== testId) return;
 
           window.navigator.serviceWorker.removeEventListener('message', messageHandler);
           window.clearTimeout(timeoutId);
-          resolve(true);
+          resolve(event.data.type);
         };
 
         window.navigator.serviceWorker.addEventListener('message', messageHandler);
         timeoutId = window.setTimeout(() => {
           window.navigator.serviceWorker.removeEventListener('message', messageHandler);
-          resolve(false);
+          resolve('timeout');
         }, 15000);
       });
 
@@ -439,11 +457,15 @@ if (webPushControls) {
 
       if (!response.ok) return;
 
-      const receivedByServiceWorker = await pushDeliveryConfirmation;
+      const pushStatusResult = await pushDeliveryConfirmation;
 
-      pushStatus.textContent = receivedByServiceWorker
-        ? 'HP menerima tes dan browser meminta Android menampilkan notifikasi. Periksa panel notifikasi.'
-        : 'Layanan push menerima tes, tetapi HP tidak mengonfirmasi push diterima dalam 15 detik.';
+      if (pushStatusResult === 'devflow-push-test-shown') {
+        pushStatus.textContent = 'Push diterima browser dan Android diminta menampilkan notifikasi. Periksa panel notifikasi.';
+      } else if (pushStatusResult === 'devflow-push-test-failed') {
+        pushStatus.textContent = 'Browser menerima push, tetapi gagal meminta notifikasi tampil. Periksa izin notifikasi Android.';
+      } else {
+        pushStatus.textContent = 'Layanan push menerima tes, tetapi browser tidak mengonfirmasi dalam 15 detik.';
+      }
     } catch (error) {
       pushStatus.textContent = error instanceof Error
         ? error.message
