@@ -32,12 +32,12 @@
                 @endforeach
             </div>
         @else
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">@foreach(['Sen','Sel','Rab','Kam','Jum','Sab','Min'] as $weekday)<div class="px-2 py-1 text-xs font-medium text-zinc-500">{{ $weekday }}</div>@endforeach
+            <div class="overflow-x-auto pb-2" aria-label="Kalender bulanan, geser mendatar pada layar kecil"><div class="grid min-w-[630px] grid-cols-7 gap-2 xl:min-w-0">@foreach(['Sen','Sel','Rab','Kam','Jum','Sab','Min'] as $weekday)<div class="px-2 py-1 text-xs font-medium text-zinc-500">{{ $weekday }}</div>@endforeach
                 @foreach($dayGroups as $dayKey => $items)
                     @php($day = Carbon\CarbonImmutable::parse($dayKey, $timezone))
                     <section data-calendar-drop-date="{{ $dayKey }}" data-calendar-drop-hour="{{ (int) substr($workSchedule['start'] ?? '09:00', 0, 2) }}" class="min-h-28 overflow-hidden rounded-xl border transition-colors [&.is-over]:border-blue-400 [&.is-over]:bg-blue-50/50 {{ $day->month === $date->month ? 'border-zinc-200 bg-white' : 'border-zinc-100 bg-zinc-50/70' }} {{ $day->isToday() ? 'ring-1 ring-blue-300' : '' }}"><a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="flex min-h-9 items-center justify-between px-2 py-1.5"><span class="grid size-7 place-items-center rounded-full text-xs font-semibold {{ $day->isToday() ? 'bg-blue-600 text-white' : 'text-zinc-700' }}">{{ $day->format('d') }}</span><span class="text-[10px] text-zinc-400">{{ count($items) ?: '' }}</span></a><div class="space-y-1 px-1.5 pb-2">@foreach(collect($items)->take(3) as $item)<a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="block truncate rounded-md px-1.5 py-1 text-[10px] {{ $item['event']->all_day ? 'bg-violet-50 text-violet-800' : 'bg-blue-50 text-blue-800' }}">{{ $item['event']->all_day ? '' : $item['starts_at']->format('H:i').' ' }}{{ $item['event']->title }}</a>@endforeach @if(count($items) > 3)<a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="block px-1 text-[10px] font-medium text-blue-700">+{{ count($items) - 3 }} lainnya</a>@endif </div></section>
                 @endforeach
-            </div>
+            </div></div>
         @endif
     </section>
     <section class="grid gap-4 md:grid-cols-2" aria-label="Informasi kalender">

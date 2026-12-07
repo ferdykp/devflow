@@ -23,7 +23,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased">
+<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
     <div id="df-navigation-progress" class="df-navigation-progress" aria-hidden="true"></div>
     <button type="button" data-theme-toggle aria-label="Aktifkan tema terang" aria-pressed="true" class="fixed right-4 top-4 z-10 grid size-11 place-items-center rounded-xl border border-hairline bg-surface text-ink shadow-sm transition hover:bg-surface-muted" title="Ubah tema">
         <i class="fa-solid fa-sun" aria-hidden="true" data-theme-icon></i><span class="sr-only" data-theme-label>Tema terang</span>

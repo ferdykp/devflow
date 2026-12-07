@@ -29,8 +29,8 @@
             </a>
             <nav aria-label="Navigasi utama" class="flex items-center gap-2 sm:gap-3">
                 <button type="button" data-theme-toggle aria-label="Aktifkan tema terang" aria-pressed="true" class="grid size-10 place-items-center rounded-lg border border-hairline bg-surface text-ink transition hover:bg-surface-muted" title="Ubah tema"><i class="fa-solid fa-sun" aria-hidden="true" data-theme-icon></i><span class="sr-only" data-theme-label>Tema terang</span></button>
-                <a href="{{ route('home') }}" class="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-zinc-600 underline-offset-4 hover:text-[#651d32] hover:underline">Beranda</a>
-                <a href="{{ route('login') }}" class="inline-flex min-h-10 items-center rounded-lg bg-[#651d32] px-4 text-sm font-semibold text-white hover:bg-[#501528]">Masuk</a>
+                <a href="{{ route('home') }}" class="hidden min-h-11 items-center rounded-lg px-3 text-sm font-medium text-zinc-600 underline-offset-4 hover:text-brand hover:underline sm:inline-flex">Beranda</a>
+                <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-[var(--df-on-action)] hover:bg-[var(--df-action-hover)]">Masuk</a>
             </nav>
         </div>
     </header>
@@ -43,9 +43,9 @@
         <div class="mx-auto flex w-full max-w-[1100px] flex-col gap-4 px-5 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <span>© {{ date('Y') }} DevFlow</span>
             <nav aria-label="Informasi layanan" class="flex flex-wrap gap-x-5 gap-y-2">
-                <a href="{{ route('privacy') }}" class="underline-offset-4 hover:text-[#651d32] hover:underline">Kebijakan privasi</a>
-                <a href="{{ route('terms') }}" class="underline-offset-4 hover:text-[#651d32] hover:underline">Syarat layanan</a>
-                <a href="mailto:kpferdy@gmail.com" class="underline-offset-4 hover:text-[#651d32] hover:underline">Hubungi DevFlow</a>
+                <a href="{{ route('privacy') }}" class="underline-offset-4 hover:text-brand hover:underline">Kebijakan privasi</a>
+                <a href="{{ route('terms') }}" class="underline-offset-4 hover:text-brand hover:underline">Syarat layanan</a>
+                <a href="mailto:kpferdy@gmail.com" class="underline-offset-4 hover:text-brand hover:underline">Hubungi DevFlow</a>
             </nav>
         </div>
     </footer>
