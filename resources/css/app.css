@@ -116,6 +116,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--df-action); }
 .df-input { border-color: var(--df-edge) !important; border-radius: 11px !important; background: var(--df-paper) !important; color: var(--df-ink) !important; box-shadow: none !important; }
 .df-input:focus { border-color: var(--df-action) !important; box-shadow: 0 0 0 3px rgb(101 29 50 / 12%) !important; }
 .df-button { min-height: 44px; text-decoration: none; }
+.df-button > i { flex: none; inline-size: 1em; text-align: center; }
+.df-button > i:not([class*="text-"]) { font-size: .95em; }
 .df-button-primary { border: 1px solid var(--df-action); background: var(--df-action); color: var(--df-on-action); }
 .df-button-primary:hover { border-color: var(--df-action-hover); background: var(--df-action-hover); }
 .df-button-secondary { border: 1px solid var(--df-edge); background: var(--df-paper); color: var(--df-ink); }
@@ -194,6 +196,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--df-action); }
 [class~="bg-[#f8f4f0]"], [class~="bg-[#f7f2ed]"], [class~="bg-[#f3ebe5]"], [class~="bg-[#f8f9ff]"], [class~="bg-[#f4eee8]"] { background-color: var(--df-surface-muted) !important; }
 [class~="bg-[#eff4ff]"], [class~="bg-[#f1e2e5]"], [class~="bg-[#f0e1e3]"], [class~="bg-[#f5e9e9]"] { background-color: var(--df-action-soft) !important; }
 [class~="border-[#e8ddd6]"], [class~="border-[#e9ddd5]"], [class~="border-[#e9dfd9]"], [class~="border-[#e4d9d2]"], [class~="border-[#e2e7ee]"], [class~="border-[#e7ded5]"] { border-color: var(--df-edge) !important; }
+[class~="border-[#cdaab3]"], [class~="border-[#d9cec7]"], [class~="border-[#ead7d9]"], [class~="border-[#eaeae8]"], [class~="border-[#E4E4E7]"], [class~="border-[#542237]"], [class~="border-[#5e2a3b]"] { border-color: var(--df-edge) !important; }
+[class~="bg-[#faf6f2]"] { background-color: var(--df-canvas) !important; }
+[class~="hover:bg-[#faf6f2]"]:hover { background-color: var(--df-hover) !important; }
+[class~="bg-[#a34a62]"] { background-color: var(--df-action) !important; }
+[class~="bg-[#2c8a5b]"] { background-color: var(--df-success) !important; }
+[class~="text-[#24784f]"] { color: var(--df-success) !important; }
+[class~="text-[#805621]"] { color: var(--df-warning) !important; }
+[class~="text-[#9b8e90]"] { color: var(--df-muted) !important; }
 
 html[data-theme="dark"] {
     color-scheme: dark;
@@ -218,7 +228,6 @@ html[data-theme="dark"] [data-sidebar] .df-menu-link { color: #d4c9cc; }
 html[data-theme="dark"] [data-sidebar] .df-menu-link i { color: #ad999f; }
 html[data-theme="dark"] [data-sidebar] .df-menu-link:hover { background: #30272d; color: #fff; }
 html[data-theme="dark"] .df-toolbar { background: color-mix(in srgb, var(--df-paper) 92%, transparent); }
-html[data-theme="dark"] .df-button-primary { color: #24171c; }
 html[data-theme="dark"] [class~="bg-[#2463eb]"] { background-color: var(--df-action) !important; }
 html[data-theme="dark"] [class~="text-[#2463eb]"], html[data-theme="dark"] [class~="text-[#004bc6]"] { color: #e8a5b6 !important; }
 html[data-theme="dark"] [class~="text-[#651d32]"], html[data-theme="dark"] [class~="text-[#8f344f]"], html[data-theme="dark"] [class~="text-[#7b3444]"] { color: #e8a5b6 !important; }
@@ -232,18 +241,22 @@ html[data-theme="dark"] [class~="bg-blue-50/30"], html[data-theme="dark"] [class
 html[data-theme="dark"] [class~="text-blue-700"], html[data-theme="dark"] [class~="text-blue-800"], html[data-theme="dark"] [class~="text-blue-900"], html[data-theme="dark"] [class~="text-blue-600"], html[data-theme="dark"] [class~="hover:text-blue-700"]:hover { color: #e8a5b6 !important; }
 html[data-theme="dark"] [class~="border-blue-200"], html[data-theme="dark"] [class~="border-blue-300"], html[data-theme="dark"] [class~="border-blue-400"], html[data-theme="dark"] [class~="border-blue-600"] { border-color: #72434f !important; }
 html[data-theme="dark"] [class~="border-zinc-300"], html[data-theme="dark"] [class~="border-slate-300"] { border-color: var(--df-edge) !important; }
-html[data-theme="dark"] [class~="bg-blue-600"][class~="text-white"], html[data-theme="dark"] [class~="bg-blue-700"][class~="text-white"], html[data-theme="dark"] [class~="bg-[#2463eb]"][class~="text-white"] { color: #24171c !important; }
+html[data-theme="dark"] [class~="bg-blue-600"][class~="text-white"], html[data-theme="dark"] [class~="bg-blue-700"][class~="text-white"], html[data-theme="dark"] [class~="bg-[#2463eb]"][class~="text-white"] { color: var(--df-on-action) !important; }
 html[data-theme="dark"] [class~="text-[#747571]"], html[data-theme="dark"] [class~="text-[#60615e]"], html[data-theme="dark"] [class~="text-[#71717A]"], html[data-theme="dark"] [class~="text-[#706f6c]"] { color: var(--df-muted) !important; }
 html[data-theme="dark"] [class~="text-emerald-700"], html[data-theme="dark"] [class~="text-emerald-800"], html[data-theme="dark"] [class~="text-green-700"] { color: #6dd69d !important; }
 html[data-theme="dark"] [class~="text-amber-700"], html[data-theme="dark"] [class~="text-amber-800"] { color: #f1bd77 !important; }
 html[data-theme="dark"] [class~="text-red-600"], html[data-theme="dark"] [class~="text-red-700"] { color: #ff9298 !important; }
 html[data-theme="dark"] [class~="text-violet-700"] { color: #c4a5ff !important; }
+html[data-theme="dark"] [class~="text-blue-950"] { color: var(--df-action) !important; }
+html[data-theme="dark"] [class~="text-amber-900"], html[data-theme="dark"] [class~="text-[#805621]"] { color: #f1bd77 !important; }
+html[data-theme="dark"] [class~="text-amber-600"] { color: #f1bd77 !important; }
+html[data-theme="dark"] [class~="text-emerald-900"], html[data-theme="dark"] [class~="text-[#24784f]"] { color: #6dd69d !important; }
+html[data-theme="dark"] [class~="text-rose-700"] { color: #ff9298 !important; }
 html[data-theme="dark"] [class~="bg-emerald-50"], html[data-theme="dark"] [class~="bg-green-50"] { background-color: #1f3b30 !important; }
 html[data-theme="dark"] [class~="bg-amber-50"] { background-color: #3e3424 !important; }
 html[data-theme="dark"] [class~="bg-red-50"] { background-color: #40262a !important; }
 html[data-theme="dark"] dialog, html[data-theme="dark"] [role="dialog"] { color: var(--df-ink); }
 html[data-theme="dark"] .df-sidebar-switcher { background: var(--df-surface-muted); }
-html[data-theme="dark"] .df-button-primary { color: #24171c; }
 html[data-theme="dark"] .df-input:focus { box-shadow: 0 0 0 3px rgb(213 141 160 / 18%) !important; }
 html[data-theme="dark"] [class~="bg-[#fcfaf7]"], html[data-theme="dark"] [class~="bg-[#fbf9f6]"] { background-color: var(--df-paper) !important; }
 html[data-theme="dark"] [class~="bg-[#f8f4f0]"], html[data-theme="dark"] [class~="bg-[#f7f2ed]"], html[data-theme="dark"] [class~="bg-[#f3ebe5]"], html[data-theme="dark"] [class~="bg-[#f8f9ff]"], html[data-theme="dark"] [class~="bg-[#f4eee8]"] { background-color: var(--df-surface-muted) !important; }
@@ -514,6 +527,19 @@ html[data-theme="dark"] [class~="border-red-300"] {
     border-color: #68404a !important;
 }
 
+html[data-theme="dark"] [class~="border-amber-200"],
+html[data-theme="dark"] [class~="border-amber-300"] {
+    border-color: #87642e !important;
+}
+
+html[data-theme="dark"] [class~="border-blue-100"] {
+    border-color: #72434f !important;
+}
+
+html[data-theme="dark"] [class~="bg-rose-50"] {
+    background-color: #40262a !important;
+}
+
 /* Legacy screen utilities follow the same surface and action tokens as the shell. */
 .df-shell [class~="bg-[#651d32]"],
 .df-shell [class~="bg-[#8f344f]"] { background-color: var(--df-action) !important; }
@@ -552,14 +578,20 @@ html[data-theme="dark"] .learning-markdown pre { background: #151216; }
     .df-page-heading > div:last-child > :is(a, button) { flex: 1 1 auto; }
     .df-toolbar [data-command-open] { width: 44px; min-width: 44px; flex: none; }
     .df-toolbar [data-nav-actions-menu] summary { min-width: 44px; min-height: 44px; }
-    .df-shell [class~="text-[10px]"] { font-size: 11px; }
-    .df-shell [class~="text-[11px]"] { font-size: 12px; }
-    .df-shell [class~="text-[13px]"] { font-size: 14px; }
-    .df-shell [class~="text-[15px]"] { font-size: 17px; }
+    [class~="text-[9px]"], [class~="text-[10px]"] { font-size: 11px; }
+    [class~="text-[11px]"] { font-size: 12px; }
+    [class~="text-[13px]"] { font-size: 14px; }
+    [class~="text-[15px]"] { font-size: 17px; }
+    nav[aria-label="Navigasi utama mobile"] > :is(a, button) > i { font-size: 16px; }
 }
 
 @media (pointer: coarse) {
-    a[class~="min-h-10"], a[class~="size-10"], summary[class~="size-10"] { min-height: 44px; min-width: 44px; }
+    a[class~="min-h-10"], a[class*="size-"], summary[class*="size-"] { min-height: 44px; min-width: 44px; }
+    summary:not([class*="size-"]) { min-height: 44px; }
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { min-height: 44px; }
+    label:has(input[type="checkbox"]), label:has(input[type="radio"]) { min-height: 44px; }
+    button[aria-label] > i, a[aria-label] > i { font-size: 1rem; }
+    .df-button > i { font-size: max(1em, .875rem); }
 }
 
 .learning-markdown :where(h1, h2, h3) {
