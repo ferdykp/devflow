@@ -18,7 +18,7 @@
             <div class="min-w-0 flex-1">
                 <p class="text-sm font-semibold text-zinc-900">{{ data_get($data, 'title', 'Pembaruan proyek') }} @unless($notification->read_at)<span class="ml-1 inline-block size-2 rounded-full bg-blue-600" aria-label="Belum dibaca"></span>@endunless</p>
                 <p class="mt-1 whitespace-pre-wrap text-sm leading-6 text-zinc-600">{{ data_get($data, 'message', '') }}</p>
-                <p class="mt-1 text-xs text-zinc-400">{{ $notification->created_at->timezone(auth()->user()->timezone ?: config('app.timezone'))->format('d M Y, H:i') }}</p>
+                <p class="mt-1 text-xs text-zinc-400">{{ $notification->created_at->timezone($timezone)->locale('id')->translatedFormat('d M Y, H:i') }}</p>
             </div>
             <div class="flex shrink-0 items-center gap-2">
                 <form method="POST" action="{{ route('notifications.read', $notification->id) }}">@csrf @method('PATCH')<button class="min-h-10 rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">Buka</button></form>
