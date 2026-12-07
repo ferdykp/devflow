@@ -383,8 +383,6 @@ if (webPushControls) {
   const enablePushButton = webPushControls.querySelector('[data-webpush-enable]');
   const disablePushButton = webPushControls.querySelector('[data-webpush-disable]');
   const testPushButton = webPushControls.querySelector('[data-webpush-test]');
-  const rawTestPushButton = webPushControls.querySelector('[data-webpush-raw-test]');
-  const localTestPushButton = webPushControls.querySelector('[data-webpush-local-test]');
   const pushStatus = webPushControls.querySelector('[data-webpush-status]');
   const vapidPublicKey = webPushControls.dataset.publicKey;
   const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
@@ -393,37 +391,11 @@ if (webPushControls) {
     enablePushButton.hidden = enabled;
     disablePushButton.hidden = !enabled;
     testPushButton.hidden = !enabled;
-    rawTestPushButton.hidden = !enabled;
-    localTestPushButton.hidden = !enabled;
   };
 
-  const testLocalNotification = async () => {
-    localTestPushButton.disabled = true;
-    pushStatus.textContent = 'Meminta Android menampilkan notifikasi lokal…';
-
-    try {
-      const registration = await navigator.serviceWorker.ready;
-      await registration.showNotification('Tes notifikasi DevFlow', {
-        body: 'Jika terlihat, izin dan tampilan notifikasi Android berfungsi.',
-        icon: '/icons/icon-192.png',
-        badge: '/icons/icon-192.png',
-        tag: `devflow-local-test-${Date.now()}`,
-        data: { url: window.location.href },
-      });
-      pushStatus.textContent = 'Browser menerima permintaan menampilkan notifikasi lokal. Periksa panel HP.';
-    } catch (error) {
-      pushStatus.textContent = error instanceof Error
-        ? `Notifikasi lokal gagal: ${error.name}. Periksa izin notifikasi Android.`
-        : 'Notifikasi lokal gagal. Periksa izin notifikasi Android.';
-    } finally {
-      localTestPushButton.disabled = false;
-    }
-  };
-
-  const testPush = async (withoutPayload = false) => {
-    const activeButton = withoutPayload ? rawTestPushButton : testPushButton;
-    activeButton.disabled = true;
-    pushStatus.textContent = withoutPayload ? 'Mengirim tes push tanpa payload…' : 'Mengirim notifikasi percobaan…';
+  const testPush = async () => {
+    testPushButton.disabled = true;
+    pushStatus.textContent = 'Mengirim notifikasi tes ke perangkat ini…';
     let timeoutId;
     let messageHandler;
 
@@ -452,7 +424,7 @@ if (webPushControls) {
         throw new Error('Perangkat ini belum memiliki langganan push.');
       }
 
-      const testId = withoutPayload ? null : crypto.randomUUID();
+      const testId = crypto.randomUUID();
       const pushDeliveryConfirmation = new Promise((resolve) => {
         messageHandler = (event) => {
           if (!['devflow-push-test-shown', 'devflow-push-test-failed'].includes(event.data?.type)
@@ -478,7 +450,7 @@ if (webPushControls) {
           'Content-Type': 'application/json',
           'X-CSRF-TOKEN': csrfToken,
         },
-        body: JSON.stringify({ endpoint: subscription.endpoint, test_id: testId, without_payload: withoutPayload }),
+        body: JSON.stringify({ endpoint: subscription.endpoint, test_id: testId }),
       });
       const result = await response.json();
       pushStatus.textContent = result.message || 'Server tidak memberikan status pengiriman.';
@@ -487,24 +459,12 @@ if (webPushControls) {
 
       const pushStatusResult = await pushDeliveryConfirmation;
 
-      if (withoutPayload) {
-        if (pushStatusResult === 'devflow-push-test-shown') {
-          pushStatus.textContent = 'Push tanpa payload diterima browser dan notifikasi diminta tampil. Ini mengarah ke masalah payload terenkripsi.';
-        } else if (pushStatusResult === 'devflow-push-test-failed') {
-          pushStatus.textContent = 'Push tanpa payload sampai ke browser, tetapi notifikasi gagal ditampilkan.';
-        } else {
-          pushStatus.textContent = 'Layanan push menerima tes tanpa payload, tetapi browser tidak mengonfirmasi dalam 15 detik.';
-        }
-
-        return;
-      }
-
       if (pushStatusResult === 'devflow-push-test-shown') {
-        pushStatus.textContent = 'Push diterima browser dan Android diminta menampilkan notifikasi. Periksa panel notifikasi.';
+        pushStatus.textContent = 'Notifikasi tes berhasil dikirim ke perangkat ini.';
       } else if (pushStatusResult === 'devflow-push-test-failed') {
-        pushStatus.textContent = 'Browser menerima push, tetapi gagal meminta notifikasi tampil. Periksa izin notifikasi Android.';
+        pushStatus.textContent = 'Browser menerima push, tetapi gagal menampilkan notifikasi. Periksa izin notifikasi browser.';
       } else {
-        pushStatus.textContent = 'Layanan push menerima tes, tetapi browser tidak mengonfirmasi dalam 15 detik.';
+        pushStatus.textContent = 'Server menerima tes, tetapi perangkat belum mengonfirmasi. Periksa izin notifikasi browser lalu coba lagi.';
       }
     } catch (error) {
       pushStatus.textContent = error instanceof Error
@@ -513,7 +473,7 @@ if (webPushControls) {
     } finally {
       if (timeoutId) window.clearTimeout(timeoutId);
       if (messageHandler) window.navigator.serviceWorker.removeEventListener('message', messageHandler);
-      activeButton.disabled = false;
+      testPushButton.disabled = false;
     }
   };
 
@@ -544,14 +504,14 @@ if (webPushControls) {
 
   const checkPushSubscription = async () => {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-      pushStatus.textContent = 'Browser di perangkat ini belum mendukung notifikasi push.';
+      pushStatus.textContent = 'Browser ini belum mendukung notifikasi push.';
       enablePushButton.disabled = true;
 
       return;
     }
 
     if (Notification.permission === 'denied') {
-      pushStatus.textContent = 'Izin notifikasi diblokir. Ubah izin DevFlow di pengaturan browser atau perangkat.';
+      pushStatus.textContent = 'Izin notifikasi diblokir. Izinkan notifikasi DevFlow di setelan browser.';
 
       return;
     }
@@ -563,15 +523,15 @@ if (webPushControls) {
       if (subscription) {
         await saveSubscription(subscription.toJSON());
         setPushEnabled(true);
-        pushStatus.textContent = 'Push aktif pada perangkat ini.';
+        pushStatus.textContent = 'Notifikasi aktif di perangkat ini.';
 
         return;
       }
 
       setPushEnabled(false);
-      pushStatus.textContent = 'Push belum aktif pada perangkat ini.';
+      pushStatus.textContent = 'Notifikasi belum aktif di perangkat ini.';
     } catch {
-      pushStatus.textContent = 'DevFlow belum dapat memeriksa langganan push perangkat ini.';
+      pushStatus.textContent = 'Status notifikasi tidak dapat diperiksa. Muat ulang halaman lalu coba lagi.';
     }
   };
 
@@ -582,7 +542,7 @@ if (webPushControls) {
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        pushStatus.textContent = 'Izin notifikasi belum diberikan.';
+        pushStatus.textContent = 'Izin belum diberikan. Izinkan notifikasi agar DevFlow dapat mengirim pengingat.';
 
         return;
       }
@@ -595,9 +555,9 @@ if (webPushControls) {
 
       await saveSubscription(subscription.toJSON());
       setPushEnabled(true);
-      pushStatus.textContent = 'Push aktif pada perangkat ini.';
+      pushStatus.textContent = 'Notifikasi aktif di perangkat ini.';
     } catch {
-      pushStatus.textContent = 'Push gagal diaktifkan. Pastikan DevFlow dibuka lewat HTTPS dan izin notifikasi tersedia.';
+      pushStatus.textContent = 'Notifikasi gagal diaktifkan. Buka DevFlow melalui HTTPS dan periksa izin browser.';
     } finally {
       enablePushButton.disabled = false;
     }
@@ -630,17 +590,15 @@ if (webPushControls) {
       }
 
       setPushEnabled(false);
-      pushStatus.textContent = 'Push dinonaktifkan pada perangkat ini.';
+      pushStatus.textContent = 'Notifikasi dimatikan di perangkat ini.';
     } catch {
-      pushStatus.textContent = 'Push gagal dinonaktifkan. Coba lagi.';
+      pushStatus.textContent = 'Notifikasi gagal dimatikan. Coba lagi.';
     } finally {
       disablePushButton.disabled = false;
     }
   });
 
-  testPushButton.addEventListener('click', () => testPush(false));
-  rawTestPushButton.addEventListener('click', () => testPush(true));
-  localTestPushButton.addEventListener('click', testLocalNotification);
+  testPushButton.addEventListener('click', testPush);
 
   checkPushSubscription();
 }
