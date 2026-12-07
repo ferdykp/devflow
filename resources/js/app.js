@@ -853,6 +853,7 @@ document.addEventListener('submit', async (event) => {
   const form = event.target.closest('form[data-async-form]');
   if (!form || form.dataset.asyncSubmitting === 'true') return;
   event.preventDefault();
+  const formData = new FormData(form);
   form.dataset.asyncSubmitting = 'true';
   const submitters = [...form.querySelectorAll('button[type="submit"], button:not([type]), select, input[type="submit"]')];
   submitters.forEach((button) => { button.disabled = true; });
@@ -861,7 +862,7 @@ document.addEventListener('submit', async (event) => {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
-      body: new FormData(form),
+      body: formData,
     });
     const payload = await response.json().catch(() => null);
     if (!response.ok) {
@@ -871,7 +872,7 @@ document.addEventListener('submit', async (event) => {
     const action = form.dataset.asyncAction;
     if (action === 'task-status') {
       const card = form.closest('[data-task-card]');
-      const status = payload?.task?.status || new FormData(form).get('status');
+      const status = payload?.task?.status || formData.get('status');
       if (card && status) {
         if (typeof window.dfUpdateTaskCardStatus === 'function') window.dfUpdateTaskCardStatus(card, status);
         else {
@@ -882,7 +883,7 @@ document.addEventListener('submit', async (event) => {
         }
       }
     } else if (action === 'checklist') {
-      const done = Boolean(payload?.done ?? new FormData(form).get('done') === '1');
+      const done = Boolean(payload?.done ?? formData.get('done') === '1');
       const doneField = form.querySelector('input[name="done"]');
       if (doneField) doneField.value = done ? '0' : '1';
       const checkbox = form.querySelector('[role="checkbox"]');

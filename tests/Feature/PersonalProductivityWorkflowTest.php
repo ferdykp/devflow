@@ -151,7 +151,7 @@ class PersonalProductivityWorkflowTest extends TestCase
         ]);
 
         $this->actingAs($user);
-        foreach (['dashboard', 'my-day.index', 'tasks.index', 'routines.index', 'goals.index', 'learning.index', 'personal-notes.index', 'calendar.index', 'weekly-review.index', 'smart-coach.index', 'settings.index'] as $route) {
+        foreach (['dashboard', 'my-day.index', 'tasks.index', 'routines.index', 'focus.index', 'learning.index', 'personal-notes.index', 'calendar.index', 'weekly-review.index', 'notifications.index', 'settings.index', 'settings.integrations'] as $route) {
             $this->get(route($route))->assertOk();
         }
 

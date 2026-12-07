@@ -576,7 +576,7 @@ html[data-theme="dark"] .learning-markdown pre { background: #151216; }
 @media (max-width: 480px) {
     .df-page-heading { padding: 1rem; }
     .df-page-heading > div:last-child > :is(a, button) { flex: 1 1 auto; }
-    .df-toolbar [data-command-open] { width: 44px; min-width: 44px; flex: none; }
+    .df-toolbar > button[data-command-open] { width: 44px; min-width: 44px; flex: none; }
     .df-toolbar [data-nav-actions-menu] summary { min-width: 44px; min-height: 44px; }
     [class~="text-[9px]"], [class~="text-[10px]"] { font-size: 11px; }
     [class~="text-[11px]"] { font-size: 12px; }

@@ -49,8 +49,8 @@ test('ruang kerja, tema, sidebar ringkas, dan posisi navigasi tetap konsisten di
     return { hasOverflow, scrollTop: element.scrollTop };
   });
   if (navigationMetrics.hasOverflow) {
-    await page.getByRole('link', { name: 'Smart Coach', exact: true }).click();
-    await expect(page).toHaveURL(/\/smart-coach$/);
+    await page.getByRole('link', { name: 'Review mingguan', exact: true }).click();
+    await expect(page).toHaveURL(/\/weekly-review$/);
     await expect.poll(() => navigation.evaluate((element) => element.scrollTop))
       .toBeGreaterThan(navigationMetrics.scrollTop - 2);
   }
@@ -59,6 +59,15 @@ test('ruang kerja, tema, sidebar ringkas, dan posisi navigasi tetap konsisten di
     await page.getByRole('button', { name: 'Tutup navigasi' }).click();
   }
   await page.locator('[data-nav-actions-menu] summary').click();
+  const quickSearchAction = page.locator('[data-nav-actions-menu] > div button[data-command-open]');
+  await expect(quickSearchAction).toBeVisible();
+  const quickSearchLabel = quickSearchAction.locator('span.flex-1');
+  await expect.poll(() => quickSearchLabel.evaluate((element) => element.getBoundingClientRect().height))
+    .toBeLessThan(24);
+  const activateDarkTheme = page.getByRole('button', { name: 'Aktifkan tema gelap', exact: true }).last();
+  if (await activateDarkTheme.count() === 0) {
+    await page.getByRole('button', { name: 'Aktifkan tema terang', exact: true }).last().click();
+  }
   await page.getByRole('button', { name: 'Aktifkan tema gelap', exact: true }).last().click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('devflow.theme'))).toBe('dark');

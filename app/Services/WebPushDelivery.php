@@ -23,6 +23,13 @@ class WebPushDelivery
 
         if (! is_string($subject) || ! is_string($publicKey) || ! is_string($privateKey)
             || $subject === '' || $publicKey === '' || $privateKey === '') {
+            Log::warning('DevFlow push delivery skipped because VAPID configuration is incomplete.', [
+                'user_id' => $user->id,
+                'subject_configured' => is_string($subject) && $subject !== '',
+                'public_key_configured' => is_string($publicKey) && $publicKey !== '',
+                'private_key_configured' => is_string($privateKey) && $privateKey !== '',
+            ]);
+
             return 0;
         }
 
@@ -44,6 +51,11 @@ class WebPushDelivery
         }
 
         if ($subscriptions->isEmpty()) {
+            Log::warning('DevFlow push delivery skipped because no matching subscription exists.', [
+                'user_id' => $user->id,
+                'endpoint_hash_filter_applied' => $endpointHash !== null,
+            ]);
+
             return 0;
         }
 

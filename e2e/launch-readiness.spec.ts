@@ -250,7 +250,11 @@ for (const width of [320, 375, 430, 768, 1280, 1920, 2560, 3840]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), section).toBe(true);
       await capture(page, testInfo, `${section}-${width}.png`);
     }
-    for (const route of ['/dashboard', '/projects', '/projects/create', '/workspaces/create', '/focus', `${project}/edit`, `${project}/resume`]) {
+    for (const route of [
+      '/dashboard', '/my-day', '/tasks', '/projects', '/calendar', '/focus', '/routines', '/learning', '/notes',
+      '/weekly-review', '/notifications', '/settings', '/settings/integrations', '/projects/create', '/workspaces/create',
+      `${project}/edit`, `${project}/resume`,
+    ]) {
       await page.goto(route);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), route).toBe(true);
       const screen = route === '/projects/create' ? 'project-create' : route === '/workspaces/create' ? 'workspace-create' : route.split('/').pop();
