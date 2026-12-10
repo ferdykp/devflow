@@ -14,12 +14,12 @@
             <div>
                 <label for="email" class="mb-2 block text-sm font-medium">Alamat email</label>
                 <input id="email" name="email" type="email" autocomplete="email" required autofocus value="{{ old('email') }}" placeholder="nama@contoh.com"
-                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 sm:text-sm">
+                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] sm:text-sm">
                 @error('email')
                     <p role="alert" class="mt-1.5 text-xs text-red-600 dark:text-danger">{{ $message }}</p>
                 @enderror
             </div>
-            <button class="min-h-11 w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover">Kirim tautan reset</button>
+            <button class="min-h-11 w-full rounded-lg df-button-primary px-4 py-2.5 text-sm font-medium transition-colors">Kirim tautan reset</button>
         </form>
 
         <p class="mt-7 border-t border-hairline pt-6 text-center text-sm text-subtle"><a class="font-semibold text-accent underline-offset-4 hover:underline" href="{{ route('login') }}">Kembali ke login</a></p>

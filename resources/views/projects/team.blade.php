@@ -41,7 +41,7 @@
                     <x-ui.button class="w-full">Buat undangan</x-ui.button>
                 </form>
                 @if(session('invitation_url'))
-                    <div class="mt-5 rounded-lg border border-blue-100 dark:border-brand-edge bg-brand-soft p-4">
+                    <div class="mt-5 rounded-lg border border-brand-edge bg-brand-soft p-4">
                         <label for="invitation-url" class="block text-sm font-medium text-accent">Tautan undangan</label>
                         <input id="invitation-url" readonly value="{{ session('invitation_url') }}" class="mt-2 w-full min-w-0 rounded-lg border border-brand-edge bg-surface p-3 text-sm" onclick="this.select()">
                         <p class="mt-2 text-xs leading-5 text-accent">Salin tautan ini dan bagikan langsung. DevFlow tidak mengirim email undangan.</p>

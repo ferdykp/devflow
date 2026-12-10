@@ -83,7 +83,7 @@
                     </form>
                 @endif
                 <details class="group">
-                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-hairline bg-surface px-3 text-sm font-semibold text-subtle transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-hairline bg-surface px-3 text-sm font-semibold text-subtle transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)] [&::-webkit-details-marker]:hidden">
                         <span class="flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-subtle" aria-hidden="true"></i>Edit tugas</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-subtle transition-transform group-open:rotate-180" aria-hidden="true"></i>
                     </summary>

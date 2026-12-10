@@ -3,7 +3,7 @@
     <form action="{{ route('notes.store', $project) }}" method="POST" class="space-y-3">
         @csrf
         <x-ui.field name="title" label="Judul" required />
-        <textarea aria-label="Isi catatan" name="content" rows="3" placeholder="Catat perkembangan atau hal penting..." class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 disabled:cursor-not-allowed sm:text-sm motion-reduce:transition-none">{{ old('content') }}</textarea>
+        <textarea aria-label="Isi catatan" name="content" rows="3" placeholder="Catat perkembangan atau hal penting..." class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] disabled:cursor-not-allowed sm:text-sm motion-reduce:transition-none">{{ old('content') }}</textarea>
         <x-ui.button>Simpan catatan</x-ui.button>
     </form>
     <div class="mt-5 space-y-3">

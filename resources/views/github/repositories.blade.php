@@ -10,7 +10,7 @@
             @csrf
             <input type="hidden" name="repository_id" value="{{ $repository['id'] }}">
             <span class="min-w-0 break-all text-sm font-medium">{{ $repository['full_name'] }}</span>
-            <button class="shrink-0 rounded-lg bg-[#191919] px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700">Hubungkan</button>
+            <button class="df-button-primary shrink-0 rounded-lg px-4 py-2 text-sm font-medium">Hubungkan</button>
         </form>
         @empty
         <p class="text-sm text-subtle">Belum ada repositori GitHub App. Pasang DevFlow GitHub App dengan izin baca untuk Contents dan Metadata terlebih dahulu.</p>

@@ -69,7 +69,7 @@
                             </label>
                             <p class="text-xs text-subtle">Menyetujui usulan hanya mengizinkan perencanaan. Ini tidak mengubah PRD, baseline, task, atau progress.</p>
                             <div class="flex flex-wrap gap-2">
-                                <button type="submit" name="decision" value="approve_proposal" class="min-h-10 rounded-lg bg-zinc-950 px-3 text-xs font-semibold text-white">Setujui untuk perencanaan</button>
+                                <button type="submit" name="decision" value="approve_proposal" class="df-button-primary min-h-10 rounded-lg px-3 text-xs font-medium">Setujui untuk perencanaan</button>
                                 <button type="submit" name="decision" value="move_to_backlog" class="min-h-10 rounded-lg border border-hairline px-3 text-xs font-semibold">Simpan untuk nanti</button>
                                 <button type="submit" name="decision" value="reject" class="min-h-10 rounded-lg border border-hairline px-3 text-xs font-semibold">Tolak</button>
                             </div>
@@ -119,7 +119,7 @@
                                 <select name="status" required class="rounded-lg border border-hairline bg-surface px-3 py-2 text-sm"><option value="approved">Setujui perubahan</option><option value="rejected">Tolak</option><option value="deferred">Tunda</option></select>
                                 <input name="decision_reason" required maxlength="3000" placeholder="Alasan keputusan" class="rounded-lg border border-hairline px-3 py-2 text-sm">
                             </div>
-                            <button class="min-h-10 rounded-lg bg-zinc-950 px-3 text-xs font-semibold text-white">Simpan keputusan</button>
+                            <button class="df-button-primary min-h-10 rounded-lg px-3 text-xs font-medium">Simpan keputusan</button>
                         </form>
                     @elseif($changeRequest->status === 'approved' && !$changeRequest->draft_prd_version_id)
                         <form method="POST" action="{{ route('change-requests.prd-draft', [$project, $changeRequest]) }}" class="mt-3 space-y-2">

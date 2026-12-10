@@ -11,7 +11,7 @@
             <div>
                 <label for="email" class="mb-2 block text-sm font-medium">Alamat email</label>
                 <input id="email" name="email" type="email" autocomplete="email" required autofocus value="{{ old('email', $email) }}" placeholder="nama@contoh.com"
-                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 sm:text-sm">
+                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] sm:text-sm">
                 @error('email')
                     <p role="alert" class="mt-1.5 text-xs text-red-600 dark:text-danger">{{ $message }}</p>
                 @enderror
@@ -19,7 +19,7 @@
             <div>
                 <label for="password" class="mb-2 block text-sm font-medium">Kata sandi baru</label>
                 <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter"
-                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 sm:text-sm">
+                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] sm:text-sm">
                 @error('password')
                     <p role="alert" class="mt-1.5 text-xs text-red-600 dark:text-danger">{{ $message }}</p>
                 @enderror
@@ -27,9 +27,9 @@
             <div>
                 <label for="password_confirmation" class="mb-2 block text-sm font-medium">Ulangi kata sandi baru</label>
                 <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required placeholder="Ulangi kata sandi baru"
-                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 sm:text-sm">
+                    class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] sm:text-sm">
             </div>
-            <button class="min-h-11 w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover">Simpan kata sandi baru</button>
+            <button class="min-h-11 w-full rounded-lg df-button-primary px-4 py-2.5 text-sm font-medium transition-colors">Simpan kata sandi baru</button>
         </form>
     </section>
 @endsection
