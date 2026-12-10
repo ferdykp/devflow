@@ -14,7 +14,7 @@
 
 <x-ui.panel>
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <div><h2 class="font-semibold">Materi</h2><p class="mt-1 text-sm text-zinc-500">{{ $module->lessons->count() }} catatan</p></div>
+        <div><h2 class="font-semibold">Materi</h2><p class="mt-1 text-sm text-subtle">{{ $module->lessons->count() }} catatan</p></div>
     </div>
     <ul class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3" aria-label="Daftar materi">
         @forelse($module->lessons as $lesson)

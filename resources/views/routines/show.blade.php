@@ -3,8 +3,8 @@
 @section('page-heading', 'Detail rutinitas')
 @section('content')
 <x-ui.page-heading eyebrow="Rutinitas" :title="$routine->title" description="Jadwal, versi minimum, dan riwayat check-in.">
-    <a href="{{ route('routines.index') }}" class="text-sm font-medium text-blue-700">Kembali ke rutinitas</a>
-    <button type="button" data-create-open="routine-edit" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">
+    <a href="{{ route('routines.index') }}" class="text-sm font-medium text-accent">Kembali ke rutinitas</a>
+    <button type="button" data-create-open="routine-edit" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-hairline bg-surface px-4 text-sm font-semibold text-subtle hover:bg-canvas">
         <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Edit rutinitas
     </button>
     <form method="POST" action="{{ route('routines.destroy', $routine) }}" data-confirm="Hapus rutinitas ini beserta seluruh riwayat check-in?">
@@ -18,19 +18,19 @@
         <x-ui.panel>
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                    <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700">{{ $routine->status === 'active' ? 'Aktif' : ucfirst($routine->status) }}</span>
-                    <p class="mt-4 whitespace-pre-wrap text-sm leading-6 text-zinc-600">{{ $routine->description ?: 'Bangun konsistensi dengan tindakan kecil yang bisa diulang.' }}</p>
+                    <span class="rounded-full bg-emerald-50 dark:bg-success-soft px-2.5 py-1 text-xs text-emerald-700 dark:text-success">{{ $routine->status === 'active' ? 'Aktif' : ucfirst($routine->status) }}</span>
+                    <p class="mt-4 whitespace-pre-wrap text-sm leading-6 text-subtle">{{ $routine->description ?: 'Bangun konsistensi dengan tindakan kecil yang bisa diulang.' }}</p>
                 </div>
-                <div class="rounded-xl bg-blue-50 px-4 py-3 text-center"><strong class="block text-xl text-blue-700">{{ $routine->target_per_week }}×</strong><span class="text-xs text-blue-700">target per minggu</span></div>
+                <div class="rounded-xl bg-brand-soft px-4 py-3 text-center"><strong class="block text-xl text-accent">{{ $routine->target_per_week }}×</strong><span class="text-xs text-accent">target per minggu</span></div>
             </div>
-            <dl class="mt-5 grid gap-3 border-t border-zinc-100 pt-4 sm:grid-cols-3">
-                <div><dt class="text-xs text-zinc-500">Frekuensi</dt><dd class="mt-1 text-sm">{{ $routine->frequency === 'daily' ? 'Harian' : implode(', ', array_map(fn ($day) => [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'][$day], $routine->days_of_week ?? [])) }}</dd></div>
-                <div><dt class="text-xs text-zinc-500">Durasi</dt><dd class="mt-1 text-sm">{{ $routine->estimated_minutes ?: '—' }} menit</dd></div>
-                <div><dt class="text-xs text-zinc-500">Jam pilihan</dt><dd class="mt-1 text-sm">{{ $routine->preferred_time ? substr($routine->preferred_time, 0, 5) : 'Fleksibel' }}</dd></div>
+            <dl class="mt-5 grid gap-3 border-t border-hairline pt-4 sm:grid-cols-3">
+                <div><dt class="text-xs text-subtle">Frekuensi</dt><dd class="mt-1 text-sm">{{ $routine->frequency === 'daily' ? 'Harian' : implode(', ', array_map(fn ($day) => [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'][$day], $routine->days_of_week ?? [])) }}</dd></div>
+                <div><dt class="text-xs text-subtle">Durasi</dt><dd class="mt-1 text-sm">{{ $routine->estimated_minutes ?: '—' }} menit</dd></div>
+                <div><dt class="text-xs text-subtle">Jam pilihan</dt><dd class="mt-1 text-sm">{{ $routine->preferred_time ? substr($routine->preferred_time, 0, 5) : 'Fleksibel' }}</dd></div>
             </dl>
             <div class="mt-5 grid gap-3 sm:grid-cols-3">
                 @foreach(['minimum' => 'Versi minimum', 'normal' => 'Versi normal', 'extended' => 'Versi ekstra'] as $field => $label)
-                    <div class="rounded-xl bg-zinc-50 p-3"><p class="text-xs font-medium text-zinc-500">{{ $label }}</p><p class="mt-1 text-sm">{{ $routine->{$field.'_action'} ?: 'Belum ditentukan' }}</p></div>
+                    <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-medium text-subtle">{{ $label }}</p><p class="mt-1 text-sm">{{ $routine->{$field.'_action'} ?: 'Belum ditentukan' }}</p></div>
                 @endforeach
             </div>
         </x-ui.panel>
@@ -39,9 +39,9 @@
             <h2 class="font-semibold">Riwayat check-in</h2>
             <ul class="mt-3 divide-y divide-zinc-100">
                 @forelse($routine->checkIns as $checkIn)
-                    <li class="flex flex-wrap items-center justify-between gap-2 py-3"><span class="text-sm">{{ $checkIn->occurred_on->locale('id')->translatedFormat('l, d F Y') }}</span><span class="text-xs {{ $checkIn->status === 'completed' ? 'text-emerald-700' : 'text-zinc-500' }}">{{ $checkIn->status === 'completed' ? 'Selesai' : 'Dilewati' }} @if($checkIn->activity_level) · {{ ucfirst($checkIn->activity_level) }} @endif @if($checkIn->duration_minutes) · {{ $checkIn->duration_minutes }} menit @endif</span></li>
+                    <li class="flex flex-wrap items-center justify-between gap-2 py-3"><span class="text-sm">{{ $checkIn->occurred_on->locale('id')->translatedFormat('l, d F Y') }}</span><span class="text-xs {{ $checkIn->status === 'completed' ? 'text-emerald-700 dark:text-success' : 'text-subtle' }}">{{ $checkIn->status === 'completed' ? 'Selesai' : 'Dilewati' }} @if($checkIn->activity_level) · {{ ucfirst($checkIn->activity_level) }} @endif @if($checkIn->duration_minutes) · {{ $checkIn->duration_minutes }} menit @endif</span></li>
                 @empty
-                    <li class="py-4 text-sm text-zinc-500">Belum ada check-in. Catatan aktivitas akan muncul di sini.</li>
+                    <li class="py-4 text-sm text-subtle">Belum ada check-in. Catatan aktivitas akan muncul di sini.</li>
                 @endforelse
             </ul>
         </x-ui.panel>
@@ -55,15 +55,15 @@
                     <form method="POST" action="{{ route('routines.check-in', $routine) }}" data-async-form data-async-action="routine-checkin">
                         @csrf
                         <input type="hidden" name="status" value="{{ $status }}">
-                        <button class="min-h-11 flex-1 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 {{ $status === 'completed' ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 focus-visible:outline-blue-700' : 'border-zinc-200 bg-zinc-100 text-zinc-700 hover:border-zinc-300 hover:bg-zinc-200 focus-visible:outline-zinc-700' }}">{{ $label }}</button>
+                        <button class="min-h-11 flex-1 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 {{ $status === 'completed' ? 'border-brand-edge bg-brand text-on-brand hover:bg-brand-hover focus-visible:outline-blue-700' : 'border-hairline bg-sunken text-subtle focus-visible:outline-zinc-700' }}">{{ $label }}</button>
                     </form>
                 @endforeach
             </div>
         </x-ui.panel>
         <x-ui.panel>
             <h2 class="font-semibold">Status rutinitas</h2>
-            <p class="mt-2 text-sm text-zinc-600">{{ $routine->status === 'active' ? 'Rutinitas aktif dan siap diikuti.' : ($routine->status === 'paused' ? 'Rutinitas sedang dijeda.' : 'Rutinitas diarsipkan.') }}</p>
-            <button type="button" data-create-open="routine-edit" class="mt-3 inline-flex min-h-10 items-center rounded-lg border border-zinc-200 bg-white px-3 text-sm font-semibold text-zinc-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-700">Ubah status</button>
+            <p class="mt-2 text-sm text-subtle">{{ $routine->status === 'active' ? 'Rutinitas aktif dan siap diikuti.' : ($routine->status === 'paused' ? 'Rutinitas sedang dijeda.' : 'Rutinitas diarsipkan.') }}</p>
+            <button type="button" data-create-open="routine-edit" class="mt-3 inline-flex min-h-10 items-center rounded-lg border border-hairline bg-surface px-3 text-sm font-semibold text-subtle transition hover:bg-brand-soft-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-blue-700">Ubah status</button>
         </x-ui.panel>
     </aside>
 </div>
@@ -82,10 +82,10 @@
             <legend class="text-sm font-medium">Hari dalam jadwal mingguan</legend>
             <div class="grid grid-cols-4 gap-2">
                 @foreach([1 => 'Sen', 2 => 'Sel', 3 => 'Rab', 4 => 'Kam', 5 => 'Jum', 6 => 'Sab', 7 => 'Min'] as $day => $label)
-                    <label class="flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 px-2 text-xs"><input type="checkbox" name="days_of_week[]" value="{{ $day }}" @checked(in_array($day, old('days_of_week', $routine->days_of_week ?? [])))>{{ $label }}</label>
+                    <label class="flex min-h-10 items-center gap-2 rounded-lg border border-hairline px-2 text-xs"><input type="checkbox" name="days_of_week[]" value="{{ $day }}" @checked(in_array($day, old('days_of_week', $routine->days_of_week ?? [])))>{{ $label }}</label>
                 @endforeach
             </div>
-            @error('days_of_week')<p role="alert" class="text-sm text-red-700">{{ $message }}</p>@enderror
+            @error('days_of_week')<p role="alert" class="text-sm text-red-700 dark:text-danger">{{ $message }}</p>@enderror
         </fieldset>
         <x-ui.field label="Jam" name="preferred_time" type="time" :value="$routine->preferred_time" />
         <x-ui.field label="Durasi menit" name="estimated_minutes" type="number" min="1" max="1440" :value="$routine->estimated_minutes" />

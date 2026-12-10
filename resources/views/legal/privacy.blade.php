@@ -5,7 +5,7 @@
 
 @section('content')
     <article class="mx-auto max-w-[760px]">
-        <p class="text-sm font-semibold text-[#8f344f]">DevFlow</p>
+        <p class="text-sm font-semibold text-[#8f344f] dark:text-accent">DevFlow</p>
         <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Kebijakan Privasi</h1>
         <p class="mt-4 text-sm leading-6 text-subtle">Terakhir diperbarui: 16 November 2026</p>
         <p class="mt-8 text-base leading-7 text-subtle">Kebijakan ini menjelaskan data yang diproses saat Anda menggunakan DevFlow, termasuk saat masuk dengan Google, menghubungkan GitHub, atau meminta analisis proyek dengan AI.</p>
@@ -37,7 +37,7 @@
 
             <section>
                 <h2 class="font-display text-xl font-semibold">Penyimpanan dan penghapusan</h2>
-                <p class="mt-3">Data akun dan konten disimpan selama diperlukan untuk menyediakan layanan. Untuk meminta salinan atau penghapusan data akun, hubungi <a class="font-medium text-[#651d32] underline underline-offset-4" href="mailto:kpferdy@gmail.com">kpferdy@gmail.com</a> dari alamat email yang terkait dengan akun Anda. Kami mungkin meminta verifikasi identitas sebelum memproses permintaan.</p>
+                <p class="mt-3">Data akun dan konten disimpan selama diperlukan untuk menyediakan layanan. Untuk meminta salinan atau penghapusan data akun, hubungi <a class="font-medium text-accent underline underline-offset-4" href="mailto:kpferdy@gmail.com">kpferdy@gmail.com</a> dari alamat email yang terkait dengan akun Anda. Kami mungkin meminta verifikasi identitas sebelum memproses permintaan.</p>
             </section>
 
             <section>
@@ -48,7 +48,7 @@
 
             <section class="border-t border-hairline pt-6">
                 <h2 class="font-display text-xl font-semibold">Hubungi kami</h2>
-                <p class="mt-3">Untuk pertanyaan privasi atau permintaan terkait data, kirim email ke <a class="font-medium text-[#651d32] underline underline-offset-4" href="mailto:kpferdy@gmail.com">kpferdy@gmail.com</a>.</p>
+                <p class="mt-3">Untuk pertanyaan privasi atau permintaan terkait data, kirim email ke <a class="font-medium text-accent underline underline-offset-4" href="mailto:kpferdy@gmail.com">kpferdy@gmail.com</a>.</p>
             </section>
         </div>
     </article>

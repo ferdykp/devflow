@@ -10,24 +10,24 @@
 </x-ui.page-heading>
 <div class="space-y-6">
     <div class="min-w-0 space-y-6">
-        <x-ui.panel><h2 class="font-semibold">Deskripsi</h2><p class="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-zinc-600">{{ $task->description ?: 'Belum ada deskripsi.' }}</p>
+        <x-ui.panel><h2 class="font-semibold">Deskripsi</h2><p class="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-subtle">{{ $task->description ?: 'Belum ada deskripsi.' }}</p>
             @if($task->taskImport?->version)
-                <div class="mt-5 border-t border-zinc-100 pt-4 text-sm text-zinc-500">Sumber: <a href="{{ route('projects.show', ['project' => $project, 'section' => 'prd']) }}" class="text-blue-700 hover:underline">{{ $task->taskImport->version->document->title }} · Versi {{ $task->taskImport->version->version_number }}</a></div>
+                <div class="mt-5 border-t border-hairline pt-4 text-sm text-subtle">Sumber: <a href="{{ route('projects.show', ['project' => $project, 'section' => 'prd']) }}" class="text-accent hover:underline">{{ $task->taskImport->version->document->title }} · Versi {{ $task->taskImport->version->version_number }}</a></div>
             @endif
         </x-ui.panel>
         @if($task->checklist)
             <x-ui.panel aria-label="Checklist tugas">
-                <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-semibold">Checklist</h2><span class="text-sm text-zinc-500">{{ collect($task->checklist)->where('done', true)->count() }}/{{ count($task->checklist) }} selesai</span></div>
+                <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-semibold">Checklist</h2><span class="text-sm text-subtle">{{ collect($task->checklist)->where('done', true)->count() }}/{{ count($task->checklist) }} selesai</span></div>
                 <div class="mt-4 divide-y divide-zinc-100">
                     @foreach($task->checklist as $index => $check)
                         <form action="{{ route('task-checklist.update', [$project, $task, $index]) }}" method="POST" class="flex items-start gap-3 py-3" data-async-form data-async-action="checklist">@csrf @method('PATCH')
                             <input type="hidden" name="done" value="{{ $check['done'] ? '0' : '1' }}">
-                            <button type="submit" role="checkbox" aria-checked="{{ $check['done'] ? 'true' : 'false' }}" aria-label="{{ $check['title'] }}" class="grid size-11 shrink-0 place-items-center rounded-lg border border-zinc-200 text-blue-700 hover:bg-blue-50"><i class="{{ $check['done'] ? 'fa-solid fa-square-check' : 'fa-regular fa-square' }}" aria-hidden="true"></i></button>
-                            <span class="min-w-0 break-words pt-2.5 text-sm leading-6 {{ $check['done'] ? 'text-zinc-400 line-through' : 'text-zinc-700' }}">{{ $check['title'] }}</span>
+                            <button type="submit" role="checkbox" aria-checked="{{ $check['done'] ? 'true' : 'false' }}" aria-label="{{ $check['title'] }}" class="grid size-11 shrink-0 place-items-center rounded-lg border border-hairline text-accent hover:bg-brand-soft-hover"><i class="{{ $check['done'] ? 'fa-solid fa-square-check' : 'fa-regular fa-square' }}" aria-hidden="true"></i></button>
+                            <span class="min-w-0 break-words pt-2.5 text-sm leading-6 {{ $check['done'] ? 'text-subtle line-through' : 'text-subtle' }}">{{ $check['title'] }}</span>
                         </form>
                     @endforeach
                 </div>
-                <p class="mt-3 text-xs leading-5 text-zinc-500">Checklist dan status tugas dapat diperbarui secara terpisah.</p>
+                <p class="mt-3 text-xs leading-5 text-subtle">Checklist dan status tugas dapat diperbarui secara terpisah.</p>
             </x-ui.panel>
         @endif
         <x-ui.panel aria-label="Diskusi tugas"><h2 class="text-lg font-semibold">Diskusi</h2>
@@ -37,12 +37,12 @@
             </form>
             <div class="mt-6 divide-y divide-zinc-100">
                 @forelse($comments as $comment)
-                    <article class="py-5"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-semibold">{{ $comment->user->name }}</p><time datetime="{{ $comment->created_at->toIso8601String() }}" class="text-xs text-zinc-500">{{ $comment->created_at->format('d M Y H:i') }}</time></div><p class="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-zinc-600">{{ $comment->body }}</p>
+                    <article class="py-5"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-semibold">{{ $comment->user->name }}</p><time datetime="{{ $comment->created_at->toIso8601String() }}" class="text-xs text-subtle">{{ $comment->created_at->format('d M Y H:i') }}</time></div><p class="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-subtle">{{ $comment->body }}</p>
                         @if($comment->user_id === auth()->id() || $project->workspace->user_id === auth()->id())
                             <form action="{{ route('task-comments.destroy', [$project, $task, $comment]) }}" method="POST" class="mt-3" data-confirm="Hapus komentar ini?">@csrf @method('DELETE')<x-ui.button variant="ghost" aria-label="Hapus komentar {{ $comment->id }}">Hapus komentar</x-ui.button></form>
                         @endif
                     </article>
-                @empty<p class="py-5 text-sm text-zinc-500">Belum ada komentar. Mulai diskusi untuk menyamakan konteks tim.</p>@endforelse
+                @empty<p class="py-5 text-sm text-subtle">Belum ada komentar. Mulai diskusi untuk menyamakan konteks tim.</p>@endforelse
             </div>
             {{ $comments->links() }}
         </x-ui.panel>

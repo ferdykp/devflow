@@ -37,7 +37,7 @@
     @empty
         <x-ui.panel>
             <h2 class="font-semibold">Belum ada modul</h2>
-            <p class="mt-2 text-sm text-zinc-600">Tambahkan modul pertama untuk mulai mengelompokkan materi.</p>
+            <p class="mt-2 text-sm text-subtle">Tambahkan modul pertama untuk mulai mengelompokkan materi.</p>
             <x-ui.button :href="route('learning.modules.create', $path)" class="mt-4"><i class="fa-solid fa-plus" aria-hidden="true"></i>Tambah modul</x-ui.button>
         </x-ui.panel>
     @endforelse
