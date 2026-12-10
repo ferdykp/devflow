@@ -5,7 +5,7 @@
 
 @section('content')
     <article class="mx-auto max-w-[760px]">
-        <p class="text-sm font-semibold text-[#8f344f]">DevFlow</p>
+        <p class="text-sm font-semibold text-[#8f344f] dark:text-accent">DevFlow</p>
         <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Syarat Layanan</h1>
         <p class="mt-4 text-sm leading-6 text-subtle">Terakhir diperbarui: 16 November 2026</p>
         <p class="mt-8 text-base leading-7 text-subtle">Dengan membuat akun atau menggunakan DevFlow, Anda menyetujui syarat berikut. Jika Anda tidak menyetujuinya, jangan gunakan layanan ini.</p>
@@ -45,7 +45,7 @@
 
             <section class="border-t border-hairline pt-6">
                 <h2 class="font-display text-xl font-semibold">Hubungi kami</h2>
-                <p class="mt-3">Pertanyaan tentang syarat layanan dapat dikirim ke <a class="font-medium text-[#651d32] underline underline-offset-4" href="mailto:kpferdy@gmail.com">kpferdy@gmail.com</a>.</p>
+                <p class="mt-3">Pertanyaan tentang syarat layanan dapat dikirim ke <a class="font-medium text-accent underline underline-offset-4" href="mailto:kpferdy@gmail.com">kpferdy@gmail.com</a>.</p>
             </section>
         </div>
     </article>

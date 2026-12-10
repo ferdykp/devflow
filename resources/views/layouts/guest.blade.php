@@ -29,12 +29,12 @@
         <i class="fa-solid fa-sun" aria-hidden="true" data-theme-icon></i><span class="sr-only" data-theme-label>Tema terang</span>
     </button>
     <main data-page-transition class="flex min-h-screen flex-col items-center justify-center px-5 py-12 sm:px-6">
-        <a href="{{ route('login') }}" aria-label="DevFlow" class="mb-10 flex items-center gap-2.5 text-lg font-bold tracking-tight text-zinc-950">
+        <a href="{{ route('login') }}" aria-label="DevFlow" class="mb-10 flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
             <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="size-10 rounded-xl">
             DevFlow
         </a>
         @yield('content')
-        <p class="mt-8 text-center text-xs text-[#71717A]">Kerja lebih terarah, tanpa ribet.</p>
+        <p class="mt-8 text-center text-xs text-subtle">Kerja lebih terarah, tanpa ribet.</p>
     </main>
     @stack('scripts')
 

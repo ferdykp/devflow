@@ -1,11 +1,11 @@
 @props(['value'])
 @php
     $tone = match ($value) {
-        'active', 'in_progress' => 'border-blue-200 bg-blue-50 text-blue-700',
-        'done' => 'border-emerald-200 bg-emerald-50 text-emerald-700',
-        'blocked' => 'border-red-200 bg-red-50 text-red-700',
-        'in_review' => 'border-amber-200 bg-amber-50 text-amber-800',
-        default => 'border-zinc-200 bg-zinc-50 text-zinc-600',
+        'active', 'in_progress' => 'border-brand-edge bg-brand-soft text-accent',
+        'done' => 'border-emerald-200 dark:border-success-edge bg-emerald-50 dark:bg-success-soft text-emerald-700 dark:text-success',
+        'blocked' => 'border-red-200 dark:border-danger-edge bg-red-50 dark:bg-danger-soft text-red-700 dark:text-danger',
+        'in_review' => 'border-amber-200 dark:border-warning-edge bg-amber-50 dark:bg-warning-soft text-amber-800 dark:text-warning',
+        default => 'border-hairline bg-sunken text-subtle',
     };
 @endphp
 <span {{ $attributes->class(['inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium leading-4', $tone]) }}>

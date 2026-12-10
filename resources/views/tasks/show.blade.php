@@ -10,16 +10,16 @@
     <div class="space-y-5">
         <x-ui.panel>
             <div class="flex flex-wrap gap-2 text-xs">
-                <span class="rounded-full bg-blue-50 px-2.5 py-1 text-blue-700">{{ str_replace('_', ' ', ucfirst($task->status)) }}</span>
-                <span class="rounded-full bg-zinc-100 px-2.5 py-1">Prioritas {{ ['high' => 'tinggi', 'normal' => 'normal', 'low' => 'rendah'][$task->priority] ?? $task->priority }}</span>
-                @if($task->due_date)<span class="rounded-full bg-zinc-100 px-2.5 py-1">Tenggat {{ $task->due_date->format('d M Y') }}</span>@endif
+                <span class="rounded-full bg-brand-soft px-2.5 py-1 text-accent">{{ str_replace('_', ' ', ucfirst($task->status)) }}</span>
+                <span class="rounded-full bg-sunken px-2.5 py-1">Prioritas {{ ['high' => 'tinggi', 'normal' => 'normal', 'low' => 'rendah'][$task->priority] ?? $task->priority }}</span>
+                @if($task->due_date)<span class="rounded-full bg-sunken px-2.5 py-1">Tenggat {{ $task->due_date->format('d M Y') }}</span>@endif
             </div>
-            <p class="mt-5 whitespace-pre-wrap text-sm leading-6 text-zinc-700">{{ $task->description ?: 'Belum ada catatan untuk tugas ini.' }}</p>
+            <p class="mt-5 whitespace-pre-wrap text-sm leading-6 text-subtle">{{ $task->description ?: 'Belum ada catatan untuk tugas ini.' }}</p>
             @if($task->tags)
-                <div class="mt-4 flex flex-wrap gap-2">@foreach($task->tags as $tag)<span class="rounded-full bg-zinc-100 px-2.5 py-1 text-xs text-zinc-600">{{ $tag }}</span>@endforeach</div>
+                <div class="mt-4 flex flex-wrap gap-2">@foreach($task->tags as $tag)<span class="rounded-full bg-sunken px-2.5 py-1 text-xs text-subtle">{{ $tag }}</span>@endforeach</div>
             @endif
             @if($task->checklist)
-                <h2 class="mt-6 border-t border-zinc-100 pt-5 font-semibold">Checklist</h2>
+                <h2 class="mt-6 border-t border-hairline pt-5 font-semibold">Checklist</h2>
                 <ul class="mt-2 space-y-2">
                     @foreach($task->checklist as $index => $item)
                         <li>
@@ -27,10 +27,10 @@
                                 @csrf
                                 @method('PATCH')
                                 <input type="hidden" name="done" value="{{ $item['done'] ? 0 : 1 }}">
-                                <button aria-label="{{ $item['done'] ? 'Buka kembali' : 'Tandai selesai' }}: {{ $item['title'] }}" class="grid size-6 shrink-0 place-items-center rounded-md border transition-colors {{ $item['done'] ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700' : 'border-zinc-300 bg-white text-transparent hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                                <button aria-label="{{ $item['done'] ? 'Buka kembali' : 'Tandai selesai' }}: {{ $item['title'] }}" class="grid size-6 shrink-0 place-items-center rounded-md border transition-colors {{ $item['done'] ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700' : 'border-hairline bg-surface text-transparent dark:hover:bg-success-soft-hover hover:text-emerald-700' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
                                     @if($item['done'])<i class="fa-solid fa-check text-[10px]" aria-hidden="true"></i>@endif
                                 </button>
-                                <span class="text-sm {{ $item['done'] ? 'text-zinc-400 line-through' : '' }}">{{ $item['title'] }}</span>
+                                <span class="text-sm {{ $item['done'] ? 'text-subtle line-through' : '' }}">{{ $item['title'] }}</span>
                             </form>
                         </li>
                     @endforeach
@@ -42,9 +42,9 @@
             <h2 class="font-semibold">Aktivitas terbaru</h2>
             <ul class="mt-3 space-y-3">
                 @forelse($task->history as $entry)
-                    <li class="border-l-2 border-blue-200 pl-3"><p class="text-sm font-medium">{{ ucfirst(str_replace('_', ' ', $entry->action)) }}</p><p class="mt-0.5 text-xs text-zinc-500">{{ $entry->user?->name ?? 'DevFlow' }} · {{ $entry->created_at->diffForHumans() }}</p></li>
+                    <li class="border-l-2 border-brand-edge pl-3"><p class="text-sm font-medium">{{ ucfirst(str_replace('_', ' ', $entry->action)) }}</p><p class="mt-0.5 text-xs text-subtle">{{ $entry->user?->name ?? 'DevFlow' }} · {{ $entry->created_at->diffForHumans() }}</p></li>
                 @empty
-                    <li class="text-sm text-zinc-500">Belum ada riwayat.</li>
+                    <li class="text-sm text-subtle">Belum ada riwayat.</li>
                 @endforelse
             </ul>
         </x-ui.panel>
@@ -54,7 +54,7 @@
                 <h2 class="font-semibold">Diskusi</h2>
                 <div class="mt-3 space-y-3">
                     @foreach($task->comments as $comment)
-                        <div class="rounded-xl bg-zinc-50 p-3"><p class="text-xs font-semibold">{{ $comment->user->name }} <span class="font-normal text-zinc-500">· {{ $comment->created_at->diffForHumans() }}</span></p><p class="mt-1 whitespace-pre-wrap text-sm">{{ $comment->body }}</p></div>
+                        <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-semibold">{{ $comment->user->name }} <span class="font-normal text-subtle">· {{ $comment->created_at->diffForHumans() }}</span></p><p class="mt-1 whitespace-pre-wrap text-sm">{{ $comment->body }}</p></div>
                     @endforeach
                 </div>
             </x-ui.panel>
@@ -65,29 +65,29 @@
         <x-ui.panel>
             <h2 class="font-semibold">Konteks</h2>
             <dl class="mt-3 space-y-3 text-sm">
-                <div><dt class="text-xs text-zinc-500">Proyek</dt><dd>{{ $task->project?->name ?? 'Pribadi' }}</dd></div>
-                @if($task->learningLesson)<div><dt class="text-xs text-zinc-500">Materi belajar</dt><dd><a class="font-medium text-blue-700 underline-offset-4 hover:underline" href="{{ route('learning.materials.show', $task->learningLesson) }}">{{ $task->learningLesson->title }}</a></dd></div>@endif
-                @if($task->assignee)<div><dt class="text-xs text-zinc-500">Penanggung jawab</dt><dd>{{ $task->assignee->name }}</dd></div>@endif
+                <div><dt class="text-xs text-subtle">Proyek</dt><dd>{{ $task->project?->name ?? 'Pribadi' }}</dd></div>
+                @if($task->learningLesson)<div><dt class="text-xs text-subtle">Materi belajar</dt><dd><a class="font-medium text-accent underline-offset-4 hover:underline" href="{{ route('learning.materials.show', $task->learningLesson) }}">{{ $task->learningLesson->title }}</a></dd></div>@endif
+                @if($task->assignee)<div><dt class="text-xs text-subtle">Penanggung jawab</dt><dd>{{ $task->assignee->name }}</dd></div>@endif
             </dl>
         </x-ui.panel>
 
         <x-ui.panel>
             <h2 class="font-semibold">Tindakan</h2>
-            <div class="mt-3 space-y-2 rounded-xl border border-zinc-200 bg-zinc-50/70 p-2">
+            <div class="mt-3 space-y-2 rounded-xl border border-hairline bg-sunken p-2">
                 @if($task->status !== 'done')
                     <form method="POST" action="{{ $task->project ? route('tasks.update', [$task->project, $task]) : route('inbox.update', $task) }}">
                         @csrf
                         @method('PATCH')
                         <input type="hidden" name="status" value="done">
-                        <button class="flex min-h-11 w-full items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-sm font-semibold text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"><i class="fa-solid fa-check" aria-hidden="true"></i>Tandai selesai</button>
+                        <button class="flex min-h-11 w-full items-center gap-2 rounded-lg border border-emerald-200 dark:border-success-edge bg-emerald-50 dark:bg-success-soft px-3 text-sm font-semibold text-emerald-800 dark:text-success transition-colors hover:border-emerald-300 dark:hover:border-success-edge hover:bg-emerald-100 dark:hover:bg-success-soft-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"><i class="fa-solid fa-check" aria-hidden="true"></i>Tandai selesai</button>
                     </form>
                 @endif
                 <details class="group">
-                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-sm font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-zinc-500" aria-hidden="true"></i>Edit tugas</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-hairline bg-surface px-3 text-sm font-semibold text-subtle transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-subtle" aria-hidden="true"></i>Edit tugas</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-subtle transition-transform group-open:rotate-180" aria-hidden="true"></i>
                     </summary>
-                    <form method="POST" action="{{ $task->project ? route('tasks.update', [$task->project, $task]) : route('inbox.update', $task) }}" class="mt-2 space-y-3 rounded-lg border border-zinc-200 bg-white p-3">
+                    <form method="POST" action="{{ $task->project ? route('tasks.update', [$task->project, $task]) : route('inbox.update', $task) }}" class="mt-2 space-y-3 rounded-lg border border-hairline bg-surface p-3">
                         @csrf
                         @method('PATCH')
                         <x-ui.field label="Judul" name="title" :value="$task->title" required />

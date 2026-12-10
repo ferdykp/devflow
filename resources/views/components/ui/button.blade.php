@@ -3,7 +3,7 @@
     $base = 'df-button inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold leading-5 transition-[color,background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--df-focus)] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none';
     $tone = match ($variant) {
         'secondary' => 'df-button-secondary shadow-xs',
-        'danger' => 'border border-red-200 bg-red-50 text-red-700 hover:border-red-300 hover:bg-red-100',
+        'danger' => 'border border-red-200 dark:border-danger-edge bg-red-50 dark:bg-danger-soft text-red-700 dark:text-danger hover:border-red-300 dark:hover:border-danger-edge hover:bg-red-100 dark:hover:bg-danger-soft-hover',
         'ghost' => 'df-button-ghost',
         default => 'df-button-primary shadow-sm',
     };

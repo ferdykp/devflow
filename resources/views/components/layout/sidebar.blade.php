@@ -32,16 +32,16 @@
 @endphp
 <div data-sidebar-overlay hidden class="fixed inset-0 z-[29] bg-zinc-950/45 backdrop-blur-[2px] [&:not([hidden])]:block"></div>
 <aside id="app-sidebar" data-sidebar aria-label="Navigasi ruang kerja"
-    class="group/sidebar fixed inset-y-0 left-0 z-30 flex h-dvh w-[min(300px,calc(100vw-48px))] -translate-x-full flex-col overflow-y-auto border-r bg-white transition-[width,transform] duration-200 data-[open]:translate-x-0 motion-reduce:transition-none min-[851px]:sticky min-[851px]:top-0 min-[851px]:h-svh min-[851px]:w-64 min-[851px]:translate-x-0">
-    <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-zinc-100 px-5" data-sidebar-brand>
-        <a href="{{ route('dashboard') }}" aria-label="DevFlow, buka ikhtisar" title="DevFlow, buka ikhtisar" class="inline-flex items-center gap-3 font-semibold tracking-tight text-zinc-950">
+    class="group/sidebar fixed inset-y-0 left-0 z-30 flex h-dvh w-[min(300px,calc(100vw-48px))] -translate-x-full flex-col overflow-y-auto border-r bg-surface transition-[width,transform] duration-200 data-[open]:translate-x-0 motion-reduce:transition-none min-[851px]:sticky min-[851px]:top-0 min-[851px]:h-svh min-[851px]:w-64 min-[851px]:translate-x-0">
+    <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-hairline px-5" data-sidebar-brand>
+        <a href="{{ route('dashboard') }}" aria-label="DevFlow, buka ikhtisar" title="DevFlow, buka ikhtisar" class="inline-flex items-center gap-3 font-semibold tracking-tight text-ink">
             <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="df-brand-mark size-9 rounded-xl">
-            <span class="df-sidebar-brand-name font-display text-[17px]">DevFlow<span class="text-[#8f344f]">.</span></span>
+            <span class="df-sidebar-brand-name font-display text-[17px]">DevFlow<span class="text-[#8f344f] dark:text-accent">.</span></span>
         </a>
-        <button type="button" data-sidebar-collapse aria-label="Kecilkan sidebar" aria-pressed="false" title="Kecilkan sidebar" class="hidden size-8 shrink-0 place-items-center rounded-lg text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 min-[851px]:grid">
+        <button type="button" data-sidebar-collapse aria-label="Kecilkan sidebar" aria-pressed="false" title="Kecilkan sidebar" class="hidden size-8 shrink-0 place-items-center rounded-lg text-subtle transition hover:bg-canvas min-[851px]:grid">
             <i class="fa-solid fa-angles-left text-xs" data-sidebar-collapse-icon aria-hidden="true"></i>
         </button>
-        <button type="button" data-sidebar-close aria-label="Tutup navigasi" class="invisible absolute right-3 top-3 grid size-10 place-items-center rounded-xl text-zinc-500 transition hover:bg-zinc-100 group-data-[open]/sidebar:visible min-[851px]:hidden">
+        <button type="button" data-sidebar-close aria-label="Tutup navigasi" class="invisible absolute right-3 top-3 grid size-10 place-items-center rounded-xl text-subtle transition hover:bg-canvas group-data-[open]/sidebar:visible min-[851px]:hidden">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
     </div>
@@ -49,16 +49,16 @@
     <div class="px-4 pt-4" data-sidebar-workspace>
         <details class="group relative" data-sidebar-workspace-switcher>
             <summary class="df-sidebar-switcher flex min-h-14 cursor-pointer list-none items-center gap-3 px-3 py-2 transition [&::-webkit-details-marker]:hidden" aria-label="Pindah area">
-                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#651d32] text-xs font-bold text-white" aria-hidden="true">{{ $isProjectArea ? 'P' : 'D' }}</span>
+                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-xs font-bold text-on-brand" aria-hidden="true">{{ $isProjectArea ? 'P' : 'D' }}</span>
                 <span class="df-sidebar-workspace-copy min-w-0 flex-1 text-left">
-                    <span class="block truncate text-[12px] font-semibold text-zinc-900">{{ $isProjectArea ? 'Proyek & tim' : 'Ruang pribadi' }}</span>
-                    <span class="mt-0.5 block text-[11px] text-zinc-500">{{ $isProjectArea ? 'Area proyek' : 'Area pribadi' }}</span>
+                    <span class="block truncate text-[12px] font-semibold text-ink">{{ $isProjectArea ? 'Proyek & tim' : 'Ruang pribadi' }}</span>
+                    <span class="mt-0.5 block text-[11px] text-subtle">{{ $isProjectArea ? 'Area proyek' : 'Area pribadi' }}</span>
                 </span>
-                <i class="df-sidebar-workspace-chevron fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+                <i class="df-sidebar-workspace-chevron fa-solid fa-chevron-down text-[10px] text-subtle transition-transform group-open:rotate-180" aria-hidden="true"></i>
             </summary>
-            <div data-sidebar-workspace-menu class="absolute left-0 right-0 top-[calc(100%+6px)] z-40 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xl">
-                <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-xs {{ $isProjectArea ? 'text-zinc-600 hover:bg-zinc-100' : 'bg-[#f1e2e5] font-semibold text-[#651d32]' }}" @if(!$isProjectArea) aria-current="page" @endif><i class="fa-solid fa-user w-4 text-center" aria-hidden="true"></i>Ruang pribadi</a>
-                <a href="{{ route('projects.index') }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-xs {{ $isProjectArea ? 'bg-[#f1e2e5] font-semibold text-[#651d32]' : 'text-zinc-600 hover:bg-zinc-100' }}" @if($isProjectArea) aria-current="page" @endif><i class="fa-solid fa-layer-group w-4 text-center" aria-hidden="true"></i>Proyek & tim</a>
+            <div data-sidebar-workspace-menu class="absolute left-0 right-0 top-[calc(100%+6px)] z-40 rounded-xl border border-hairline bg-surface p-1.5 shadow-xl">
+                <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-xs {{ $isProjectArea ? 'text-subtle hover:bg-canvas' : 'bg-brand-soft font-semibold text-accent' }}" @if(!$isProjectArea) aria-current="page" @endif><i class="fa-solid fa-user w-4 text-center" aria-hidden="true"></i>Ruang pribadi</a>
+                <a href="{{ route('projects.index') }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-xs {{ $isProjectArea ? 'bg-brand-soft font-semibold text-accent' : 'text-subtle hover:bg-canvas' }}" @if($isProjectArea) aria-current="page" @endif><i class="fa-solid fa-layer-group w-4 text-center" aria-hidden="true"></i>Proyek & tim</a>
             </div>
         </details>
     </div>

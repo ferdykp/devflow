@@ -20,16 +20,16 @@
 </head>
 
 <body class="min-h-screen bg-canvas font-sans text-ink antialiased">
-    <a href="#konten" class="absolute -top-24 left-4 z-50 rounded-lg bg-white px-4 py-3 text-sm font-medium shadow-lg focus:top-3">Lewati ke konten</a>
+    <a href="#konten" class="absolute -top-24 left-4 z-50 rounded-lg bg-surface px-4 py-3 text-sm font-medium shadow-lg focus:top-3">Lewati ke konten</a>
     <header class="border-b border-hairline bg-surface/90">
         <div class="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
-            <a href="{{ route('home') }}" aria-label="DevFlow, halaman utama" class="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-zinc-950">
+            <a href="{{ route('home') }}" aria-label="DevFlow, halaman utama" class="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink">
                 <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="size-9 rounded-xl">
-                <span class="font-display">DevFlow<span class="text-[#8f344f]">.</span></span>
+                <span class="font-display">DevFlow<span class="text-[#8f344f] dark:text-accent">.</span></span>
             </a>
             <nav aria-label="Navigasi utama" class="flex items-center gap-2 sm:gap-3">
                 <button type="button" data-theme-toggle aria-label="Aktifkan tema terang" aria-pressed="true" class="grid size-10 place-items-center rounded-lg border border-hairline bg-surface text-ink transition hover:bg-surface-muted" title="Ubah tema"><i class="fa-solid fa-sun" aria-hidden="true" data-theme-icon></i><span class="sr-only" data-theme-label>Tema terang</span></button>
-                <a href="{{ route('home') }}" class="hidden min-h-11 items-center rounded-lg px-3 text-sm font-medium text-zinc-600 underline-offset-4 hover:text-brand hover:underline sm:inline-flex">Beranda</a>
+                <a href="{{ route('home') }}" class="hidden min-h-11 items-center rounded-lg px-3 text-sm font-medium text-subtle underline-offset-4 hover:underline sm:inline-flex">Beranda</a>
                 <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-[var(--df-on-action)] hover:bg-[var(--df-action-hover)]">Masuk</a>
             </nav>
         </div>

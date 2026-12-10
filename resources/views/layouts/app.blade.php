@@ -24,7 +24,7 @@
 <body class="df-shell min-h-screen bg-canvas font-sans text-ink antialiased">
     <div id="df-navigation-progress" class="df-navigation-progress" aria-hidden="true"></div>
     <a href="#main-content"
-        class="absolute -top-24 left-4 z-[100] rounded-lg bg-white px-4 py-3 text-sm font-medium shadow-lg focus:top-3">Lewati
+        class="absolute -top-24 left-4 z-[100] rounded-lg bg-surface px-4 py-3 text-sm font-medium shadow-lg focus:top-3">Lewati
         ke konten</a>
     <div class="df-workspace grid min-h-svh grid-cols-[256px_minmax(0,1fr)] max-[850px]:grid-cols-[minmax(0,1fr)]">
         @include('components.layout.sidebar')
@@ -43,9 +43,9 @@
                     @if ($errors->any())
                         <x-ui.toast kind="error">
                             <p class="font-medium">Periksa kembali isianmu</p>
-                            <p class="mt-1 text-zinc-600">{{ $errors->first() }}</p>
+                            <p class="mt-1 text-subtle">{{ $errors->first() }}</p>
                             @if ($errors->count() > 1)
-                                <p class="mt-1 text-xs text-zinc-500">{{ $errors->count() - 1 }} isian lainnya perlu
+                                <p class="mt-1 text-xs text-subtle">{{ $errors->count() - 1 }} isian lainnya perlu
                                     diperiksa.</p>
                             @endif
                         </x-ui.toast>

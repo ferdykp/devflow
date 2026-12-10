@@ -33,7 +33,7 @@
             <div class="max-w-xl">
                 <span class="grid size-11 place-items-center rounded-xl bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
                 <h2 class="mt-4 font-semibold">Belum ada topik pembelajaran</h2>
-                <p class="mt-2 text-sm leading-6 text-zinc-600">Mulai dari satu topik. Kamu bisa menambahkan modul dan beberapa materi di dalam setiap modul.</p>
+                <p class="mt-2 text-sm leading-6 text-subtle">Mulai dari satu topik. Kamu bisa menambahkan modul dan beberapa materi di dalam setiap modul.</p>
                 <x-ui.button :href="route('learning.topics.create')" class="mt-4"><i class="fa-solid fa-plus" aria-hidden="true"></i>Buat topik pertama</x-ui.button>
             </div>
         </x-ui.panel>
