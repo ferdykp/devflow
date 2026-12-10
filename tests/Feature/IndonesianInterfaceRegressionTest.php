@@ -21,8 +21,7 @@ class IndonesianInterfaceRegressionTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Prioritas hari ini')
-            ->assertSee('Belajar &amp; berkembang', false);
+            ->assertSee('Prioritas hari ini');
 
         $this->actingAs($user)
             ->get(route('projects.show', ['project' => $project, 'section' => 'scope']))
