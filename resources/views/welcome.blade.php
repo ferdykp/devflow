@@ -4,13 +4,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1b181c">
-    <title>DevFlow — Kerja dan berkembang dengan lebih terarah</title>
+    <meta name="theme-color" content="#111113">
+    <meta name="description" content="DevFlow menyatukan tugas, proyek, kalender, rutinitas, dan belajar dalam satu ruang kerja yang tenang untuk developer.">
+    <title>DevFlow — Kerja fokus, tumbuh konsisten</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('icons/devflow-mark.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
         try {
             const theme = localStorage.getItem('devflow.theme');
@@ -23,345 +23,249 @@
 </head>
 
 <body class="min-h-screen overflow-x-hidden bg-canvas font-sans text-ink antialiased">
-    <a href="#konten"
-        class="absolute -top-24 left-4 z-50 rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-[#421627] shadow-xl focus:top-4">Lewati
-        ke konten</a>
+    <a href="#konten" class="absolute -top-24 left-4 z-50 rounded-lg bg-surface px-4 py-3 text-sm font-medium shadow-lg focus:top-4">Lewati ke konten</a>
 
-    <header class="px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-        <div
-            class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 rounded-[20px] border border-white/10 bg-[#48172a] px-3 py-3 text-white shadow-[0_18px_50px_rgba(54,20,34,.18)] sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8 min-[1800px]:max-w-[1680px] min-[2400px]:max-w-[1840px]">
-            <a href="{{ route('home') }}" aria-label="DevFlow, halaman utama"
-                class="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg text-sm font-semibold tracking-tight text-white focus-visible:outline-white min-[360px]:gap-3 min-[360px]:text-lg">
-                <img src="{{ asset('icons/devflow-mark.svg') }}" alt=""
-                    class="size-9 rounded-xl bg-white/10 p-0.5">
-                <span class="font-display">DevFlow<span class="text-[#e3b8a8]">.</span></span>
+    <header class="sticky top-0 z-40 border-b border-hairline bg-[color-mix(in_srgb,var(--df-canvas)_85%,transparent)] backdrop-blur-xl">
+        <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+            <a href="{{ route('home') }}" aria-label="DevFlow, halaman utama" class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold tracking-tight">
+                <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="size-7 rounded-lg bg-brand">
+                <span>DevFlow</span>
             </a>
-
             <nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
-                <a href="#alur"
-                    class="inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white focus-visible:outline-white">Alur
-                    kerja</a>
-                <a href="#fitur"
-                    class="inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white focus-visible:outline-white">Fitur</a>
+                <a href="#fitur" class="inline-flex min-h-10 items-center rounded-lg px-3 text-sm text-subtle hover:text-ink">Fitur</a>
+                <a href="#alur" class="inline-flex min-h-10 items-center rounded-lg px-3 text-sm text-subtle hover:text-ink">Alur kerja</a>
+                <a href="#tim" class="inline-flex min-h-10 items-center rounded-lg px-3 text-sm text-subtle hover:text-ink">Untuk tim</a>
             </nav>
-
-            <nav aria-label="Akun" class="flex items-center gap-2 sm:gap-3">
-                <button type="button" data-theme-toggle aria-label="Aktifkan tema terang" aria-pressed="true"
-                    class="grid size-11 shrink-0 place-items-center rounded-xl border border-white/20 text-white/85 transition hover:bg-white/10 hover:text-white"
-                    title="Ubah tema"><i class="fa-solid fa-sun" aria-hidden="true" data-theme-icon></i><span
-                        class="sr-only" data-theme-label>Tema terang</span></button>
+            <nav aria-label="Akun" class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" data-theme-toggle aria-label="Aktifkan tema terang" aria-pressed="true" title="Ubah tema" class="grid size-10 shrink-0 place-items-center rounded-lg text-subtle hover:bg-hover hover:text-ink"><i class="fa-solid fa-sun text-sm" aria-hidden="true" data-theme-icon></i><span class="sr-only" data-theme-label>Tema terang</span></button>
                 @auth
-                    <a href="{{ route('dashboard') }}"
-                        class="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-white sm:px-4">Buka
-                        workspace</a>
+                    <a href="{{ route('dashboard') }}" class="df-button df-button-primary inline-flex min-h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium">Buka workspace <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
                 @else
-                    <a href="{{ route('login') }}"
-                        class="hidden min-[420px]:inline-flex min-h-11 items-center rounded-xl px-3 text-xs font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-white min-[420px]:text-sm sm:px-4">Masuk</a>
-                    <a href="{{ route('register') }}"
-                        class="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-[#f3e8df] dark:bg-surface-muted px-2 text-[10px] font-bold text-[#48172a] shadow-sm transition hover:bg-white dark:hover:bg-surface-muted focus-visible:outline-white min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs sm:px-5 sm:text-sm">Mulai
-                        gratis <i class="fa-solid fa-arrow-right text-[10px] sm:text-xs" aria-hidden="true"></i></a>
+                    <a href="{{ route('login') }}" class="hidden min-h-10 items-center rounded-lg px-3 text-sm font-medium text-subtle hover:text-ink min-[420px]:inline-flex">Masuk</a>
+                    <a href="{{ route('register') }}" class="df-button df-button-primary inline-flex min-h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium">Mulai gratis</a>
                 @endauth
             </nav>
         </div>
     </header>
 
-    <main id="konten"
-        class="mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-4 pb-8 pt-5 sm:gap-6 sm:px-6 sm:pb-12 sm:pt-7 lg:gap-7 lg:px-8 lg:pb-16 min-[1800px]:max-w-[1680px] min-[2400px]:max-w-[1840px]">
-        <section id="alur" aria-labelledby="hero-title"
-            class="grid items-center gap-5 xl:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] xl:gap-6">
-            <div
-                class="flex flex-col justify-center rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_10px_35px_rgba(58,34,40,.045)] sm:p-9 lg:p-11 xl:p-12">
-                <p
-                    class="inline-flex min-h-9 w-fit items-center gap-2 rounded-full border border-[#e7cfd2] dark:border-hairline bg-brand-soft px-3.5 text-xs font-semibold text-[#6d243b]">
-                    <span class="relative flex size-2" aria-hidden="true"><span
-                            class="absolute inline-flex size-full animate-ping rounded-full bg-[#a34a62]/60 motion-reduce:animate-none"></span><span
-                            class="relative inline-flex size-2 rounded-full bg-[#8f344f]"></span></span>
-                    Satu ruang untuk seluruh alur kerjamu
+    <main id="konten">
+        {{-- Hero --}}
+        <section aria-labelledby="hero-title" class="relative overflow-hidden">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[560px] bg-[radial-gradient(60%_60%_at_50%_0%,color-mix(in_srgb,var(--df-action)_14%,transparent),transparent_70%)]"></div>
+            <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24">
+                <p class="mx-auto inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-subtle">
+                    <span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>Satu ruang kerja untuk developer dan timnya
                 </p>
-
-                <h1 id="hero-title"
-                    class="landing-hero-title mt-6 font-display text-[clamp(2.15rem,3.6vw,3.65rem)] font-semibold leading-[1.02] tracking-[-.055em] text-ink">
-                    Kerja fokus.<br><span class="text-[#873149]">Tumbuh konsisten.</span></h1>
-                <p class="mt-6 max-w-[48ch] text-base leading-7 text-subtle sm:text-lg sm:leading-8">Tugas, proyek,
-                    kalender, dan pembelajaran tersusun dalam satu workspace yang membantu kamu kembali ke pekerjaan
-                    dengan lebih cepat.</p>
-
-                <div class="mt-8 flex flex-wrap gap-3">
+                <h1 id="hero-title" class="mx-auto mt-6 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance">Kerja fokus.<br><span class="text-subtle">Tumbuh konsisten.</span></h1>
+                <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-subtle">Tugas, proyek, kalender, rutinitas, dan belajar tersusun dalam satu tempat. Buka DevFlow, lihat tiga hal terpenting hari ini, lalu mulai.</p>
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                     @auth
-                        <a href="{{ route('dashboard') }}"
-                            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#651d32] px-5 text-sm font-bold text-white shadow-[0_8px_18px_rgba(101,29,50,.18)] transition hover:bg-[#501528] focus-visible:outline-[#8f344f]">Buka
-                            workspace <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                        <a href="{{ route('dashboard') }}" class="df-button df-button-primary inline-flex min-h-12 items-center gap-2 rounded-lg px-5 text-[15px] font-medium">Buka workspace <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
                     @else
-                        <a href="{{ route('register') }}"
-                            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#651d32] px-5 text-sm font-bold text-white shadow-[0_8px_18px_rgba(101,29,50,.18)] transition hover:bg-[#501528] focus-visible:outline-[#8f344f]">Mulai
-                            dengan DevFlow <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
-                        <a href="{{ route('login') }}"
-                            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-hairline bg-surface px-5 text-sm font-semibold text-ink transition hover:bg-hover focus-visible:outline-[#8f344f]">Saya
-                            sudah punya akun</a>
+                        <a href="{{ route('register') }}" class="df-button df-button-primary inline-flex min-h-12 items-center gap-2 rounded-lg px-5 text-[15px] font-medium">Mulai dengan DevFlow <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                        <a href="{{ route('login') }}" class="df-button df-button-secondary inline-flex min-h-12 items-center rounded-lg px-5 text-[15px] font-medium">Saya sudah punya akun</a>
                     @endauth
                 </div>
-
-                <div class="mt-8 grid gap-2 border-t border-[#eee4de] dark:border-hairline pt-5 text-sm text-subtle sm:grid-cols-2">
-                    <span class="inline-flex min-h-10 items-center gap-2.5 rounded-xl bg-surface-muted px-3"><i
-                            class="fa-solid fa-check text-xs text-success" aria-hidden="true"></i>Alur personal dan
-                        tim menyatu</span>
-                    <span class="inline-flex min-h-10 items-center gap-2.5 rounded-xl bg-surface-muted px-3"><i
-                            class="fa-solid fa-check text-xs text-success" aria-hidden="true"></i>Dibuat untuk kerja
-                        developer</span>
-                </div>
+                <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-subtle">
+                    <li class="inline-flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px] text-success" aria-hidden="true"></i>Gratis untuk mulai</li>
+                    <li class="inline-flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px] text-success" aria-hidden="true"></i>Tema terang dan gelap</li>
+                    <li class="inline-flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px] text-success" aria-hidden="true"></i>Bahasa Indonesia</li>
+                </ul>
             </div>
 
-            <section aria-label="Contoh tampilan workspace DevFlow"
-                class="landing-3d-scene relative min-w-0 rounded-[28px] border border-hairline bg-[#e9dfd8] dark:bg-surface-muted p-2.5 shadow-[0_18px_55px_rgba(58,34,40,.08)] sm:p-4 xl:self-center">
-                <div
-                    class="landing-3d-float landing-3d-float--top absolute -right-3 -top-3 z-10 hidden items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-[#51464b] dark:text-subtle shadow-md sm:flex">
-                    <span class="size-2 rounded-full bg-success" aria-hidden="true"></span> Workspace aktif
-                </div>
-                <div class="landing-3d-device rounded-[20px] border border-hairline bg-surface p-1">
-                    <div class="overflow-hidden rounded-[16px] border border-[#e6dcd5] dark:border-hairline bg-surface">
-                        <div
-                            class="flex min-h-14 items-center justify-between gap-3 border-b border-hairline bg-surface px-4 sm:px-5">
-                            <div class="flex min-w-0 items-center gap-2.5"><img
-                                    src="{{ asset('icons/devflow-mark.svg') }}" alt=""
-                                    class="size-7 rounded-lg bg-[#651d32] p-0.5"><span
-                                    class="truncate text-xs font-bold text-ink">DevFlow <span
-                                        class="font-medium text-[#988b8d] dark:text-subtle">/ Hari ini</span></span></div>
-                            <span class="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold text-[#5f6a60] dark:text-subtle"
-                                aria-label="Semua tersimpan"><span class="size-2 rounded-full bg-success"
-                                    aria-hidden="true"></span><span class="hidden min-[360px]:inline">Semua
-                                    tersimpan</span></span>
+            {{-- Product preview --}}
+            <div class="relative mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+                <figure class="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_1px_2px_rgb(var(--df-shadow)/6%),0_30px_80px_-20px_rgb(var(--df-shadow)/25%)]" aria-label="Contoh tampilan halaman Hari ini di DevFlow">
+                    <div class="flex h-10 items-center gap-2 border-b border-hairline px-4" aria-hidden="true">
+                        <span class="size-2.5 rounded-full bg-hairline"></span><span class="size-2.5 rounded-full bg-hairline"></span><span class="size-2.5 rounded-full bg-hairline"></span>
+                        <span class="mx-auto hidden rounded-md bg-sunken px-3 py-1 text-[11px] text-subtle sm:block">DevFlow · Hari ini</span>
+                    </div>
+                    <div class="grid text-left md:grid-cols-[200px_minmax(0,1fr)]" aria-hidden="true">
+                        <div class="hidden flex-col gap-0.5 border-r border-hairline bg-[var(--df-sidebar)] p-3 text-[13px] md:flex">
+                            <span class="mb-2 flex items-center gap-2 px-2 py-1.5 font-semibold"><img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="size-5 rounded-md bg-brand">DevFlow</span>
+                            <span class="flex items-center gap-2.5 rounded-md bg-surface px-2 py-1.5 font-medium shadow-xs ring-1 ring-hairline"><i class="fa-solid fa-sun w-4 text-center text-accent"></i>Hari ini</span>
+                            <span class="flex items-center gap-2.5 px-2 py-1.5 text-subtle"><i class="fa-solid fa-list-check w-4 text-center"></i>Tugas</span>
+                            <span class="flex items-center gap-2.5 px-2 py-1.5 text-subtle"><i class="fa-solid fa-layer-group w-4 text-center"></i>Proyek &amp; tim</span>
+                            <span class="flex items-center gap-2.5 px-2 py-1.5 text-subtle"><i class="fa-solid fa-calendar-days w-4 text-center"></i>Kalender</span>
+                            <span class="mt-3 px-2 text-[11px] text-subtle">Tumbuh &amp; tinjau</span>
+                            <span class="flex items-center gap-2.5 px-2 py-1.5 text-subtle"><i class="fa-solid fa-repeat w-4 text-center"></i>Rutinitas</span>
+                            <span class="flex items-center gap-2.5 px-2 py-1.5 text-subtle"><i class="fa-solid fa-graduation-cap w-4 text-center"></i>Belajar</span>
+                            <span class="flex items-center gap-2.5 px-2 py-1.5 text-subtle"><i class="fa-solid fa-chart-simple w-4 text-center"></i>Review mingguan</span>
                         </div>
-
-                        <div
-                            class="grid min-h-[360px] grid-cols-[42px_minmax(0,1fr)] max-[300px]:grid-cols-[34px_minmax(0,1fr)] sm:grid-cols-[54px_minmax(0,1fr)] lg:min-h-[390px]">
-                            <div class="flex flex-col items-center gap-4 border-r border-[#e8dfd9] dark:border-hairline bg-[#f5f0eb] dark:bg-surface-muted py-4 text-subtle"
-                                aria-hidden="true">
-                                <i class="fa-solid fa-house text-sm text-accent"></i><i
-                                    class="fa-solid fa-inbox text-sm"></i><i
-                                    class="fa-solid fa-list-check text-sm"></i><i
-                                    class="fa-solid fa-calendar-days text-sm"></i><i
-                                    class="fa-solid fa-folder text-sm"></i>
-                                <span
-                                    class="mt-auto grid size-7 place-items-center rounded-full bg-[#e8d6d3] text-[10px] font-bold text-accent">F</span>
-                            </div>
-
-                            <div class="min-w-0 p-3.5 max-[300px]:p-2.5 sm:p-5 lg:p-6">
-                                <div class="flex flex-wrap items-start justify-between gap-3">
-                                    <div>
-                                        <p class="text-[11px] font-bold text-[#8b7d80] dark:text-subtle">
-                                            {{ now()->locale('id')->isoFormat('dddd · D MMMM') }}</p>
-                                        <h2
-                                            class="mt-1 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                                            Mulai dengan jelas.</h2>
-                                        <p class="mt-1 text-xs leading-5 text-subtle">Tiga prioritas. Satu rencana
-                                            yang realistis.</p>
-                                    </div>
-                                    <span
-                                        class="inline-flex items-center gap-2 rounded-lg border border-hairline bg-[#f6e9ea] dark:bg-brand-soft px-3 py-2 text-[11px] font-bold text-[#6d243b]"><i
-                                            class="fa-regular fa-clock" aria-hidden="true"></i> 2j 30m fokus</span>
-                                </div>
-
-                                <div class="mt-5 grid grid-cols-3 gap-2.5 max-[300px]:gap-1 sm:gap-3">
-                                    <div
-                                        class="rounded-xl border border-hairline bg-surface p-2.5 max-[300px]:p-1.5 sm:p-3.5">
-                                        <p class="text-[10px] font-medium text-subtle sm:text-[11px]">Tugas aktif
-                                        </p>
-                                        <p class="mt-1 font-display text-xl font-semibold text-ink">12</p>
-                                    </div>
-                                    <div
-                                        class="rounded-xl border border-hairline bg-surface p-2.5 max-[300px]:p-1.5 sm:p-3.5">
-                                        <p class="text-[10px] font-medium text-subtle sm:text-[11px]">Proyek</p>
-                                        <p class="mt-1 font-display text-xl font-semibold text-ink">04</p>
-                                    </div>
-                                    <div
-                                        class="rounded-xl border border-hairline bg-surface p-2.5 max-[300px]:p-1.5 sm:p-3.5">
-                                        <p class="text-[10px] font-medium text-subtle sm:text-[11px]">Belajar</p>
-                                        <p class="mt-1 font-display text-xl font-semibold text-ink">30m</p>
+                        <div class="p-5 sm:p-8">
+                            <p class="text-xs text-subtle">{{ now()->locale('id')->isoFormat('dddd, D MMMM') }}</p>
+                            <p class="mt-1 text-2xl font-semibold tracking-tight">Selamat pagi.</p>
+                            <p class="mt-1 text-sm text-subtle">3 fokus · 1 agenda · 2j 30m terencana</p>
+                            <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                                <div>
+                                    <p class="mb-2 text-xs font-medium text-subtle">Prioritas hari ini · 3/3</p>
+                                    <div class="divide-y divide-hairline overflow-hidden rounded-xl border border-hairline">
+                                        @foreach([['Rapikan alur deployment', 'DevFlow', '45m', true], ['Review pull request tim', 'Tim produk', '30m', true], ['Latihan relasi Eloquent', 'Belajar', '1j', false]] as [$title, $context, $estimate, $isHigh])
+                                            <div class="flex items-center gap-3 px-4 py-3">
+                                                <span class="size-4 shrink-0 rounded-full border-[1.5px] border-subtle/60"></span>
+                                                <span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium">{{ $title }}</span><span class="block text-xs text-subtle">{{ $context }}</span></span>
+                                                @if($isHigh)<span class="hidden rounded-md bg-red-50 px-1.5 py-0.5 text-[11px] font-medium text-red-700 dark:bg-danger-soft dark:text-danger sm:inline">Tinggi</span>@endif
+                                                <span class="w-8 text-right font-mono text-xs text-subtle">{{ $estimate }}</span>
+                                            </div>
+                                        @endforeach
                                     </div>
                                 </div>
-
-                                <div
-                                    class="mt-4 rounded-2xl border border-hairline bg-surface p-3.5 max-[300px]:p-2 sm:p-4">
-                                    <div class="mb-3 flex items-center justify-between gap-3">
-                                        <h3 class="text-sm font-bold text-ink">Prioritas hari ini</h3><span
-                                            class="text-[11px] font-semibold text-[#873149]">3 tugas</span>
+                                <div>
+                                    <p class="mb-2 text-xs font-medium text-subtle">Jadwal</p>
+                                    <div class="mb-3 h-1 rounded-full bg-sunken"><div class="h-1 w-1/3 rounded-full bg-brand"></div></div>
+                                    <div class="space-y-1.5">
+                                        <div class="grid grid-cols-[40px_1fr] gap-2"><span class="pt-2 font-mono text-[11px] text-subtle">09:00</span><span class="rounded-lg bg-brand-soft px-3 py-2 text-xs text-accent"><b class="font-medium">Blok fokus</b><br>Rapikan alur deployment</span></div>
+                                        <div class="grid grid-cols-[40px_1fr] gap-2"><span class="pt-2 font-mono text-[11px] text-subtle">13:00</span><span class="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-warning-soft dark:text-warning"><b class="font-medium">Sinkron tim</b><br>Agenda · 30 menit</span></div>
+                                        <div class="grid grid-cols-[40px_1fr] gap-2"><span class="pt-2 font-mono text-[11px] text-subtle">19:00</span><span class="rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:bg-success-soft dark:text-success"><b class="font-medium">Belajar backend</b><br>Rutinitas · 30 menit</span></div>
                                     </div>
-                                    <div class="grid gap-2.5">
-                                        <div
-                                            class="flex min-h-11 items-center gap-2.5 rounded-xl bg-surface-muted px-2.5 max-[300px]:gap-1.5 max-[300px]:px-1.5 sm:px-3">
-                                            <span
-                                                class="grid size-5 shrink-0 place-items-center rounded-full border border-[#c48f9c] text-[10px] font-semibold text-[#873149]">1</span><span
-                                                class="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink sm:text-xs">Rapikan
-                                                alur deployment</span><span
-                                                class="hidden shrink-0 rounded-md bg-brand-soft px-2 py-1 text-[10px] font-semibold text-accent min-[390px]:inline-flex">DevFlow</span>
-                                        </div>
-                                        <div
-                                            class="flex min-h-11 items-center gap-2.5 rounded-xl bg-surface-muted px-2.5 max-[300px]:gap-1.5 max-[300px]:px-1.5 sm:px-3">
-                                            <span
-                                                class="grid size-5 shrink-0 place-items-center rounded-full border border-[#c48f9c] text-[10px] font-semibold text-[#873149]">2</span><span
-                                                class="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink sm:text-xs">Review
-                                                pull request tim</span><span
-                                                class="hidden shrink-0 rounded-md bg-[#edf1ec] dark:bg-surface-muted px-2 py-1 text-[10px] font-semibold text-[#35644c] dark:text-subtle min-[390px]:inline">Tim</span>
-                                        </div>
-                                        <div
-                                            class="flex min-h-11 items-center gap-2.5 rounded-xl bg-surface-muted px-2.5 max-[300px]:gap-1.5 max-[300px]:px-1.5 sm:px-3">
-                                            <span
-                                                class="grid size-5 shrink-0 place-items-center rounded-full border border-[#c48f9c] text-[10px] font-semibold text-[#873149]">3</span><span
-                                                class="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink sm:text-xs">Belajar
-                                                observability</span><span
-                                                class="hidden shrink-0 rounded-md bg-[#f3ede2] dark:bg-surface-muted px-2 py-1 text-[10px] font-semibold text-warning min-[390px]:inline-flex">Belajar</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="mt-3 flex min-h-12 items-center justify-between gap-3 rounded-xl bg-brand-soft px-3.5 py-2.5 sm:px-4">
-                                    <span class="flex items-center gap-2.5 text-[11px] font-semibold text-accent"><i
-                                            class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Kamu punya
-                                        ruang untuk fokus</span>
-                                    <span class="hidden shrink-0 text-[11px] font-bold text-[#873149] sm:inline">Mulai
-                                        sesi <i class="fa-solid fa-arrow-right ml-1 text-[10px]"
-                                            aria-hidden="true"></i></span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div
-                    class="landing-3d-float landing-3d-float--bottom absolute -bottom-3 left-5 z-10 hidden items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-3 shadow-xl sm:flex">
-                    <span class="grid size-9 place-items-center rounded-xl bg-brand-soft text-accent"><i
-                            class="fa-solid fa-bolt text-sm" aria-hidden="true"></i></span>
-                    <span><span class="block text-[10px] font-medium text-[#8b7d80] dark:text-subtle">Lanjutkan sesi</span><span
-                            class="mt-0.5 block text-xs font-bold text-ink">Relasi Eloquent · 30
-                            mnt</span></span>
-                </div>
-            </section>
+                </figure>
+            </div>
         </section>
 
-        <section id="fitur" aria-labelledby="modules-title" class="flex flex-col gap-4">
-            <div
-                class="grid gap-4 rounded-[26px] border border-hairline bg-[#eee5de] dark:bg-surface-muted p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(260px,.65fr)] lg:items-end lg:p-9">
+        {{-- Daily flow --}}
+        <section id="alur" aria-labelledby="flow-title" class="scroll-mt-20 border-t border-hairline">
+            <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
                 <div class="max-w-2xl">
-                    <p class="text-xs font-bold text-[#873149]">Dirancang sebagai satu alur</p>
-                    <h2 id="modules-title"
-                        class="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-.04em] text-ink sm:text-3xl lg:text-4xl">
-                        Semua yang penting, terhubung.</h2>
+                    <p class="text-sm font-medium text-accent">Alur kerja</p>
+                    <h2 id="flow-title" class="mt-2 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight tracking-[-0.035em]">Satu ritme yang sama, setiap hari.</h2>
+                    <p class="mt-4 text-lg text-subtle">DevFlow tidak menambah daftar. Ia membantu memilih, menjadwalkan, lalu menutup hari dengan tenang.</p>
                 </div>
-                <p class="max-w-xl text-sm leading-6 text-subtle lg:justify-self-end lg:text-base">Pindah dari fokus
-                    pribadi ke proyek tim tanpa kehilangan konteks, keputusan, atau langkah berikutnya.</p>
-            </div>
-
-            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-12">
-                <article
-                    class="group flex min-h-56 flex-col rounded-[22px] border border-hairline bg-surface p-5 shadow-[0_6px_22px_rgba(58,34,40,.035)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(58,34,40,.08)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 xl:col-span-5">
-                    <span class="grid size-11 place-items-center rounded-2xl bg-brand-soft text-accent"><i
-                            class="fa-solid fa-list-check text-base" aria-hidden="true"></i></span>
-                    <h3 class="mt-5 text-base font-bold text-ink">Rencana personal</h3>
-                    <p class="mt-2 text-sm leading-6 text-subtle">Inbox, rutinitas, tujuan, kalender, dan sesi fokus
-                        mengikuti prioritasmu.</p>
-                    <div class="mt-auto flex flex-wrap gap-2 pt-5 text-[11px] font-semibold text-[#6b515b] dark:text-subtle"><span
-                            class="rounded-lg bg-surface-muted px-2.5 py-1.5">Tugas</span><span
-                            class="rounded-lg bg-surface-muted px-2.5 py-1.5">Rutinitas</span><span
-                            class="rounded-lg bg-surface-muted px-2.5 py-1.5">Fokus</span></div>
-                </article>
-
-                <article
-                    class="group relative flex min-h-56 flex-col overflow-hidden rounded-[22px] border border-hairline bg-[#48172a] p-5 text-white shadow-[0_12px_32px_rgba(54,20,34,.14)] transition duration-200 hover:-translate-y-1 hover:bg-[#501b30] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 xl:col-span-7">
-                    <span class="absolute -right-10 -top-16 size-48 rounded-full border border-white/10"
-                        aria-hidden="true"></span>
-                    <span class="absolute -right-1 -top-7 size-28 rounded-full border border-white/10"
-                        aria-hidden="true"></span>
-                    <span class="grid size-11 place-items-center rounded-2xl bg-white/10 text-[#f3dce0]"><i
-                            class="fa-solid fa-code-branch text-base" aria-hidden="true"></i></span>
-                    <h3 class="mt-5 text-base font-bold text-white">Alur developer</h3>
-                    <p class="mt-2 max-w-[52ch] text-sm leading-6 text-white/75">Turunkan PRD menjadi tugas, simpan
-                        keputusan scope, dan lanjutkan dari konteks terakhir.</p>
-                    <div
-                        class="relative mt-auto flex flex-wrap items-center gap-2 pt-5 text-[11px] font-semibold text-white/85">
-                        <span class="rounded-lg border border-white/15 bg-white/10 px-3 py-2">PRD</span><i
-                            class="fa-solid fa-arrow-right text-[10px] text-[#e8b9ba]" aria-hidden="true"></i><span
-                            class="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Tugas</span><i
-                            class="fa-solid fa-arrow-right text-[10px] text-[#e8b9ba]" aria-hidden="true"></i><span
-                            class="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Konteks</span>
-                    </div>
-                </article>
-
-                <article
-                    class="group flex min-h-56 flex-col justify-between gap-5 rounded-[22px] border border-hairline bg-[#eee5de] dark:bg-surface-muted p-5 transition duration-200 sm:p-6 xl:col-span-7 xl:flex-row xl:items-end">
-                    <div class="max-w-xl">
-                        <span class="grid size-11 place-items-center rounded-2xl bg-surface text-accent"><i
-                                class="fa-solid fa-graduation-cap text-base" aria-hidden="true"></i></span>
-                        <h3 class="mt-5 text-base font-bold text-ink">Belajar konsisten</h3>
-                        <p class="mt-2 text-sm leading-6 text-subtle">Susun jalur belajar, catat sesi, dan hubungkan
-                            latihan dengan pekerjaan nyata.</p>
-                    </div>
-                    <div class="flex shrink-0 flex-wrap gap-2 text-[11px] font-semibold text-[#6b515b] dark:text-subtle xl:max-w-44">
-                        <span class="rounded-lg border border-[#d9cbc3] bg-surface-muted px-3 py-2">Baca</span>
-                        <span class="rounded-lg border border-[#d9cbc3] bg-surface-muted px-3 py-2">Praktik</span>
-                        <span class="rounded-lg border border-[#d9cbc3] bg-surface-muted px-3 py-2">Catat hasil</span>
-                    </div>
-                </article>
-
-                <article
-                    class="group flex min-h-56 flex-col rounded-[22px] border border-hairline bg-surface p-5 shadow-[0_6px_22px_rgba(58,34,40,.035)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(58,34,40,.08)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 xl:col-span-5">
-                    <span class="grid size-11 place-items-center rounded-2xl bg-brand-soft text-accent"><i
-                            class="fa-solid fa-people-group text-base" aria-hidden="true"></i></span>
-                    <h3 class="mt-5 text-base font-bold text-ink">Kolaborasi tim</h3>
-                    <p class="mt-2 text-sm leading-6 text-subtle">Bagikan proyek, tetapkan penanggung jawab, dan
-                        jaga keputusan tetap terbaca.</p>
-                    <div class="mt-auto flex flex-wrap gap-2 pt-5 text-[11px] font-semibold text-[#6b515b] dark:text-subtle"><span
-                            class="rounded-lg bg-surface-muted px-2.5 py-1.5">Pemilik tugas</span><span
-                            class="rounded-lg bg-surface-muted px-2.5 py-1.5">Keputusan</span></div>
-                </article>
+                <ol class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach([
+                        ['fa-inbox', 'Tangkap', 'Catat tugas, ide, dan agenda dari mana saja lewat Buat baru atau ⌘K.'],
+                        ['fa-star', 'Pilih tiga', 'Tentukan maksimal tiga prioritas. Sisanya menunggu tanpa mengganggu.'],
+                        ['fa-calendar-check', 'Jadwalkan', 'Seret tugas ke kalender dan lihat kapasitas harimu secara jujur.'],
+                        ['fa-chart-simple', 'Tinjau', 'Tulis refleksi singkat dan rangkum minggu lewat review mingguan.'],
+                    ] as $step => [$icon, $title, $copy])
+                        <li class="bg-surface p-6">
+                            <div class="flex items-center justify-between">
+                                <span class="grid size-10 place-items-center rounded-lg border border-hairline bg-sunken text-ink"><i class="fa-solid {{ $icon }} text-sm" aria-hidden="true"></i></span>
+                                <span class="font-mono text-xs text-subtle">0{{ $step + 1 }}</span>
+                            </div>
+                            <h3 class="mt-5 font-semibold">{{ $title }}</h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-subtle">{{ $copy }}</p>
+                        </li>
+                    @endforeach
+                </ol>
             </div>
         </section>
 
-        <section aria-labelledby="closing-title"
-            class="grid gap-5 overflow-hidden rounded-[28px] border border-hairline bg-[#48172a] p-6 text-white shadow-[0_18px_46px_rgba(54,20,34,.16)] sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:px-10 lg:py-9">
-            <div>
-                <p class="text-xs font-semibold text-[#e0b7b0]">Mulai dari satu langkah</p>
-                <h2 id="closing-title"
-                    class="mt-2 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-[-.04em] sm:text-3xl">
-                    Buat ruang untuk pekerjaan yang berarti.</h2>
-                <p class="mt-3 max-w-2xl text-sm leading-6 text-white/70">Atur prioritas, kumpulkan konteks, lalu
-                    lanjutkan dengan ritme yang terasa pas.</p>
-            </div>
-            <div class="flex flex-wrap gap-3 lg:justify-end">
-                @auth
-                    <a href="{{ route('dashboard') }}"
-                        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#f3e8df] dark:bg-surface-muted px-5 text-sm font-bold text-[#48172a] transition hover:bg-white dark:hover:bg-surface-muted focus-visible:outline-white">Buka
-                        workspace <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
-                @else
-                    <a href="{{ route('register') }}"
-                        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#f3e8df] dark:bg-surface-muted px-5 text-sm font-bold text-[#48172a] transition hover:bg-white dark:hover:bg-surface-muted focus-visible:outline-white">Mulai
-                        gratis <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
-                    <a href="{{ route('login') }}"
-                        class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-white">Masuk</a>
-                @endauth
+        {{-- Features --}}
+        <section id="fitur" aria-labelledby="features-title" class="scroll-mt-20 border-t border-hairline bg-[var(--df-sidebar)]">
+            <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+                <div class="flex flex-wrap items-end justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <p class="text-sm font-medium text-accent">Fitur</p>
+                        <h2 id="features-title" class="mt-2 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight tracking-[-0.035em]">Semua yang penting, terhubung.</h2>
+                    </div>
+                    <p class="max-w-sm text-subtle">Pindah dari fokus pribadi ke proyek tim tanpa kehilangan konteks atau langkah berikutnya.</p>
+                </div>
+
+                <div class="mt-12 grid gap-4 md:grid-cols-6">
+                    <article class="rounded-2xl border border-hairline bg-surface p-6 md:col-span-4">
+                        <span class="grid size-10 place-items-center rounded-lg bg-brand-soft text-accent"><i class="fa-solid fa-sun text-sm" aria-hidden="true"></i></span>
+                        <h3 class="mt-5 text-lg font-semibold">Hari ini</h3>
+                        <p class="mt-1.5 max-w-md text-sm leading-relaxed text-subtle">Prioritas, jadwal, rutinitas, dan catatan harian dalam satu halaman. Tandai selesai dan susun ulang tanpa berpindah layar.</p>
+                        <div class="mt-6 flex flex-wrap gap-2" aria-hidden="true">
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-hairline px-2 py-1 text-xs text-subtle"><i class="fa-regular fa-circle-check"></i>Prioritas</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-hairline px-2 py-1 text-xs text-subtle"><i class="fa-regular fa-clock"></i>Kapasitas</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-hairline px-2 py-1 text-xs text-subtle"><i class="fa-regular fa-pen-to-square"></i>Refleksi</span>
+                        </div>
+                    </article>
+                    <article class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 md:col-span-2">
+                        <div>
+                            <span class="grid size-10 place-items-center rounded-lg border border-hairline bg-sunken"><i class="fa-solid fa-magnifying-glass text-sm" aria-hidden="true"></i></span>
+                            <h3 class="mt-5 text-lg font-semibold">Keyboard dulu</h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-subtle">Cari halaman, tugas, dan proyek, atau buat sesuatu yang baru dari mana saja.</p>
+                        </div>
+                        <p class="mt-6 flex gap-1.5 font-mono text-xs" aria-label="Pintasan Command K"><kbd class="rounded-md border border-hairline bg-sunken px-2 py-1">⌘</kbd><kbd class="rounded-md border border-hairline bg-sunken px-2 py-1">K</kbd></p>
+                    </article>
+                    @foreach([
+                        ['fa-table-columns', 'Tugas & papan', 'Daftar atau papan status, filter tersimpan, dan seret untuk mengubah status.'],
+                        ['fa-file-lines', 'Proyek dari dokumen', 'Turunkan PRD atau dokumen Markdown menjadi tugas, lalu jaga cakupan tetap terkendali.'],
+                        ['fa-calendar-days', 'Kalender', 'Agenda, blok fokus, dan tenggat dalam tampilan hari, minggu, atau bulan.'],
+                        ['fa-repeat', 'Rutinitas', 'Bangun kebiasaan dengan target mingguan dan riwayat 28 hari yang jujur.'],
+                        ['fa-graduation-cap', 'Belajar', 'Susun topik, modul, dan materi, lalu hubungkan latihan dengan tugas nyata.'],
+                        ['fa-code-branch', 'GitHub', 'Hubungkan repositori proyek dan lanjutkan dari konteks terakhir.'],
+                    ] as [$icon, $title, $copy])
+                        <article class="rounded-2xl border border-hairline bg-surface p-6 md:col-span-2">
+                            <span class="grid size-10 place-items-center rounded-lg border border-hairline bg-sunken"><i class="fa-solid {{ $icon }} text-sm" aria-hidden="true"></i></span>
+                            <h3 class="mt-5 font-semibold">{{ $title }}</h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-subtle">{{ $copy }}</p>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </section>
 
-        <footer
-            class="flex flex-col gap-4 rounded-[22px] border border-hairline bg-surface px-5 py-5 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <a href="{{ route('home') }}" aria-label="DevFlow, halaman utama"
-                class="inline-flex min-h-11 items-center gap-2.5 self-start font-semibold text-ink">
-                <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="size-7 rounded-lg">
-                <span class="font-display">DevFlow<span class="text-[#8f344f] dark:text-accent">.</span></span>
-            </a>
-            <span class="text-xs sm:mr-auto sm:ml-3">© {{ date('Y') }} DevFlow</span>
-            <nav aria-label="Informasi layanan" class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium">
-                <a href="{{ route('privacy') }}"
-                    class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-[#651d32] hover:underline">Kebijakan
-                    privasi</a>
-                <a href="{{ route('terms') }}"
-                    class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-[#651d32] hover:underline">Syarat
-                    layanan</a>
-                <a href="mailto:kpferdy@gmail.com"
-                    class="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-[#651d32] hover:underline">Hubungi
-                    DevFlow</a>
-            </nav>
-        </footer>
+        {{-- Team --}}
+        <section id="tim" aria-labelledby="team-title" class="scroll-mt-20 border-t border-hairline">
+            <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+                <div>
+                    <p class="text-sm font-medium text-accent">Untuk tim</p>
+                    <h2 id="team-title" class="mt-2 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight tracking-[-0.035em]">Ruang pribadi dan ruang tim, satu akun.</h2>
+                    <p class="mt-4 text-lg text-subtle">Undang rekan ke ruang kerja, tetapkan penanggung jawab, dan diskusikan tugas di tempatnya. Prioritas pribadimu tetap milikmu.</p>
+                    <ul class="mt-8 space-y-3 text-[15px]">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-users mt-1 w-4 text-center text-subtle" aria-hidden="true"></i>Ruang kerja bersama dengan undangan anggota</li>
+                        <li class="flex items-start gap-3"><i class="fa-regular fa-comment mt-1 w-4 text-center text-subtle" aria-hidden="true"></i>Komentar dan checklist di setiap tugas</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-flag-checkered mt-1 w-4 text-center text-subtle" aria-hidden="true"></i>Tahapan proyek dan aktivitas yang mudah ditelusuri</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-hairline bg-surface p-5" aria-hidden="true">
+                    <div class="flex items-center justify-between border-b border-hairline pb-3">
+                        <span class="flex items-center gap-2 text-sm font-semibold"><i class="fa-solid fa-layer-group text-xs text-subtle"></i>Rilis Februari</span>
+                        <span class="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-success-soft dark:text-success">Aktif</span>
+                    </div>
+                    <div class="mt-4 grid grid-cols-3 gap-2">
+                        @foreach([['Belum dikerjakan', '#5b8def', ['Halaman harga', 'Email undangan']], ['Sedang dikerjakan', '#e0a03b', ['Alur checkout']], ['Selesai', '#3fae7a', ['Login Google', 'Mode gelap']]] as [$column, $dot, $cards])
+                            <div class="rounded-xl bg-sunken p-2">
+                                <p class="flex items-center gap-1.5 px-1 pb-2 text-[11px] font-medium"><span class="size-1.5 rounded-full" style="background: {{ $dot }}"></span>{{ $column }}</p>
+                                <div class="space-y-1.5">
+                                    @foreach($cards as $card)
+                                        <div class="rounded-lg border border-hairline bg-surface p-2 text-[11px] font-medium leading-4">{{ $card }}</div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- Closing CTA --}}
+        <section aria-labelledby="closing-title" class="px-4 pb-20 sm:px-6">
+            <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#18181b] px-6 py-16 text-center text-white sm:px-12 dark:bg-[#1c1c20] dark:ring-1 dark:ring-white/10">
+                <h2 id="closing-title" class="mx-auto max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-tight tracking-[-0.035em]">Buat ruang untuk pekerjaan yang berarti.</h2>
+                <p class="mx-auto mt-4 max-w-lg text-white/70">Atur prioritas, kumpulkan konteks, lalu lanjutkan dengan ritme yang terasa pas.</p>
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 text-[15px] font-medium text-[#18181b] hover:bg-white/90">Buka workspace <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                    @else
+                        <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 text-[15px] font-medium text-[#18181b] hover:bg-white/90">Mulai gratis <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                        <a href="{{ route('login') }}" class="inline-flex min-h-12 items-center rounded-lg px-5 text-[15px] font-medium text-white/80 ring-1 ring-white/20 hover:bg-white/10 hover:text-white">Masuk</a>
+                    @endauth
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="border-t border-hairline">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-subtle sm:px-6">
+            <a href="{{ route('home') }}" aria-label="DevFlow, halaman utama" class="inline-flex items-center gap-2 font-semibold text-ink">
+                <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="size-6 rounded-md bg-brand">DevFlow
+            </a>
+            <nav aria-label="Informasi layanan" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a href="{{ route('privacy') }}" class="hover:text-ink">Kebijakan privasi</a>
+                <a href="{{ route('terms') }}" class="hover:text-ink">Syarat layanan</a>
+                <a href="mailto:kpferdy@gmail.com" class="hover:text-ink">Hubungi DevFlow</a>
+            </nav>
+            <span>© {{ date('Y') }} DevFlow</span>
+        </div>
+    </footer>
 </body>
 
 </html>
