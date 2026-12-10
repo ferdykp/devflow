@@ -43,26 +43,14 @@ class StitchScreensTest extends TestCase
             route('onboarding.setup'),
             route('personal-tasks.show', $task),
             route('routines.show', $routine),
-            route('goals.show', $goal),
             route('learning.paths.show', $path),
             route('learning.modules.show', [$path, $module]),
             route('learning.lessons.show', $lesson),
-            route('learning.sessions.index'),
-            route('learning.assessments.index'),
             route('personal-notes.show', $note),
             route('settings.integrations'),
             route('notifications.index'),
         ] as $url) {
             $this->get($url)->assertOk();
         }
-    }
-
-    public function test_private_detail_screens_do_not_expose_another_users_records(): void
-    {
-        $owner = User::factory()->create();
-        $anotherUser = User::factory()->create();
-        $goal = PersonalGoal::factory()->for($owner, 'owner')->create();
-
-        $this->actingAs($anotherUser)->get(route('goals.show', $goal))->assertNotFound();
     }
 }

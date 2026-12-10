@@ -118,7 +118,7 @@ class ProjectController extends Controller
                 ->when($filters['priority'] ?? null, fn ($query, $value) => $query->where('priority', $value))
                 ->when(($filters['assignee'] ?? null) === 'me', fn ($query) => $query->where('assignee_id', auth()->id()))
                 ->when(($filters['assignee'] ?? null) === 'unassigned', fn ($query) => $query->whereNull('assignee_id'))
-                ->orderByRaw('CASE WHEN sort_order IS NULL THEN 1 ELSE 0 END')->orderBy('sort_order')
+                ->orderByRaw('COALESCE(sort_order, id)')
                 ->when($taskPlan, fn ($query) => $query->orderBy('source_index'))
                 ->orderBy('id')->paginate(60)->withQueryString();
             $participants = $project->workspace->participants();
