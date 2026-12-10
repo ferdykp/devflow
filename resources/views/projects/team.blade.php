@@ -8,7 +8,7 @@
 <div class="space-y-6">
     <x-ui.panel>
         <h2 class="text-lg font-semibold">Anggota <span class="text-sm font-normal text-subtle">{{ $participants->count() }}</span></h2>
-        <div class="mt-5 divide-y divide-zinc-100">
+        <div class="mt-5 divide-y divide-hairline">
             @foreach($participants as $participant)
                 <div class="flex flex-wrap items-center justify-between gap-3 py-4">
                     <div class="min-w-0"><p class="break-words font-medium">{{ $participant->name }} @if($participant->id === auth()->id())<span class="text-sm font-normal text-subtle">(kamu)</span>@endif</p><p class="mt-1 break-all text-sm text-subtle">{{ $participant->email }}</p><p class="mt-1 text-xs text-subtle">{{ $workspace->user_id === $participant->id ? 'Pemilik' : 'Anggota' }}</p></div>
@@ -49,7 +49,7 @@
                 @endif
             </x-ui.panel>
             @if($invitations->isNotEmpty())
-                <x-ui.panel><h2 class="font-semibold">Menunggu bergabung</h2><div class="mt-3 divide-y divide-zinc-100">
+                <x-ui.panel><h2 class="font-semibold">Menunggu bergabung</h2><div class="mt-3 divide-y divide-hairline">
                     @foreach($invitations as $invitation)
                         <div class="py-3"><p class="break-all text-sm font-medium">{{ $invitation->email }}</p><p class="mt-1 text-xs text-subtle">Berlaku hingga {{ $invitation->expires_at->format('d M Y') }}</p><form class="mt-3" action="{{ route('workspaces.invitations.destroy', [$workspace, $invitation]) }}" method="POST" data-confirm="Batalkan undangan ini?">@csrf @method('DELETE')<x-ui.button variant="secondary">Batalkan undangan</x-ui.button></form></div>
                     @endforeach

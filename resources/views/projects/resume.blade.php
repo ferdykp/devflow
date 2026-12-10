@@ -31,7 +31,7 @@
             </x-ui.panel>
             <x-ui.panel>
                 <h2 class="text-base font-semibold">Aktivitas terbaru</h2>
-                <div class="mt-3 divide-y divide-zinc-100">
+                <div class="mt-3 divide-y divide-hairline">
                     @forelse($resume['activities'] as $activity)
                         <div class="py-3"><p class="text-sm font-medium">{{ $activity->title }}</p><p class="mt-1 text-xs text-subtle">{{ ucfirst($activity->source) }} · {{ $activity->occurred_at->diffForHumans() }}</p></div>
                     @empty
@@ -41,7 +41,7 @@
             </x-ui.panel>
             <x-ui.panel>
                 <h2 class="text-base font-semibold">Catatan terbaru</h2>
-                <div class="mt-3 divide-y divide-zinc-100">
+                <div class="mt-3 divide-y divide-hairline">
                     @forelse($resume['notes'] as $note)
                         <div class="py-3"><p class="text-sm font-medium">{{ $note->title }}</p><p class="mt-1 whitespace-pre-wrap text-sm text-subtle">{{ $note->content }}</p></div>
                     @empty<p class="py-3 text-sm text-subtle">Belum ada catatan.</p>@endforelse
@@ -51,7 +51,7 @@
         <div class="space-y-5">
             <x-ui.panel>
                 <h2 class="text-base font-semibold">Pekerjaan berjalan</h2>
-                <div class="mt-3 divide-y divide-zinc-100">
+                <div class="mt-3 divide-y divide-hairline">
                     @forelse($resume['open_tasks'] as $task)
                         <div class="py-3"><p class="text-sm font-medium">{{ $task->title }}</p><p class="mt-1 text-xs text-subtle">{{ \App\Support\UiLabel::status($task->status) }} · {{ \App\Support\UiLabel::priority($task->priority) }}</p></div>
                     @empty<p class="py-3 text-sm text-subtle">Tidak ada tugas aktif.</p>@endforelse
@@ -59,7 +59,7 @@
             </x-ui.panel>
             <x-ui.panel>
                 <h2 class="text-base font-semibold">Tahapan</h2>
-                <div class="mt-3 divide-y divide-zinc-100">
+                <div class="mt-3 divide-y divide-hairline">
                     @forelse($resume['milestones'] as $milestone)
                         <div class="py-3"><p class="text-sm font-medium">{{ $milestone->title }}</p><p class="mt-1 text-xs text-subtle">{{ $milestone->completed_tasks_count }} dari {{ $milestone->tasks_count }} tugas selesai</p></div>
                     @empty<p class="py-3 text-sm text-subtle">Belum ada tahapan. Bagian ini tidak wajib diisi.</p>@endforelse
