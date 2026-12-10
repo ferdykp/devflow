@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Services\AI\CommitMessageSuggestion;
+use App\Services\EmailChangeService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Throwable;
 
 class UserSettingsController extends Controller
 {
@@ -30,15 +33,55 @@ class UserSettingsController extends Controller
         return back()->with('success', 'Zona waktu diperbarui.');
     }
 
-    public function updateProfile(Request $request): RedirectResponse
+    public function updateProfile(Request $request, EmailChangeService $emailChange): RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($request->user())],
         ]);
-        $request->user()->fill($data)->save();
+        $user = $request->user();
+        $user->fill(['name' => $data['name']])->save();
 
-        return back()->with('success', 'Profil diperbarui.');
+        if (Str::lower($data['email']) === Str::lower($user->email)) {
+            if ($user->pending_email !== null) {
+                $emailChange->cancel($user);
+            }
+
+            return back()->with('success', 'Profil diperbarui.');
+        }
+
+        try {
+            $code = $emailChange->request($user, $data['email']);
+
+            if (config('app.e2e_isolated')) {
+                $request->session()->put('e2e_email_change_code', $code);
+            }
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->withErrors(['email' => 'Kode konfirmasi belum dapat dikirim ke email baru. Coba lagi beberapa saat lagi.']);
+        }
+
+        return back()->with('success', 'Nama disimpan. Masukkan kode yang dikirim ke '.$user->pending_email.' untuk mengganti email.');
+    }
+
+    public function confirmEmailChange(Request $request, EmailChangeService $emailChange): RedirectResponse
+    {
+        $validated = $request->validate(['code' => ['required', 'digits:6']]);
+
+        return match ($emailChange->confirm($request->user(), $validated['code'])) {
+            'confirmed' => back()->with('success', 'Email akun berhasil diganti.'),
+            'taken' => back()->withErrors(['email' => 'Email tersebut sudah dipakai akun lain. Gunakan alamat lain.']),
+            'none' => back(),
+            default => back()->withErrors(['code' => 'Kode tidak valid, kedaluwarsa, atau batas percobaan tercapai. Simpan profil lagi untuk mengirim kode baru.']),
+        };
+    }
+
+    public function cancelEmailChange(Request $request, EmailChangeService $emailChange): RedirectResponse
+    {
+        $emailChange->cancel($request->user());
+
+        return back()->with('success', 'Penggantian email dibatalkan.');
     }
 
     public function welcome(Request $request): View

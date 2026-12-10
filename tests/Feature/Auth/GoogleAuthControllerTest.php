@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use App\Notifications\EmailVerificationCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Route;
@@ -159,6 +160,60 @@ class GoogleAuthControllerTest extends TestCase
             'user_id' => $user->id,
             'name' => 'Personal',
         ]);
+    }
+
+    public function test_google_login_revokes_the_password_of_a_pre_registered_unverified_account(): void
+    {
+        Notification::fake();
+
+        $this->post('/register', [
+            'name' => 'Penyerang',
+            'email' => 'victim@example.test',
+            'password' => 'attacker-password',
+            'password_confirmation' => 'attacker-password',
+        ])->assertRedirect(route('verification.notice'));
+
+        $preRegistered = User::query()->where('email', 'victim@example.test')->sole();
+        $preRegistered->forceFill(['remember_token' => 'attacker-remember-token'])->save();
+        $this->flushSession();
+
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://oauth2.googleapis.com/token' => Http::response(['access_token' => 'google-access-token']),
+            'https://openidconnect.googleapis.com/v1/userinfo' => Http::response([
+                'sub' => 'google-victim-1',
+                'email' => 'victim@example.test',
+                'email_verified' => true,
+            ]),
+        ]);
+
+        $this->withSession(['google_oauth_state' => 'expected-state'])
+            ->get('/auth/google/callback?code=authorization-code&state=expected-state')
+            ->assertRedirect(route('verification.notice'));
+
+        $preRegistered->refresh();
+        $this->assertSame('google-victim-1', $preRegistered->google_id);
+        $this->assertFalse(Hash::check('attacker-password', $preRegistered->password));
+        $this->assertNull($preRegistered->remember_token);
+
+        $code = null;
+        Notification::assertSentTo($preRegistered, EmailVerificationCode::class, function (EmailVerificationCode $notification) use (&$code): bool {
+            $code = $notification->code;
+
+            return true;
+        });
+
+        $this->post(route('verification.verify'), ['code' => $code])->assertRedirect('/dashboard');
+        $this->assertAuthenticatedAs($preRegistered);
+
+        $this->post(route('logout'));
+        $this->flushSession();
+
+        $this->post('/login', [
+            'email' => 'victim@example.test',
+            'password' => 'attacker-password',
+        ])->assertSessionHasErrors('email');
+        $this->assertGuest();
     }
 
     public function test_verified_existing_google_account_uses_oauth_as_the_login_factor(): void

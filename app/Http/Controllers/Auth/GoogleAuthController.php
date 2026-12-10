@@ -122,6 +122,10 @@ class GoogleAuthController extends Controller
                         throw new \DomainException('Akun Google ini sudah terhubung ke akun DevFlow lain.');
                     }
 
+                    if ($user->google_id === null && $user->email_verified_at === null) {
+                        $this->revokeUnprovenCredentials($user);
+                    }
+
                     if ($user->google_id === null) {
                         $user->forceFill(['google_id' => $profile['sub']])->save();
                     }
@@ -204,6 +208,28 @@ class GoogleAuthController extends Controller
             : 'Kode OTP telah dikirim untuk mengonfirmasi login Google Anda.';
 
         return redirect()->route('verification.notice')->with('status', $status);
+    }
+
+    /**
+     * Drop credentials set by whoever pre-registered an email they never proved they own.
+     *
+     * Google has verified that the person signing in owns this address, but the
+     * existing account's password, remember token and sessions may belong to
+     * someone else. Linking without revoking them would let that person sign in
+     * with the password once the real owner finishes verification.
+     */
+    private function revokeUnprovenCredentials(User $user): void
+    {
+        $user->forceFill([
+            'password' => Str::random(64),
+            'remember_token' => null,
+        ])->save();
+
+        DB::table('email_verification_codes')->where('user_id', $user->id)->delete();
+
+        if (config('session.driver') === 'database') {
+            DB::table(config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
+        }
     }
 
     private function redirectUri(): string

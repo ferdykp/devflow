@@ -205,7 +205,9 @@ Route::middleware(['auth', 'cache-history'])->group(function () {
     Route::post('/weekly-review/carry-forward', [WeeklyReviewController::class, 'carryForward'])->name('weekly-review.carry-forward');
     Route::get('/settings', [UserSettingsController::class, 'index'])->name('settings.index');
     Route::patch('/settings', [UserSettingsController::class, 'update'])->name('settings.update');
-    Route::patch('/settings/profile', [UserSettingsController::class, 'updateProfile'])->name('settings.profile.update');
+    Route::patch('/settings/profile', [UserSettingsController::class, 'updateProfile'])->middleware('throttle:6,1')->name('settings.profile.update');
+    Route::post('/settings/profile/email/confirm', [UserSettingsController::class, 'confirmEmailChange'])->middleware('throttle:10,1')->name('settings.email.confirm');
+    Route::delete('/settings/profile/email/pending', [UserSettingsController::class, 'cancelEmailChange'])->name('settings.email.cancel');
     Route::patch('/settings/work-schedule', [UserSettingsController::class, 'updateWorkSchedule'])->name('settings.work-schedule.update');
     Route::patch('/settings/notifications', [UserSettingsController::class, 'updateNotifications'])->name('settings.notifications.update');
     Route::post('/settings/notifications/push-test', [PushSubscriptionController::class, 'test'])
