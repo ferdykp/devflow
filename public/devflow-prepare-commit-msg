@@ -194,7 +194,10 @@ def main(argv: list[str] | None = None) -> int:
         diagnostic = f": {provider_message}" if isinstance(provider_message, str) and provider_message else ""
         warn(f"The suggestion request failed after retries with HTTP {exception.code}{diagnostic}. Commit canceled; retry later or check the DevFlow server.")
         return 1
-    except (OSError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exception:
+    except (OSError, URLError, TimeoutError) as exception:
+        warn(f"DevFlow is unreachable ({type(exception).__name__}); committing without a suggestion.")
+        return 0
+    except (ValueError, json.JSONDecodeError) as exception:
         warn(f"Could not get a suggestion after retries ({type(exception).__name__}). Commit canceled; retry later or check the DevFlow server.")
         return 1
 
