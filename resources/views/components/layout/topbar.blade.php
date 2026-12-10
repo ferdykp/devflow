@@ -2,23 +2,23 @@
     $isProjectArea = request()->routeIs('workspaces.*', 'projects.*', 'scope.*', 'github.*', 'tasks.show', 'task-checklist.*', 'task-comments.*');
     $unreadNotificationsCount = auth()->user()->unreadNotifications()->count();
 @endphp
-<header class="df-toolbar sticky top-0 z-20 flex min-h-[72px] w-full min-w-0 items-center justify-between gap-2 border-b px-3 backdrop-blur-xl min-[481px]:gap-3 min-[481px]:px-5 lg:px-7">
+<header class="df-toolbar sticky top-0 z-20 flex min-h-[60px] w-full min-w-0 items-center justify-between gap-2 border-b px-3 backdrop-blur-xl min-[481px]:gap-3 min-[481px]:px-5 lg:px-7">
     <div class="flex min-w-0 items-center gap-2.5 min-[481px]:gap-3">
         <button type="button" class="grid size-10 shrink-0 place-items-center rounded-xl text-subtle transition hover:bg-canvas min-[851px]:hidden" data-sidebar-open aria-label="Buka navigasi" aria-controls="app-sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
         <a href="{{ $isProjectArea ? route('projects.index') : route('dashboard') }}" class="hidden min-h-9 shrink-0 items-center gap-2 rounded-lg px-2 text-[11px] font-semibold {{ $isProjectArea ? 'bg-brand-soft text-accent' : 'text-subtle hover:bg-canvas' }} min-[851px]:inline-flex" aria-label="{{ $isProjectArea ? 'Area proyek' : 'Area pribadi' }}">
             <span class="grid size-6 place-items-center rounded-md {{ $isProjectArea ? 'bg-brand text-on-brand' : 'bg-surface-muted text-accent' }}"><i class="fa-solid {{ $isProjectArea ? 'fa-layer-group' : 'fa-user' }} text-[10px]" aria-hidden="true"></i></span>{{ $isProjectArea ? 'Proyek' : 'Pribadi' }}
         </a>
-        <span class="hidden text-zinc-300 min-[851px]:block" aria-hidden="true">/</span>
+        <span class="hidden text-hairline min-[851px]:block" aria-hidden="true">/</span>
         <span class="max-w-[30vw] truncate text-[13px] font-semibold text-ink min-[481px]:max-w-[34vw] min-[851px]:max-w-[28vw]">@yield('page-heading', 'Ikhtisar')</span>
     </div>
 
-    <button type="button" class="flex min-h-10 min-w-0 max-w-[560px] flex-1 items-center justify-center gap-2 rounded-xl border border-hairline bg-sunken px-2 text-sm text-subtle transition min-[481px]:min-h-11 min-[481px]:justify-start min-[481px]:gap-3 min-[481px]:px-3 lg:mx-3 lg:flex-none lg:w-[min(38vw,560px)]" data-command-open aria-label="Cari fitur, tugas, proyek, dan aksi" aria-keyshortcuts="Control+k Meta+k">
+    <button type="button" class="flex min-h-10 min-w-0 max-w-[560px] flex-1 items-center justify-center gap-2 rounded-lg border border-hairline bg-surface px-2 text-sm text-subtle transition min-[481px]:justify-start min-[481px]:gap-3 min-[481px]:px-3 lg:mx-3 lg:flex-none lg:w-[min(38vw,560px)]" data-command-open aria-label="Cari fitur, tugas, proyek, dan aksi" aria-keyshortcuts="Control+k Meta+k">
         <i class="fa-solid fa-magnifying-glass shrink-0 text-subtle" aria-hidden="true"></i><span class="hidden min-w-0 flex-1 truncate text-left min-[481px]:block">Cari di DevFlow</span><kbd class="hidden shrink-0 rounded-md border border-hairline bg-surface px-2 py-1 font-mono text-[10px] text-subtle sm:block">⌘ K</kbd>
     </button>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 min-[481px]:gap-2">
         <details class="group relative shrink-0">
-            <summary aria-label="Buka menu pembuatan" class="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-xl bg-brand px-2.5 text-sm font-semibold text-on-brand shadow-sm transition hover:bg-brand-hover [&::-webkit-details-marker]:hidden min-[481px]:min-h-11 min-[481px]:gap-2 min-[481px]:px-3.5">
+            <summary aria-label="Buka menu pembuatan" class="df-button-primary flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition [&::-webkit-details-marker]:hidden min-[481px]:gap-2 min-[481px]:px-3.5">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i><span class="hidden sm:inline">Buat baru</span><i class="fa-solid fa-chevron-down text-[9px]" aria-hidden="true"></i>
             </summary>
             <div class="absolute right-0 top-[calc(100%+9px)] z-30 w-56 rounded-2xl border border-hairline bg-surface p-1.5 shadow-xl">

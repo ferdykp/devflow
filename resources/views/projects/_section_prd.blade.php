@@ -3,7 +3,7 @@
     <x-ui.button :href="route('task-imports.create', $project)">Buat tugas dari dokumen</x-ui.button>
 </div>
 @if($project->taskImports->isNotEmpty())
-    <x-ui.panel class="mb-6"><h2 class="font-semibold">Draf dan hasil konversi</h2><ul class="mt-3 divide-y divide-zinc-100">@foreach($project->taskImports as $import)<li><a href="{{ route('task-imports.show', [$project, $import]) }}" class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><span class="font-medium text-accent">{{ $import->version?->document?->title ?? 'Dokumen tugas' }}<span class="mt-1 block text-xs font-normal text-subtle">{{ $import->committed_at ? $import->created_count.' tugas dibuat' : count($import->draft_tasks).' draf untuk ditinjau' }}</span></span><span class="text-xs text-subtle">{{ $import->created_at->format('d M Y H:i') }}</span></a></li>@endforeach</ul></x-ui.panel>
+    <x-ui.panel class="mb-6"><h2 class="font-semibold">Draf dan hasil konversi</h2><ul class="mt-3 divide-y divide-hairline">@foreach($project->taskImports as $import)<li><a href="{{ route('task-imports.show', [$project, $import]) }}" class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><span class="font-medium text-accent">{{ $import->version?->document?->title ?? 'Dokumen tugas' }}<span class="mt-1 block text-xs font-normal text-subtle">{{ $import->committed_at ? $import->created_count.' tugas dibuat' : count($import->draft_tasks).' draf untuk ditinjau' }}</span></span><span class="text-xs text-subtle">{{ $import->created_at->format('d M Y H:i') }}</span></a></li>@endforeach</ul></x-ui.panel>
 @endif
 <x-ui.panel>
     <h2 class="mb-3 font-semibold">PRD (opsional)</h2>

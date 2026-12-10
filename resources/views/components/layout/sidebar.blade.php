@@ -4,7 +4,7 @@
     $taskActive = request()->routeIs('tasks.index', 'personal-tasks.show');
     $navGroups = [
         [
-            'label' => 'Hari ini',
+            'label' => null,
             'items' => [
                 ['route' => 'dashboard', 'label' => 'Hari ini', 'short' => 'Hari ini', 'icon' => 'fa-sun', 'active' => request()->routeIs('dashboard')],
             ],
@@ -31,10 +31,10 @@
 <div data-sidebar-overlay hidden class="fixed inset-0 z-[29] bg-zinc-950/45 backdrop-blur-[2px] [&:not([hidden])]:block"></div>
 <aside id="app-sidebar" data-sidebar aria-label="Navigasi ruang kerja"
     class="group/sidebar fixed inset-y-0 left-0 z-30 flex h-dvh w-[min(300px,calc(100vw-48px))] -translate-x-full flex-col overflow-y-auto border-r bg-surface transition-[width,transform] duration-200 data-[open]:translate-x-0 motion-reduce:transition-none min-[851px]:sticky min-[851px]:top-0 min-[851px]:h-svh min-[851px]:w-64 min-[851px]:translate-x-0">
-    <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-hairline px-5" data-sidebar-brand>
+    <div class="flex h-[60px] shrink-0 items-center justify-between px-4" data-sidebar-brand>
         <a href="{{ route('dashboard') }}" aria-label="DevFlow, buka ikhtisar" title="DevFlow, buka ikhtisar" class="inline-flex items-center gap-3 font-semibold tracking-tight text-ink">
-            <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="df-brand-mark size-9 rounded-xl">
-            <span class="df-sidebar-brand-name font-display text-[17px]">DevFlow<span class="text-[#8f344f] dark:text-accent">.</span></span>
+            <img src="{{ asset('icons/devflow-mark.svg') }}" alt="" class="df-brand-mark size-7 rounded-lg">
+            <span class="df-sidebar-brand-name font-display text-[15px]">DevFlow</span>
         </a>
         <button type="button" data-sidebar-collapse aria-label="Kecilkan sidebar" aria-pressed="false" title="Kecilkan sidebar" class="hidden size-8 shrink-0 place-items-center rounded-lg text-subtle transition hover:bg-canvas min-[851px]:grid">
             <i class="fa-solid fa-angles-left text-xs" data-sidebar-collapse-icon aria-hidden="true"></i>
@@ -44,10 +44,10 @@
         </button>
     </div>
 
-    <div class="px-4 pt-4" data-sidebar-workspace>
+    <div class="px-3 pt-1" data-sidebar-workspace>
         <details class="group relative" data-sidebar-workspace-switcher>
-            <summary class="df-sidebar-switcher flex min-h-14 cursor-pointer list-none items-center gap-3 px-3 py-2 transition [&::-webkit-details-marker]:hidden" aria-label="Pindah area">
-                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-xs font-bold text-on-brand" aria-hidden="true">{{ $isProjectArea ? 'P' : 'D' }}</span>
+            <summary class="df-sidebar-switcher flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-2 py-1.5 transition [&::-webkit-details-marker]:hidden" aria-label="Pindah area">
+                <span class="grid size-7 shrink-0 place-items-center rounded-md bg-brand text-xs font-bold text-on-brand" aria-hidden="true">{{ $isProjectArea ? 'P' : 'D' }}</span>
                 <span class="df-sidebar-workspace-copy min-w-0 flex-1 text-left">
                     <span class="block truncate text-[12px] font-semibold text-ink">{{ $isProjectArea ? 'Proyek & tim' : 'Ruang pribadi' }}</span>
                     <span class="mt-0.5 block text-[11px] text-subtle">{{ $isProjectArea ? 'Area proyek' : 'Area pribadi' }}</span>
@@ -63,8 +63,8 @@
 
     <nav class="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1" aria-label="Navigasi utama">
         @foreach ($navGroups as $group)
-            <div class="df-sidebar-section">{{ $group['label'] }}</div>
-            <div class="df-sidebar-nav-group space-y-1">
+            @if ($group['label'])<div class="df-sidebar-section">{{ $group['label'] }}</div>@endif
+            <div class="df-sidebar-nav-group space-y-0.5">
                 @foreach ($group['items'] as $item)
                     <a href="{{ route($item['route']) }}" aria-label="{{ $item['label'] }}" title="{{ $item['label'] }}" class="df-menu-link flex w-full items-center gap-3" @if ($item['active']) aria-current="page" @endif>
                         <i class="fa-solid {{ $item['icon'] }} shrink-0 text-center" aria-hidden="true"></i>

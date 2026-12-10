@@ -13,7 +13,7 @@
     @endunless
 </x-ui.page-heading>
 @if($import->committed_at)
-    <x-ui.panel><p class="text-sm leading-6 text-subtle">{{ $import->created_count }} tugas telah dibuat dari dokumen ini. Mengirim ulang konfirmasi tidak akan membuat tugas tambahan.</p><ul class="mt-4 divide-y divide-zinc-100">@foreach($tasks as $task)<li><a href="{{ route('tasks.show', [$project, $task]) }}" class="block break-words py-3 text-sm font-medium text-accent hover:underline">{{ $task->title }}</a></li>@endforeach</ul><div class="mt-4">{{ $tasks->links() }}</div></x-ui.panel>
+    <x-ui.panel><p class="text-sm leading-6 text-subtle">{{ $import->created_count }} tugas telah dibuat dari dokumen ini. Mengirim ulang konfirmasi tidak akan membuat tugas tambahan.</p><ul class="mt-4 divide-y divide-hairline">@foreach($tasks as $task)<li><a href="{{ route('tasks.show', [$project, $task]) }}" class="block break-words py-3 text-sm font-medium text-accent hover:underline">{{ $task->title }}</a></li>@endforeach</ul><div class="mt-4">{{ $tasks->links() }}</div></x-ui.panel>
 @elseif($largePreview)
     @include('projects._task_import_large_preview')
 @else

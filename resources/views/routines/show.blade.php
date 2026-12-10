@@ -37,7 +37,7 @@
 
         <x-ui.panel>
             <h2 class="font-semibold">Riwayat check-in</h2>
-            <ul class="mt-3 divide-y divide-zinc-100">
+            <ul class="mt-3 divide-y divide-hairline">
                 @forelse($routine->checkIns as $checkIn)
                     <li class="flex flex-wrap items-center justify-between gap-2 py-3"><span class="text-sm">{{ $checkIn->occurred_on->locale('id')->translatedFormat('l, d F Y') }}</span><span class="text-xs {{ $checkIn->status === 'completed' ? 'text-emerald-700 dark:text-success' : 'text-subtle' }}">{{ $checkIn->status === 'completed' ? 'Selesai' : 'Dilewati' }} @if($checkIn->activity_level) · {{ ucfirst($checkIn->activity_level) }} @endif @if($checkIn->duration_minutes) · {{ $checkIn->duration_minutes }} menit @endif</span></li>
                 @empty

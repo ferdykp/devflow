@@ -18,7 +18,7 @@
         @if($task->checklist)
             <x-ui.panel aria-label="Checklist tugas">
                 <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-semibold">Checklist</h2><span class="text-sm text-subtle">{{ collect($task->checklist)->where('done', true)->count() }}/{{ count($task->checklist) }} selesai</span></div>
-                <div class="mt-4 divide-y divide-zinc-100">
+                <div class="mt-4 divide-y divide-hairline">
                     @foreach($task->checklist as $index => $check)
                         <form action="{{ route('task-checklist.update', [$project, $task, $index]) }}" method="POST" class="flex items-start gap-3 py-3" data-async-form data-async-action="checklist">@csrf @method('PATCH')
                             <input type="hidden" name="done" value="{{ $check['done'] ? '0' : '1' }}">
@@ -35,7 +35,7 @@
                 <x-ui.textarea name="body" label="Tulis komentar" required maxlength="4000" rows="3" placeholder="Bagikan perkembangan atau pertanyaan tentang tugas ini…" />
                 <x-ui.button data-busy-label="Mengirim…">Kirim komentar</x-ui.button>
             </form>
-            <div class="mt-6 divide-y divide-zinc-100">
+            <div class="mt-6 divide-y divide-hairline">
                 @forelse($comments as $comment)
                     <article class="py-5"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-semibold">{{ $comment->user->name }}</p><time datetime="{{ $comment->created_at->toIso8601String() }}" class="text-xs text-subtle">{{ $comment->created_at->format('d M Y H:i') }}</time></div><p class="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-subtle">{{ $comment->body }}</p>
                         @if($comment->user_id === auth()->id() || $project->workspace->user_id === auth()->id())

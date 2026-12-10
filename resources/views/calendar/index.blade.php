@@ -17,7 +17,7 @@
                 @foreach(collect($dayItems)->where('event.all_day', true) as $item)
                     @include('calendar._event', ['item' => $item, 'compact' => false])
                 @endforeach
-                <div class="divide-y divide-zinc-100">
+                <div class="divide-y divide-hairline">
                     @foreach($timelineHours as $hour)
                         @php($hourItems = collect($dayItems)->filter(fn ($item) => !$item['event']->all_day && (int) $item['starts_at']->format('G') === $hour))
                         @php($startWorkHour = (int) substr($workSchedule['start'] ?? '09:00', 0, 2))@php($endWorkHour = (int) substr($workSchedule['end'] ?? '17:00', 0, 2))<div class="grid min-h-[76px] grid-cols-[58px_minmax(0,1fr)] sm:grid-cols-[82px_minmax(0,1fr)] {{ $hour >= $startWorkHour && $hour < $endWorkHour ? 'bg-surface' : 'bg-sunken' }}"><div class="border-r border-hairline px-3 pt-3 text-xs font-medium text-subtle">{{ sprintf('%02d:00', $hour) }}</div><div data-calendar-drop-date="{{ $date->toDateString() }}" data-calendar-drop-hour="{{ $hour }}" class="min-h-[60px] space-y-2 rounded-lg p-2 transition-colors [&.is-over]:bg-blue-50 [&.is-over]:outline-2 [&.is-over]:outline-dashed [&.is-over]:outline-blue-400">@forelse($hourItems as $item)@include('calendar._event', ['item' => $item, 'compact' => false])@empty<a href="{{ route('calendar.index', ['date' => $date->toDateString(), 'view' => 'day', 'quick_add' => 'event', 'hour' => $hour]) }}" data-create-open="event" data-event-start="{{ $date->format('Y-m-d') }}T{{ sprintf('%02d:00', $hour) }}" class="flex min-h-12 items-center rounded-lg px-3 text-xs text-subtle transition hover:bg-brand-soft-hover hover:text-accent">+ Tambah agenda</a>@endforelse</div></div>

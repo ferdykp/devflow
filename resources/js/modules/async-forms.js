@@ -47,7 +47,7 @@ document.addEventListener('submit', async (event) => {
     } else if (action === 'my-day-complete') {
       const taskId = form.dataset.myDayTaskId;
       const taskForms = [...document.querySelectorAll('[data-my-day-task-id]')].filter((item) => item.dataset.myDayTaskId === taskId);
-      const taskArticles = [...new Set(taskForms.map((item) => item.closest('article')).filter(Boolean))];
+      const taskArticles = [...new Set(taskForms.map((item) => item.closest('[data-my-day-row], article')).filter(Boolean))];
       const wasPriority = taskForms.some((item) => item.closest('[data-priority-task]'));
       taskArticles.forEach(fadeAndRemove);
       const completedCount = document.querySelector('[data-my-day-completed-count]');
