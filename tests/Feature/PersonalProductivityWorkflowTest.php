@@ -67,12 +67,13 @@ class PersonalProductivityWorkflowTest extends TestCase
             'email' => 'owner-renamed@example.test',
         ])->assertSessionHasNoErrors();
         $this->assertSame('Akun Pemilik', $owner->fresh()->name);
-        $this->assertSame('owner-renamed@example.test', $owner->fresh()->email);
+        $this->assertNotSame('owner-renamed@example.test', $owner->fresh()->email);
+        $this->assertSame('owner-renamed@example.test', $owner->fresh()->pending_email);
         $this->patch(route('settings.profile.update'), [
             'name' => 'Akun Pemilik',
             'email' => $stranger->email,
         ])->assertJsonValidationErrors('email');
-        $this->assertSame('owner-renamed@example.test', $owner->fresh()->email);
+        $this->assertNotSame($stranger->email, $owner->fresh()->email);
     }
 
     public function test_completing_a_repeating_personal_task_creates_only_the_next_occurrence(): void

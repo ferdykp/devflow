@@ -11,3 +11,4 @@ use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('devflow:github-reconcile --stale=30')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('devflow:send-daily-commit-reminders')->everyMinute()->withoutOverlapping();
+Schedule::command('devflow:send-planning-reminders')->everyMinute()->withoutOverlapping();
