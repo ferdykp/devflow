@@ -18,7 +18,7 @@
             <div class="mt-4 space-y-2">
                 @foreach($sections as $section)
                     <label class="flex min-h-12 items-start gap-3 rounded-xl border border-hairline p-3 hover:bg-canvas">
-                        <input type="checkbox" class="mt-1 size-4 shrink-0 rounded border-hairline text-accent focus:ring-blue-600" data-context-section checked value="{{ $section['key'] }}">
+                        <input type="checkbox" class="mt-1 size-4 shrink-0 rounded border-hairline text-accent focus:ring-[var(--df-focus)]" data-context-section checked value="{{ $section['key'] }}">
                         <span class="min-w-0 flex-1">
                             <span class="block text-sm font-medium text-ink">{{ $section['label'] }}</span>
                             <a href="{{ $section['source_url'] }}" class="mt-0.5 inline-flex min-h-8 items-center text-xs text-accent hover:underline">Sumber: {{ $section['source'] }}</a>
@@ -54,7 +54,7 @@
                 </label>
             </div>
             <script type="application/json" data-context-sections>@json($sections)</script>
-            <textarea class="mt-4 min-h-[22rem] w-full resize-y rounded-xl border border-hairline bg-sunken p-4 font-mono text-sm leading-6 text-ink focus:outline-none focus:ring-3 focus:ring-blue-600/15" rows="16" readonly data-context-preview aria-label="Preview konteks pengembangan">{{ collect($sections)->map(fn ($section) => '## '.$section['label']."\n".$section['content'])->implode("\n\n") }}</textarea>
+            <textarea class="mt-4 min-h-[22rem] w-full resize-y rounded-xl border border-hairline bg-sunken p-4 font-mono text-sm leading-6 text-ink focus:outline-none focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)]" rows="16" readonly data-context-preview aria-label="Preview konteks pengembangan">{{ collect($sections)->map(fn ($section) => '## '.$section['label']."\n".$section['content'])->implode("\n\n") }}</textarea>
             <div class="mt-3 flex flex-wrap items-center gap-3">
                 <x-ui.button type="button" data-context-copy><i class="fa-regular fa-copy" aria-hidden="true"></i>Salin konteks</x-ui.button>
                 <span class="text-sm text-subtle" aria-live="polite" data-context-status>Preview siap ditinjau.</span>

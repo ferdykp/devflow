@@ -22,7 +22,7 @@
     <form action="{{ route('task-imports.update', [$project, $import]) }}" method="POST" class="space-y-5" data-busy-form>@csrf @method('PATCH')
         @foreach($import->draft_tasks as $index => $draft)
             <x-ui.panel :aria-label="'Draf tugas ' . ($index + 1)" data-task-draft>
-                <label class="mb-5 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold"><input type="checkbox" name="selected[]" value="{{ $index }}" @checked(in_array((string) $index, array_map('strval', old('selected', $errors->has('selected') ? [] : array_keys($import->draft_tasks))), true)) class="size-5 rounded border-hairline accent-blue-600">Buat tugas {{ $index + 1 }}</label>
+                <label class="mb-5 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold"><input type="checkbox" name="selected[]" value="{{ $index }}" @checked(in_array((string) $index, array_map('strval', old('selected', $errors->has('selected') ? [] : array_keys($import->draft_tasks))), true)) class="size-5 rounded border-hairline accent-[var(--df-action)]">Buat tugas {{ $index + 1 }}</label>
                 <fieldset data-draft-fields class="grid min-w-0 gap-4 disabled:opacity-50 lg:grid-cols-2">
                     <div class="lg:col-span-2"><x-ui.field :name="'tasks['.$index.'][group]'" label="Kelompok pekerjaan" :value="$draft['group'] ?? null" maxlength="180" placeholder="Contoh: Persiapan" /></div>
                     <div class="lg:col-span-2"><x-ui.field :name="'tasks['.$index.'][title]'" label="Judul tugas" :value="old('tasks.'.$index.'.title', $draft['title'])" required maxlength="200" /></div>

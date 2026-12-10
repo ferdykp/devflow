@@ -3,7 +3,7 @@
     <form action="{{ route('backlog.store', $project) }}" method="POST" class="space-y-3">
         @csrf
         <x-ui.field name="title" label="Judul ide" required />
-        <select aria-label="Kategori ide" name="bucket" class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 focus:ring-3 focus:ring-blue-600/10 sm:text-sm">
+        <select aria-label="Kategori ide" name="bucket" class="w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] sm:text-sm">
             <option value="future">Rilis mendatang</option><option value="research">Riset</option><option value="someday">Suatu saat nanti</option>
         </select>
         <x-ui.button>Simpan untuk nanti</x-ui.button>

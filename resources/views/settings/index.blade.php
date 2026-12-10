@@ -59,7 +59,7 @@
                 data-delete-url="{{ route('settings.push-subscriptions.destroy', [], false) }}"
                 data-test-url="{{ route('settings.push-subscriptions.test', [], false) }}">
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" data-webpush-enable class="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:bg-brand-hover">Aktifkan di perangkat ini</button>
+                    <button type="button" data-webpush-enable class="min-h-10 rounded-lg df-button-primary px-4 text-sm font-medium">Aktifkan di perangkat ini</button>
                     <button type="button" data-webpush-disable hidden class="min-h-10 rounded-lg border border-hairline px-4 text-sm font-semibold text-subtle hover:bg-canvas">Matikan di perangkat ini</button>
                     <button type="button" data-webpush-test hidden class="min-h-10 rounded-lg border border-hairline px-4 text-sm font-semibold text-subtle hover:bg-canvas">Kirim notifikasi tes</button>
                 </div>

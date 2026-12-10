@@ -26,10 +26,10 @@
             @if ($item['status'] === 'planned')@unless ($event->all_day)
                 <div class="flex items-center rounded-lg bg-sunken p-0.5"><button type="button"
                         data-calendar-duration-adjust="-15"
-                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-white hover:text-accent focus-visible:outline-2 focus-visible:outline-blue-700"
+                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-white hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]"
                         aria-label="Kurangi durasi 15 menit"><i class="fa-solid fa-minus text-[10px]"
                             aria-hidden="true"></i></button><button type="button" data-calendar-duration-adjust="15"
-                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-white hover:text-accent focus-visible:outline-2 focus-visible:outline-blue-700"
+                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-white hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]"
                         aria-label="Tambah durasi 15 menit"><i class="fa-solid fa-plus text-[10px]"
                             aria-hidden="true"></i></button></div>
             @endunless
@@ -48,7 +48,7 @@
         @if ($item['status'] === 'planned')
             <details class="mt-2 border-t border-hairline pt-2">
                 <summary
-                    class="flex min-h-10 cursor-pointer items-center rounded-lg border border-hairline bg-surface px-3 text-xs font-semibold text-subtle transition hover:bg-brand-soft-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-blue-700">
+                    class="flex min-h-10 cursor-pointer items-center rounded-lg border border-hairline bg-surface px-3 text-xs font-semibold text-subtle transition hover:bg-brand-soft-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]">
                     Ubah atau batalkan</summary>
                 @if ($event->recurrence_rule)
                     <form method="POST" action="{{ route('calendar.events.reschedule', $event) }}"

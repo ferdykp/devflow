@@ -1,5 +1,5 @@
-<div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-blue-100 dark:border-brand-edge bg-brand-soft p-5">
-    <div class="min-w-0"><h2 class="font-semibold text-blue-950 dark:text-brand">Dari dokumen menjadi tugas</h2><p class="mt-1 text-sm leading-6 text-accent">Unggah PRD atau panduan .md untuk membuat tugas berurutan dan checklist. Bisa langsung dibuat atau ditinjau dahulu.</p></div>
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-edge bg-brand-soft p-5">
+    <div class="min-w-0"><h2 class="font-semibold text-ink">Dari dokumen menjadi tugas</h2><p class="mt-1 text-sm leading-6 text-accent">Unggah PRD atau panduan .md untuk membuat tugas berurutan dan checklist. Bisa langsung dibuat atau ditinjau dahulu.</p></div>
     <x-ui.button :href="route('task-imports.create', $project)">Buat tugas dari dokumen</x-ui.button>
 </div>
 @if($project->taskImports->isNotEmpty())
@@ -12,7 +12,7 @@
         @csrf
         <x-ui.field name="title" label="Judul dokumen" placeholder="Kebutuhan produk" required/>
         <label for="prd-content" class="block text-sm font-medium">Isi PRD</label>
-        <textarea id="prd-content" name="content_markdown" rows="5" required maxlength="200000" placeholder="Tempel isi PRD dalam format Markdown…" class="font-mono w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 disabled:cursor-not-allowed sm:text-sm motion-reduce:transition-none">{{ old('content_markdown') }}</textarea>
+        <textarea id="prd-content" name="content_markdown" rows="5" required maxlength="200000" placeholder="Tempel isi PRD dalam format Markdown…" class="font-mono w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] disabled:cursor-not-allowed sm:text-sm motion-reduce:transition-none">{{ old('content_markdown') }}</textarea>
         <x-ui.button>Buat draf</x-ui.button>
     </form>
     @foreach($documents as $document)
@@ -34,7 +34,7 @@
             <form action="{{ route('prd.revise', [$project, $document]) }}" method="POST" class="mt-4 space-y-3">
                 @csrf
                 <label for="prd-revision-{{ $document->id }}" class="block text-sm font-medium">Isi versi baru</label>
-                <textarea id="prd-revision-{{ $document->id }}" name="content_markdown" rows="4" required maxlength="200000" class="font-mono w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-blue-600/10 disabled:cursor-not-allowed sm:text-sm motion-reduce:transition-none">{{ $document->versions->sortByDesc('version_number')->first()?->content_markdown }}</textarea>
+                <textarea id="prd-revision-{{ $document->id }}" name="content_markdown" rows="4" required maxlength="200000" class="font-mono w-full min-w-0 rounded-lg border border-hairline bg-surface px-3 py-2.5 text-base leading-6 text-ink shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] disabled:cursor-not-allowed sm:text-sm motion-reduce:transition-none">{{ $document->versions->sortByDesc('version_number')->first()?->content_markdown }}</textarea>
                 <x-ui.button>Buat versi baru</x-ui.button>
             </form>
         </section>

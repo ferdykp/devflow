@@ -29,7 +29,7 @@
                 <label for="code" class="mb-2 block text-sm font-medium">Kode verifikasi</label>
                 <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required autofocus
                     value="{{ old('code') }}" placeholder="000000"
-                    class="w-full rounded-lg border border-hairline bg-surface px-4 py-3 text-center font-mono text-2xl tracking-[.45em] text-ink shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-zinc-300 focus:ring-3 focus:ring-blue-600/10 @error('code') @enderror">
+                    class="w-full rounded-lg border border-hairline bg-surface px-4 py-3 text-center font-mono text-2xl tracking-[.45em] text-ink shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-zinc-300 focus:ring-3 focus:ring-[color-mix(in_srgb,var(--df-action)_12%,transparent)] @error('code') @enderror">
                 @error('code')
                     <p role="alert" class="mt-2 text-xs text-red-600 dark:text-danger">{{ $message }}</p>
                 @enderror

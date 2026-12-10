@@ -40,7 +40,7 @@
                 <x-ui.select label="Proyek" name="project_id" :options="['' => 'Tanpa proyek'] + $projects->mapWithKeys(fn ($item) => [$item->id => $item->name])->all()" :value="$note->project_id" data-note-field />
                 <x-ui.select label="Materi belajar" name="learning_lesson_id" :options="['' => 'Tanpa materi'] + $lessons->mapWithKeys(fn ($item) => [$item->id => $item->title])->all()" :value="$note->learning_lesson_id" data-note-field />
                 <p class="text-xs text-subtle" data-note-save-status aria-live="polite">Perubahan tersimpan otomatis.</p>
-                <button type="button" data-note-save-retry disabled class="min-h-10 rounded-lg border border-hairline px-3 text-sm font-medium text-subtle enabled:hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50">Coba simpan lagi</button>
+                <button type="button" data-note-save-retry disabled class="min-h-10 rounded-lg border border-hairline px-3 text-sm font-medium text-subtle enabled:hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50">Coba simpan lagi</button>
             </div>
         </x-ui.panel>
     </aside>

@@ -55,7 +55,7 @@
                     <form method="POST" action="{{ route('routines.check-in', $routine) }}" data-async-form data-async-action="routine-checkin">
                         @csrf
                         <input type="hidden" name="status" value="{{ $status }}">
-                        <button class="min-h-11 flex-1 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 {{ $status === 'completed' ? 'border-brand-edge bg-brand text-on-brand hover:bg-brand-hover focus-visible:outline-blue-700' : 'border-hairline bg-sunken text-subtle focus-visible:outline-zinc-700' }}">{{ $label }}</button>
+                        <button class="min-h-11 flex-1 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 {{ $status === 'completed' ? 'border-brand-edge bg-brand text-on-brand hover:bg-brand-hover focus-visible:outline-[var(--df-focus)]' : 'border-hairline bg-sunken text-subtle focus-visible:outline-zinc-700' }}">{{ $label }}</button>
                     </form>
                 @endforeach
             </div>
@@ -63,7 +63,7 @@
         <x-ui.panel>
             <h2 class="font-semibold">Status rutinitas</h2>
             <p class="mt-2 text-sm text-subtle">{{ $routine->status === 'active' ? 'Rutinitas aktif dan siap diikuti.' : ($routine->status === 'paused' ? 'Rutinitas sedang dijeda.' : 'Rutinitas diarsipkan.') }}</p>
-            <button type="button" data-create-open="routine-edit" class="mt-3 inline-flex min-h-10 items-center rounded-lg border border-hairline bg-surface px-3 text-sm font-semibold text-subtle transition hover:bg-brand-soft-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-blue-700">Ubah status</button>
+            <button type="button" data-create-open="routine-edit" class="mt-3 inline-flex min-h-10 items-center rounded-lg border border-hairline bg-surface px-3 text-sm font-semibold text-subtle transition hover:bg-brand-soft-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]">Ubah status</button>
         </x-ui.panel>
     </aside>
 </div>
