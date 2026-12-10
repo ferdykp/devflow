@@ -35,7 +35,7 @@
             </x-ui.panel>
             <x-ui.panel>
                 <h2 class="text-lg font-semibold">Undang anggota</h2>
-                <p class="mt-2 text-sm leading-6 text-zinc-500">Buat tautan untuk satu alamat email. Calon anggota perlu masuk atau mendaftar dengan email tersebut. Berlaku tujuh hari.</p>
+                <p class="mt-2 text-sm leading-6 text-zinc-500">Buat tautan untuk satu alamat email. Calon anggota perlu masuk atau mendaftar dengan email tersebut. Kalau belum punya akun, mereka otomatis bergabung begitu selesai mendaftar dan memverifikasi email itu. Berlaku tujuh hari.</p>
                 <form action="{{ route('workspaces.invitations.store', $workspace) }}" method="POST" class="mt-5 space-y-4">@csrf
                     <x-ui.field name="email" label="Email anggota" type="email" required maxlength="255" placeholder="teman@contoh.com" />
                     <x-ui.button class="w-full">Buat undangan</x-ui.button>
