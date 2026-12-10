@@ -80,7 +80,7 @@ class PlanningReminderService
         return [
             'title' => 'Tugas dan tenggat hari ini',
             'message' => 'Kamu punya '.implode(' dan ', $parts).'.',
-            'url' => route('my-day.index', [], false),
+            'url' => route('dashboard', [], false),
         ];
     }
 
@@ -108,7 +108,7 @@ class PlanningReminderService
         return [
             'title' => 'Rutinitas hari ini',
             'message' => "{$pending->count()} rutinitas belum dicatat hari ini: {$titles}{$more}.",
-            'url' => route('my-day.index', [], false),
+            'url' => route('dashboard', [], false),
         ];
     }
 

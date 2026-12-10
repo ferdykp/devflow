@@ -104,7 +104,7 @@ class SmallTeamWorkflowTest extends TestCase
         $this->assertSame($member->id, $task->fresh()->assignee_id);
         $this->patch(route('tasks.update', [$project, $task]), ['assignee_id' => null])->assertSessionHasNoErrors();
         $this->assertNull($task->fresh()->assignee_id);
-        $this->get(route('focus.index'))->assertSee('Shared task');
+        $this->get(route('dashboard'))->assertSee('Shared task');
     }
 
     public function test_comments_are_shared_escaped_and_only_author_or_owner_can_delete(): void

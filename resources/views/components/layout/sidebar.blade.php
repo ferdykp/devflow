@@ -6,8 +6,7 @@
         [
             'label' => 'Hari ini',
             'items' => [
-                ['route' => 'dashboard', 'label' => 'Ikhtisar', 'short' => 'Ikhtisar', 'icon' => 'fa-house', 'active' => request()->routeIs('dashboard')],
-                ['route' => 'my-day.index', 'label' => 'Rencana hari ini', 'short' => 'Hari ini', 'icon' => 'fa-sun', 'active' => request()->routeIs('my-day.*')],
+                ['route' => 'dashboard', 'label' => 'Hari ini', 'short' => 'Hari ini', 'icon' => 'fa-sun', 'active' => request()->routeIs('dashboard')],
             ],
         ],
         [
@@ -16,7 +15,6 @@
                 ['route' => 'tasks.index', 'label' => 'Tugas', 'short' => 'Tugas', 'icon' => 'fa-list-check', 'active' => $taskActive],
                 ['route' => 'projects.index', 'label' => 'Proyek & tim', 'short' => 'Proyek', 'icon' => 'fa-layer-group', 'active' => $projectActive],
                 ['route' => 'calendar.index', 'label' => 'Kalender', 'short' => 'Agenda', 'icon' => 'fa-calendar-days', 'active' => request()->routeIs('calendar.*')],
-                ['route' => 'focus.index', 'label' => 'Sesi fokus', 'short' => 'Fokus', 'icon' => 'fa-bullseye', 'active' => request()->routeIs('focus.*')],
             ],
         ],
         [

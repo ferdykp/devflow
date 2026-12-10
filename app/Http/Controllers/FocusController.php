@@ -10,36 +10,15 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 
 class FocusController extends Controller
 {
-    public function index(Request $request): View
+    /**
+     * Focus picking moved onto the "Hari ini" page.
+     */
+    public function index(): RedirectResponse
     {
-        $userId = $request->user()->id;
-        $focusDate = today($request->user()->timezone ?: 'Asia/Jakarta')->toDateString();
-        $selected = FocusItem::query()
-            ->where('user_id', $userId)
-            ->whereDate('focus_date', $focusDate)
-            ->pluck('task_id')->all();
-        $focusOrder = data_get($request->user()->preferences ?? [], 'focus_order', []);
-        $focusedTasks = Task::query()->whereIn('id', $selected)->with('project:id,name')->get()
-            ->sortBy(fn (Task $task): int => (($position = array_search($task->id, $focusOrder, true)) === false) ? PHP_INT_MAX : $position)
-            ->values();
-
-        $tasks = Task::query()
-            ->where(function ($query) use ($userId): void {
-                $query->where(fn ($personal) => $personal->where('owner_id', $userId)->whereNull('project_id'))
-                    ->orWhereHas('project.workspace', fn ($workspace) => $workspace->accessibleTo($userId));
-            })
-            ->where(fn ($query) => $query->whereNull('project_id')->orWhereHas('project', fn ($project) => $project->where('status', 'active')))
-            ->whereNotIn('status', ['done', 'blocked'])
-            ->with('project')
-            ->orderByRaw("CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 WHEN 'low' THEN 2 ELSE 3 END")
-            ->orderBy('due_date')
-            ->limit(30)->get();
-
-        return view('focus.index', compact('tasks', 'selected', 'focusedTasks'));
+        return redirect()->to(route('dashboard').'#fokus-hari-ini');
     }
 
     public function reorder(Request $request): JsonResponse

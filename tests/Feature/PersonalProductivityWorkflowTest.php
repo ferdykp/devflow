@@ -152,7 +152,7 @@ class PersonalProductivityWorkflowTest extends TestCase
         ]);
 
         $this->actingAs($user);
-        foreach (['dashboard', 'my-day.index', 'tasks.index', 'routines.index', 'focus.index', 'learning.index', 'personal-notes.index', 'calendar.index', 'weekly-review.index', 'notifications.index', 'settings.index', 'settings.integrations'] as $route) {
+        foreach (['dashboard', 'tasks.index', 'routines.index', 'learning.index', 'personal-notes.index', 'calendar.index', 'weekly-review.index', 'notifications.index', 'settings.index', 'settings.integrations'] as $route) {
             $this->get(route($route))->assertOk();
         }
 
@@ -274,9 +274,19 @@ class PersonalProductivityWorkflowTest extends TestCase
             'status' => 'planned',
         ]);
 
-        $this->actingAs($user)->get(route('my-day.index'))
+        $this->actingAs($user)->get(route('dashboard'))
             ->assertOk()
             ->assertViewHas('priorityTasks', fn ($tasks) => $tasks->contains('id', $task->id))
             ->assertViewHas('agendaItems', fn ($items) => $items->pluck('model.title')->all() === ['Stand-up', 'Tinjau pull request']);
+    }
+
+    public function test_former_today_pages_redirect_to_the_single_today_page(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('my-day.index'))->assertRedirect(route('dashboard'));
+        $this->actingAs($user)->get(route('my-day.index', ['date' => '2026-01-05']))->assertRedirect(route('dashboard', ['date' => '2026-01-05']));
+        $this->actingAs($user)->get(route('focus.index'))->assertRedirect(route('dashboard').'#fokus-hari-ini');
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertSee('Fokus hari ini')->assertSee('Prioritas hari ini');
     }
 }

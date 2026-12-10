@@ -191,9 +191,9 @@ test('pencarian, menu mobile, PRD dan pengaturan bekerja', async ({ page, isMobi
   await page.keyboard.press('Control+k');
   const palette = page.getByRole('dialog', { name: 'Pencarian cepat' });
   await expect(palette).toBeVisible();
-  await page.getByLabel('Cari halaman').fill('Fokus');
+  await page.getByLabel('Cari halaman').fill('Hari ini');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/focus$/);
+  await expect(page).toHaveURL(/\/dashboard$/);
   await page.goto(`${project}?section=prd`);
   await page.getByLabel('Judul dokumen').fill('Kebutuhan pengujian');
   await page.getByLabel('Isi PRD', { exact: true }).fill('# Kebutuhan\nData harus tersimpan.');
@@ -251,7 +251,7 @@ for (const width of [320, 375, 430, 768, 1280, 1920, 2560, 3840]) {
       await capture(page, testInfo, `${section}-${width}.png`);
     }
     for (const route of [
-      '/dashboard', '/my-day', '/tasks', '/projects', '/calendar', '/focus', '/routines', '/learning', '/notes',
+      '/dashboard', '/tasks', '/projects', '/calendar', '/routines', '/learning', '/notes',
       '/weekly-review', '/notifications', '/settings', '/settings/integrations', '/projects/create', '/workspaces/create',
       `${project}/edit`, `${project}/resume`,
     ]) {
