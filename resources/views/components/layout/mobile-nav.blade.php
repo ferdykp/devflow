@@ -3,7 +3,7 @@
     $workspaceActive = request()->routeIs('projects.*', 'scope.*', 'github.*');
 @endphp
 <nav aria-label="Navigasi utama mobile" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-hairline bg-surface-glass px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] shadow-[0_-8px_28px_rgba(36,25,31,.06)] backdrop-blur-xl min-[851px]:hidden">
-    <a href="{{ route('my-day.index') }}" class="flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold {{ request()->routeIs('my-day.*') ? 'text-accent' : 'text-subtle ' }}" @if(request()->routeIs('my-day.*')) aria-current="page" @endif>
+    <a href="{{ route('dashboard') }}" class="flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold {{ request()->routeIs('dashboard') ? 'text-accent' : 'text-subtle ' }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>
         <i class="fa-solid fa-sun text-[15px]" aria-hidden="true"></i><span>Hari ini</span>
     </a>
     <a href="{{ route('tasks.index') }}" class="flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold {{ $taskActive ? 'text-accent' : 'text-subtle ' }}" @if($taskActive) aria-current="page" @endif>

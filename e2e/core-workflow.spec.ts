@@ -67,7 +67,7 @@ test('project lifecycle, task views, resume and focus', async ({ page }) => {
   // Resume deliberately shows the same task in Continue working and Open work.
   await expect(page.getByText(`E2E Task ${nonce}`, { exact: true }).first()).toBeVisible();
 
-  await page.goto('/focus');
+  await page.goto('/dashboard');
   await expect(page.getByText(`E2E Task ${nonce}`, { exact: true }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Fokus hari ini' }).first().click();
   await expect(page.getByText('1/3 dipilih')).toBeVisible();

@@ -17,7 +17,7 @@ test('ruang kerja, tema, sidebar ringkas, dan posisi navigasi tetap konsisten di
     const expandedWidth = (await sidebar.boundingBox())!.width;
     await page.getByRole('button', { name: 'Kecilkan sidebar' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-sidebar-collapsed', '');
-    await expect(page.getByRole('link', { name: 'Rencana hari ini', exact: true })).toBeVisible();
+    await expect(sidebar.getByRole('link', { name: 'Hari ini', exact: true })).toBeVisible();
     await expect(sidebar.locator('.df-sidebar-label-short').first()).toBeVisible();
     await expect.poll(async () => (await sidebar.boundingBox())!.width).toBeLessThan(expandedWidth);
     const compactWorkspaceSwitcher = sidebar.locator('[data-sidebar-workspace-switcher]');

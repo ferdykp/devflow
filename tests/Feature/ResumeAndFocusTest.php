@@ -46,7 +46,7 @@ class ResumeAndFocusTest extends TestCase
         $pausedTask = $paused->tasks()->create(['title' => 'Do not suggest me']);
         $tasks = collect(range(1, 4))->map(fn ($n) => $active->tasks()->create(['title' => "Task {$n}"]));
 
-        $this->actingAs($user)->get(route('focus.index'))
+        $this->actingAs($user)->get(route('dashboard'))
             ->assertOk()->assertDontSee('Do not suggest me');
         $this->actingAs($user)->post(route('focus.toggle', $pausedTask))->assertNotFound();
 
