@@ -394,28 +394,33 @@ html[data-theme="dark"] [data-task-column="done"] {
 }
 
 [data-task-column] {
-    border-color: var(--df-column-border) !important;
-    border-top: 3px solid var(--df-column-accent) !important;
-    background-color: var(--df-column-soft) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background-color: color-mix(in srgb, var(--df-sunken) 70%, var(--df-canvas)) !important;
 }
 
 [data-task-column] > header h2 {
-    color: var(--df-column-accent) !important;
+    display: inline-flex; align-items: center; gap: .5rem;
+    color: var(--df-ink) !important; font-weight: 500 !important;
+}
+
+[data-task-column] > header h2::before {
+    content: ""; width: .5rem; height: .5rem; border-radius: 999px; background: var(--df-column-accent);
 }
 
 [data-task-column] [data-task-column-count] {
-    border: 1px solid var(--df-column-border);
-    background-color: var(--df-column-soft) !important;
-    color: var(--df-column-accent) !important;
+    background: transparent !important;
+    color: var(--df-muted) !important;
+    font-family: var(--font-mono);
 }
 
 [data-task-column] [data-task-column-empty] {
-    border-color: var(--df-column-border) !important;
+    border-color: var(--df-edge) !important;
 }
 
 [data-task-column].is-over {
-    background-color: color-mix(in srgb, var(--df-column-soft) 78%, var(--df-column-accent)) !important;
-    outline-color: var(--df-column-accent) !important;
+    background-color: color-mix(in srgb, var(--df-sunken) 70%, var(--df-column-accent) 12%) !important;
+    outline: 2px dashed color-mix(in srgb, var(--df-column-accent) 60%, transparent) !important;
 }
 
 html[data-theme="dark"] .learning-markdown blockquote { border-color: var(--df-action); }
