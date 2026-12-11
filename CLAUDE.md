@@ -1,3 +1,50 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project overview
+
+DevFlow is a Laravel 13 project/personal-productivity workspace (projects, tasks, PRD/scope control, document-to-task import, read-only GitHub sync, calendar, routines, learning, "Smart Coach"). Server-rendered Blade + Tailwind CSS 4 + vanilla JS modules; real-time via Reverb/Echo. **The whole UI is in Indonesian** (`APP_LOCALE=id`, only `lang/id/` exists), and tests assert Indonesian copy, so new user-facing strings must be Indonesian.
+
+## Commands
+
+```bash
+composer setup                     # install deps, .env, key, migrate, npm install + build
+composer run dev                   # app + Vite (php artisan dev); or `php artisan serve` + `npm run dev`
+npm run build                      # rebuild assets (needed after pulling CSS/JS changes)
+php artisan db:seed --class=DevFlowDemoSeeder   # demo user demo@devflow.local / Devdemo123.
+
+php artisan test --compact                                   # PHPUnit (in-memory SQLite, see phpunit.xml)
+php artisan test --compact tests/Feature/TaskBoardWorkflowTest.php
+php artisan test --compact --filter=test_method_name
+npm run test:e2e                                             # Playwright (needs `npm run build` first)
+npx playwright test e2e/core-workflow.spec.ts --project=desktop-chromium
+python3 -m unittest discover -s tests/cli                    # tests for tools/devflow-commit.py
+vendor/bin/pint --dirty --format agent                       # format changed PHP
+```
+
+CI (`.github/workflows/quality.yml`, PHP 8.5) runs PHPUnit twice (SQLite, then MySQL 8.4), then Playwright, `composer audit`, `npm audit --omit=dev` and the CLI tests. Code must work on both SQLite and MySQL.
+
+`composer.lock` requires PHP >= 8.4. On an older local PHP, run tests in a throwaway copy with `composer config platform.php <ver> && composer update --no-scripts`, and never commit that lock file.
+
+E2E tests are deliberately isolated: `playwright.config.ts` creates a temp `devflow-e2e-*.sqlite` database and starts `scripts/e2e-server.sh`, which refuses to run unless `DEVFLOW_E2E_ISOLATED=1`, `APP_ENV=testing` and that DB name are set. It never touches your `.env` database. Test-only routes (e.g. `/__e2e/...` in `routes/web.php`) exist only when `config('app.e2e_isolated')` is true. Projects: `desktop-chromium` and `mobile-chromium`; set `DEVFLOW_E2E_WEBKIT=1` to add WebKit for a few specs.
+
+## Architecture
+
+- **Access control is workspace-based, not policy-based.** A user can see a project if they own its workspace or are a member (`Workspace::accessibleTo()` scope). Controllers load projects through `App\Support\ProjectAccess::find($id)` (404 when inaccessible), and broadcast channels in `routes/channels.php` reuse the same scope. Any new project-scoped query must go through this scope.
+- **Thin controllers, logic in `app/Services`.** Notable ones: `Today\TodayPlanner` (the single "Hari ini" page at `/dashboard`; `/my-day` and `/focus` only redirect there), `DocumentTaskParser` + `DocumentTaskPlanner` (Markdown/TXT PRD → draft tasks: headings become groups, items become tasks, sub-items become checklist entries; drafts are reviewed before creation), `Resume\ProjectResumeService`, `Calendar\CalendarPlanner`, `TaskRecurrenceService`, `PlanningReminderService`.
+- **Task statuses vs board columns.** Tasks store fine-grained statuses (`backlog`, `todo`, `in_progress`, `in_review`, `blocked`, `done`); the board collapses them into three columns defined in `App\Support\TaskWorkflow`. Indonesian labels for statuses/priorities live in `App\Support\UiLabel`; use these rather than hard-coding labels.
+- **PRD/scope.** Approved `PrdVersion`s are immutable (changes create a new version; see `PrdVersionImmutabilityTest`). Scope control uses baselines, change requests, reviews and decisions; new ideas go to `BacklogItem` rather than becoming active tasks.
+- **GitHub integration is optional and read-only.** `Services/GitHub` (`GitHubAppClient`, `GitHubActivitySync`), the `SyncGitHubRepository` job, webhook deliveries stored as `GithubDelivery`, and `GitHubActivityUpdated` broadcast on `projects.{id}.github`. Setup: `docs/GITHUB-APP-SETUP.md`. Scheduled commands (`routes/console.php`): `devflow:github-reconcile`, `devflow:send-daily-commit-reminders`, `devflow:send-planning-reminders`.
+- **AI features are opt-in** (`config/devflow_ai.php`, `DEVFLOW_AI_ENABLED`, OpenAI-compatible endpoint) and must degrade gracefully when disabled (E2E runs with AI off). Smart Coach recommendations are rule-based and never change user data without confirmation.
+- **Commit CLI.** `tools/devflow-commit.py` is a stdlib-only Python helper that suggests commit messages via the app's API (`routes/api.php`, authenticated by `CommitHookToken` through the `auth.commit-hook` middleware).
+
+## Frontend conventions
+
+- `resources/js/app.js` imports one module per feature from `resources/js/modules/`. Pages are progressive enhancement: forms must still work without JS.
+- Styling uses semantic design tokens defined in `resources/css/app.css` (`@theme` mapping `--df-*` variables), e.g. `bg-surface`, `bg-canvas`, `text-ink`, `text-subtle`, `border-hairline`, `bg-brand-soft`, `text-accent`. Use these instead of raw Tailwind palette colors (`zinc-*`, `blue-*`), which have no dark-mode override. Primary buttons use `df-button-primary` (ink); the burgundy accent is for emphasis only.
+- Icons are Font Awesome, self-hosted from npm (`@fortawesome/fontawesome-free`).
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
