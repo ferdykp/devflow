@@ -156,3 +156,27 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## DevFlow (konteks proyek)
+
+- Laravel 13, PHP 8.3+ (lihat `composer.json`), Tailwind 4, Vite 8, SQLite lokal, MySQL di produksi.
+- Perintah: `composer run dev` (jalankan lokal), `composer run setup` (instalasi awal), `npm run build`.
+- Test: PHPUnit (`php artisan test --compact`); E2E Playwright di `e2e/` (`npm run test:e2e`, `npm run setup:e2e` sekali).
+- Logika domain ada di `app/Services/` (AI, Calendar, GitHub, Resume, Today) dan `app/Support/` (`ProjectAccess`, `TaskWorkflow`, `UiLabel`).
+- Deploy: `deploy.sh` (pull, composer --no-dev, migrate --force, build) di server; skrip backup dan staging ada di `scripts/`.
+- Bahasa UI dan teks pengguna: Indonesia (lihat `lang/`).
+
+## Rules
+
+- Jangan commit `.env` atau secret apa pun.
+- Abaikan `vendor/`, `node_modules/`, `public/build/`, `storage/`, `playwright-report/`, `test-results/` saat menelusuri kode.
+- Jangan ubah migration yang sudah dijalankan; buat migration baru.
+- Perubahan UI mengikuti arah desain "calm" yang sudah dipakai di halaman lain; cek komponen yang ada sebelum membuat yang baru.
+
+## Perawatan Otomatis
+
+- Jika saya mengoreksi kesalahan yang sama dua kali, atau berkata "ingat ini" / "jadikan aturan", tambahkan satu baris ke bagian Rules, lalu sebutkan satu kalimat apa yang ditambahkan.
+- Jika perintah, stack, atau konvensi di file ini tidak lagi sesuai kode, perbaiki barisnya dan beri tahu saya.
+- Kondisi kode adalah sumber kebenaran. Jika file ini berbeda dengan kode, ikuti kode dan perbaiki file ini.
+- Jaga file ini di bawah sekitar 150 baris; jika mendekati, ringkas bagian paling basi sebelum menambah.
+- Jangan pernah menyimpan secret, token, atau isi .env.
