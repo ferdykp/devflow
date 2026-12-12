@@ -173,10 +173,3 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Jangan ubah migration yang sudah dijalankan; buat migration baru.
 - Perubahan UI mengikuti arah desain "calm" yang sudah dipakai di halaman lain; cek komponen yang ada sebelum membuat yang baru.
 
-## Perawatan Otomatis
-
-- Jika saya mengoreksi kesalahan yang sama dua kali, atau berkata "ingat ini" / "jadikan aturan", tambahkan satu baris ke bagian Rules, lalu sebutkan satu kalimat apa yang ditambahkan.
-- Jika perintah, stack, atau konvensi di file ini tidak lagi sesuai kode, perbaiki barisnya dan beri tahu saya.
-- Kondisi kode adalah sumber kebenaran. Jika file ini berbeda dengan kode, ikuti kode dan perbaiki file ini.
-- Jaga file ini di bawah sekitar 150 baris; jika mendekati, ringkas bagian paling basi sebelum menambah.
-- Jangan pernah menyimpan secret, token, atau isi .env.
