@@ -123,7 +123,7 @@
                     <p class="mt-2 text-xs text-subtle" data-focus-order-feedback aria-live="polite"></p>
                 @else
                     <div class="rounded-xl border border-dashed border-hairline px-5 py-8 text-center">
-                        <p class="text-sm font-medium text-ink">Belum ada prioritas untuk hari ini. 123</p>
+                        <p class="text-sm font-medium text-ink">Belum ada prioritas untuk hari ini.</p>
                         <p class="mt-1 text-sm text-subtle">Pilih maksimal tiga tugas yang paling penting.</p>
                     </div>
                 @endif
