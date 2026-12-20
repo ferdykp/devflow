@@ -12,6 +12,7 @@ class ProjectInsightsController extends Controller
     public function show(int $project, ProjectInsights $insights)
     {
         $project = ProjectAccess::find($project);
+
         return view('projects.insights', ['project' => $project, 'ready' => $insights->ready(), 'result' => null]);
     }
 
@@ -24,6 +25,7 @@ class ProjectInsightsController extends Controller
             'consent' => ['accepted'],
         ]);
         $result = $insights->analyze($project, $data['mode'], $data['proposal'] ?? null);
+
         return view('projects.insights', ['project' => $project, 'ready' => $insights->ready(), 'result' => $result]);
     }
 }

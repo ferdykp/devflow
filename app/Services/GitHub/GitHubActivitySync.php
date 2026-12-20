@@ -49,6 +49,7 @@ class GitHubActivitySync
             $count += $activity->wasRecentlyCreated ? 1 : 0;
         }
         $repository->update(['last_synced_at' => now(), 'last_error' => null]);
+
         return $count;
     }
 }

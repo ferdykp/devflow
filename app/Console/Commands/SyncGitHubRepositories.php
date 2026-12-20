@@ -9,6 +9,7 @@ use Illuminate\Console\Command;
 class SyncGitHubRepositories extends Command
 {
     protected $signature = 'devflow:github-sync {--stale=60 : Minutes since last successful sync}';
+
     protected $description = 'Queue refresh of linked public GitHub repositories';
 
     public function handle(): int
@@ -25,6 +26,7 @@ class SyncGitHubRepositories extends Command
                 }
             });
         $this->info("Queued {$count} repositories.");
+
         return self::SUCCESS;
     }
 }

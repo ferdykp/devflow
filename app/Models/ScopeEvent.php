@@ -7,5 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class ScopeEvent extends Model
 {
     protected $guarded = [];
-    protected function casts(): array { return ['metadata'=>'array']; }
+
+    protected function casts(): array
+    {
+        return ['metadata' => 'array'];
+    }
 }

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 class ReconcileGitHubDeliveries extends Command
 {
     protected $signature = 'devflow:github-reconcile {--stale=30 : Minutes before a queued job is considered stuck} {--limit=100 : Maximum jobs to inspect}';
+
     protected $description = 'Recover interrupted GitHub webhook dispatches, once per repository';
 
     public function handle(): int
@@ -44,6 +45,7 @@ class ReconcileGitHubDeliveries extends Command
                     $delivery->failed_jobs++;
                     $delivery->status = $delivery->pending_jobs > 0 ? 'queued' : 'failed';
                     $delivery->save();
+
                     return ['expired', null, null];
                 }
                 DB::table('github_delivery_jobs')->where('id', $id)->update([
@@ -51,6 +53,7 @@ class ReconcileGitHubDeliveries extends Command
                     'last_dispatched_at' => now(),
                     'updated_at' => now(),
                 ]);
+
                 return ['recovered', (int) $job->repository_id, $job->delivery_id];
             });
             if (! $result) {
@@ -58,6 +61,7 @@ class ReconcileGitHubDeliveries extends Command
             }
             if ($result[0] === 'expired') {
                 $expired++;
+
                 continue;
             }
             SyncGitHubRepository::dispatch($result[1], $result[2]);
@@ -65,6 +69,7 @@ class ReconcileGitHubDeliveries extends Command
         }
 
         $this->info("Re-dispatched {$recovered}; marked failed {$expired}.");
+
         return self::SUCCESS;
     }
 }

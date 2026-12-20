@@ -136,8 +136,7 @@
                                 class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm [&::-webkit-details-marker]:hidden sm:px-5">
                                 <span class="flex items-center gap-2"><i
                                         class="fa-solid fa-plus text-xs text-subtle transition group-open:rotate-45"
-                                        aria-hidden="true"></i><span id="focus-heading" class="font-medium text-ink">Fokus
-                                        hari ini</span><span class="text-subtle">· pilih tugas fokus</span></span>
+                                        aria-hidden="true"></i><span id="focus-heading" class="font-medium text-ink">Fokus hari ini</span><span class="text-subtle">· pilih tugas fokus</span></span>
                                 <span class="text-xs text-subtle">{{ count($focusSelectedIds) }}/3 dipilih</span>
                             </summary>
                             <div class="divide-y divide-hairline border-t border-hairline">

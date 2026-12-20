@@ -1,4 +1,5 @@
 <?php
+
 return [
     'accepted' => ':attribute harus disetujui.',
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',

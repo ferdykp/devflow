@@ -7,5 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class ProjectNote extends Model
 {
     protected $guarded = [];
-    public function project() { return $this->belongsTo(Project::class); }
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class);
+    }
 }

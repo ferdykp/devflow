@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Project, User, Workspace};
+use App\Models\Project;
+use App\Models\User;
+use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
