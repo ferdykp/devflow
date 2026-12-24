@@ -1,9 +1,64 @@
-<div class="df-panel df-project-overview min-w-0 rounded-2xl border p-5 sm:p-7 max-[650px]:[grid-template-columns:1fr] [display:grid] [grid-template-columns:minmax(0,1.5fr)_minmax(190px,.5fr)] [gap:34px]">
- <div class="df-overview-lead min-w-0 [&.df-section-title]:[font-size:clamp(25px,3vw,33px)] [&.df-section-title]:[margin-bottom:13px]"><p class="df-kicker [text-transform:uppercase] [color:#757983] [font-size:10px] [letter-spacing:.15em] [font-weight:750] [margin-bottom:12px]">Kondisi saat ini</p><h2 class="df-section-title [font-size:24px] [letter-spacing:-.045em] [line-height:1.3] [font-weight:650]">Lanjutkan pekerjaanmu</h2><p class="df-overview-copy [font-size:13px] [line-height:1.8] [color:#696f7a] [max-width:590px] [margin-bottom:22px]">{{ $project->goal ?: ($project->description ?: 'Atur pekerjaanmu dengan menambahkan tugas dan catatan sesuai kebutuhan.') }}</p><a class="df-action [display:inline-flex] [align-items:center] [justify-content:center] [gap:8px] [min-height:40px] [padding:9px_16px] [background:#2563eb] [color:#fff] [border-radius:9px] [font-size:12px] [font-weight:650] [max-width:100%] [text-align:center] [overflow-wrap:anywhere] hover:[background:#1d4ed8]" href="{{ route('projects.resume',$project) }}"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Lihat kelanjutan pekerjaan</a></div>
- <div class="df-overview-side min-w-0 [border-left:1px_solid_#e7e8eb] [padding-left:24px] [display:grid] [align-content:center] [gap:20px] max-[650px]:[border-left:0] max-[650px]:[border-top:1px_solid_#e7e8eb] max-[650px]:[padding:20px_0_0] max-[650px]:[grid-template-columns:repeat(2,minmax(0,1fr))]"><div class="min-w-0"><span class="df-overview-number [font-size:27px] [font-weight:650] [letter-spacing:-.05em]">{{ $project->open_tasks_count }}</span><p class="df-overview-stat-label [font-size:11px] [color:#858a93]">Tugas belum selesai</p></div><div class="min-w-0"><span class="df-overview-number [font-size:27px] [font-weight:650] [letter-spacing:-.05em]">{{ $project->activities_count }}</span><p class="df-overview-stat-label [font-size:11px] [color:#858a93]">Aktivitas tercatat</p></div></div>
+@php
+    $doneTasksCount = max(0, $project->tasks_count - $project->open_tasks_count);
+    $completionPercent = $project->tasks_count > 0 ? (int) round($doneTasksCount / $project->tasks_count * 100) : 0;
+@endphp
+<div class="df-project-overview grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)]">
+    <section class="df-panel relative min-w-0 overflow-hidden border p-6 sm:p-7" aria-labelledby="overview-lead-heading">
+        <div class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,var(--df-glow),transparent)] opacity-90" aria-hidden="true"></div>
+        <p class="df-kicker text-xs font-medium text-accent">Kondisi saat ini</p>
+        <h2 id="overview-lead-heading" class="df-section-title mt-2 font-display text-2xl font-semibold leading-tight tracking-[-.035em] text-ink sm:text-[28px]">Lanjutkan pekerjaanmu</h2>
+        <p class="df-overview-copy mt-3 max-w-xl text-sm leading-7 text-subtle">{{ $project->goal ?: ($project->description ?: 'Atur pekerjaanmu dengan menambahkan tugas dan catatan sesuai kebutuhan.') }}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+            <x-ui.button :href="route('projects.resume', $project)"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>Lihat kelanjutan pekerjaan</x-ui.button>
+            <x-ui.button :href="route('projects.show', ['project' => $project, 'section' => 'tasks'])" variant="ghost">Buka papan tugas</x-ui.button>
+        </div>
+    </section>
+
+    <section class="df-panel min-w-0 border p-6" aria-label="Statistik proyek">
+        <div class="flex items-baseline justify-between gap-3">
+            <p class="text-[13px] text-subtle">Progres</p>
+            <p class="font-display text-[28px] font-semibold leading-none tracking-[-.04em] text-ink tabular-nums">{{ $completionPercent }}<span class="text-base text-subtle">%</span></p>
+        </div>
+        <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-sunken" role="progressbar" aria-label="Tugas selesai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $completionPercent }}">
+            <div class="h-full rounded-full bg-gradient-to-r from-brand to-[var(--df-highlight)]" style="width: {{ $completionPercent }}%"></div>
+        </div>
+        <dl class="mt-6 grid grid-cols-3 gap-3 border-t border-hairline pt-5">
+            <div class="min-w-0"><dt class="df-overview-stat-label text-xs text-subtle">Belum selesai</dt><dd class="df-overview-number mt-1 font-display text-xl font-semibold tracking-[-.03em] text-ink tabular-nums">{{ $project->open_tasks_count }}</dd></div>
+            <div class="min-w-0"><dt class="text-xs text-subtle">Selesai</dt><dd class="mt-1 font-display text-xl font-semibold tracking-[-.03em] text-success tabular-nums">{{ $doneTasksCount }}</dd></div>
+            <div class="min-w-0"><dt class="df-overview-stat-label text-xs text-subtle">Aktivitas</dt><dd class="df-overview-number mt-1 font-display text-xl font-semibold tracking-[-.03em] text-ink tabular-nums">{{ $project->activities_count }}</dd></div>
+        </dl>
+    </section>
 </div>
-<div class="df-overview-sections min-w-0 max-[650px]:[grid-template-columns:1fr] [display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:16px] [margin-top:18px]"><section class="df-panel min-w-0 rounded-2xl border p-4 sm:p-5"><div class="df-section-heading [&_h3]:[font-size:14px] [&_h3]:[font-weight:700] [&_a]:[font-size:11px] [&_a]:[color:#4865a6] [display:flex] [align-items:center] [justify-content:space-between] [gap:10px] [margin-bottom:15px]"><h3>Tugas berikutnya</h3><a class="min-w-0 [overflow-wrap:anywhere] [text-align:right]" href="{{ route('projects.show',['project'=>$project,'section'=>'tasks']) }}">Lihat tugas →</a></div>
- @forelse($tasks->take(5) as $task)<div class="df-overview-item [&>.df-status-dot]:[margin-top:5px] [&_strong]:[display:block] [&_strong]:[font-size:12px] [&_strong]:[font-weight:600] [&_strong]:[overflow-wrap:anywhere] [&_small]:[display:block] [&_small]:[font-size:11px] [&_small]:[color:#858a94] [&_small]:[margin-top:4px] [border-top:1px_solid_#e9eaed] [padding:13px_0] [display:flex] [align-items:start] [gap:11px]"><span class="df-status-dot [width:9px] [height:9px] [border:2px_solid_#a8afb9] [border-radius:50%] [flex:none] [display:inline-block] df-status-{{ $task->status }}"></span><div><strong>{{ $task->title }}</strong><small>{{ \App\Support\UiLabel::status($task->status) }} · {{ \App\Support\UiLabel::priority($task->priority) }}</small></div></div>@empty<p class="df-empty-inline [border-top:1px_solid_#e9eaed] [padding:20px_0] [font-size:12px] [color:#818691]">Belum ada tugas. Tambahkan tugas untuk menentukan langkah selanjutnya.</p>@endforelse
- </section><section class="df-panel min-w-0 rounded-2xl border p-4 sm:p-5"><div class="df-section-heading [&_h3]:[font-size:14px] [&_h3]:[font-weight:700] [&_a]:[font-size:11px] [&_a]:[color:#4865a6] [display:flex] [align-items:center] [justify-content:space-between] [gap:10px] [margin-bottom:15px]"><h3>Aktivitas terbaru</h3><a class="min-w-0 [overflow-wrap:anywhere] [text-align:right]" href="{{ route('projects.show',['project'=>$project,'section'=>'activity']) }}">Lihat aktivitas →</a></div>
- @forelse($project->activities->take(5) as $activity)<div class="df-overview-item [&>.df-status-dot]:[margin-top:5px] [&_strong]:[display:block] [&_strong]:[font-size:12px] [&_strong]:[font-weight:600] [&_strong]:[overflow-wrap:anywhere] [&_small]:[display:block] [&_small]:[font-size:11px] [&_small]:[color:#858a94] [&_small]:[margin-top:4px] [border-top:1px_solid_#e9eaed] [padding:13px_0] [display:flex] [align-items:start] [gap:11px]"><i class="fa-solid fa-code-commit text-subtle" aria-hidden="true"></i><div><strong>{{ $activity->title }}</strong><small>{{ $activity->occurred_at?->diffForHumans() ?? 'Tanggal tidak tersedia' }} · {{ $activity->source }}</small></div></div>@empty<p class="df-empty-inline [border-top:1px_solid_#e9eaed] [padding:20px_0] [font-size:12px] [color:#818691]">Belum ada aktivitas yang tercatat.</p>@endforelse
- </section></div>
+
+<div class="df-overview-sections mt-4 grid min-w-0 gap-4 md:grid-cols-2">
+    <section class="df-panel min-w-0 border" aria-labelledby="overview-next-tasks">
+        <x-ui.card-header id="overview-next-tasks" title="Tugas berikutnya" icon="fa-list-check">
+            <a class="rounded-lg px-2 py-1 text-subtle hover:bg-hover hover:text-ink" href="{{ route('projects.show', ['project' => $project, 'section' => 'tasks']) }}">Lihat tugas <span aria-hidden="true">→</span></a>
+        </x-ui.card-header>
+        <ul class="divide-y divide-hairline border-t border-hairline">
+            @forelse($tasks->take(5) as $task)
+                <li><a href="{{ route('tasks.show', [$project, $task]) }}" class="flex items-start gap-3 px-5 py-3 hover:bg-hover">
+                    <span class="mt-1.5 size-2.5 shrink-0 rounded-full border-2 {{ $task->status === 'in_progress' ? 'border-warning' : ($task->status === 'blocked' ? 'border-danger' : 'border-subtle') }}" aria-hidden="true"></span>
+                    <span class="min-w-0"><span class="block text-sm font-medium text-ink [overflow-wrap:anywhere]">{{ $task->title }}</span><span class="mt-0.5 block text-xs text-subtle">{{ \App\Support\UiLabel::status($task->status) }} · {{ \App\Support\UiLabel::priority($task->priority) }}</span></span>
+                </a></li>
+            @empty
+                <li class="px-5 py-6 text-sm text-subtle">Belum ada tugas. Tambahkan tugas untuk menentukan langkah selanjutnya.</li>
+            @endforelse
+        </ul>
+    </section>
+    <section class="df-panel min-w-0 border" aria-labelledby="overview-activity">
+        <x-ui.card-header id="overview-activity" title="Aktivitas terbaru" icon="fa-code-commit" tone="highlight">
+            <a class="rounded-lg px-2 py-1 text-subtle hover:bg-hover hover:text-ink" href="{{ route('projects.show', ['project' => $project, 'section' => 'activity']) }}">Lihat aktivitas <span aria-hidden="true">→</span></a>
+        </x-ui.card-header>
+        <ul class="divide-y divide-hairline border-t border-hairline">
+            @forelse($project->activities->take(5) as $activity)
+                <li class="flex items-start gap-3 px-5 py-3">
+                    <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-muted text-[10px] text-subtle" aria-hidden="true"><i class="fa-solid fa-code-commit"></i></span>
+                    <div class="min-w-0"><p class="text-sm font-medium text-ink [overflow-wrap:anywhere]">{{ $activity->title }}</p><p class="mt-0.5 text-xs text-subtle">{{ $activity->occurred_at?->diffForHumans() ?? 'Tanggal tidak tersedia' }} · {{ $activity->source }}</p></div>
+                </li>
+            @empty
+                <li class="px-5 py-6 text-sm text-subtle">Belum ada aktivitas yang tercatat.</li>
+            @endforelse
+        </ul>
+    </section>
+</div>

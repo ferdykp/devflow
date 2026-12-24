@@ -36,7 +36,7 @@ class FocusController extends Controller
         $preferences['focus_order'] = array_values(array_map('intval', $data['task_ids']));
         $request->user()->update(['preferences' => $preferences]);
 
-        return response()->json(['message' => 'Urutan fokus diperbarui.']);
+        return response()->json(['message' => 'Urutan prioritas diperbarui.']);
     }
 
     public function toggle(Request $request, int $task): RedirectResponse
@@ -83,7 +83,7 @@ class FocusController extends Controller
 
         return back()->with(
             $result === 'limit' ? 'error' : 'success',
-            $result === 'limit' ? 'Pilih maksimal tiga tugas fokus.' : 'Fokus hari ini diperbarui.'
+            $result === 'limit' ? 'Pilih maksimal tiga prioritas.' : 'Prioritas hari ini diperbarui.'
         );
     }
 }

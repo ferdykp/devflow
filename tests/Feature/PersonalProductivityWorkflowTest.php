@@ -287,6 +287,6 @@ class PersonalProductivityWorkflowTest extends TestCase
         $this->actingAs($user)->get(route('my-day.index'))->assertRedirect(route('dashboard'));
         $this->actingAs($user)->get(route('my-day.index', ['date' => '2026-01-05']))->assertRedirect(route('dashboard', ['date' => '2026-01-05']));
         $this->actingAs($user)->get(route('focus.index'))->assertRedirect(route('dashboard').'#fokus-hari-ini');
-        $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertSee('Fokus hari ini')->assertSee('Prioritas hari ini');
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertSee('Pilih prioritas')->assertSee('Prioritas hari ini');
     }
 }

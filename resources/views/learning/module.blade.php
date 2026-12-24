@@ -34,7 +34,7 @@
                 </a>
             </li>
         @empty
-            <li class="col-span-full rounded-xl border border-dashed border-[var(--df-edge)] bg-[var(--df-canvas)] px-5 py-10 text-center">
+            <li class="col-span-full rounded-xl border border-dashed border-[var(--df-edge)] bg-sunken px-5 py-10 text-center">
                 <span class="mx-auto grid size-11 place-items-center rounded-xl bg-[var(--df-action-soft)] text-[var(--df-action)]"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i></span>
                 <h3 class="mt-3 font-semibold text-[var(--df-ink)]">Belum ada materi</h3>
                 <p class="mt-1 text-sm text-[var(--df-muted)]">Mulai catat materi pertama untuk modul ini.</p>

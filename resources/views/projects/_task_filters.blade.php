@@ -1,5 +1,5 @@
-<details class="mb-6 rounded-xl border border-hairline bg-surface" @if(request()->filled('search') || request()->filled('status') || request()->filled('priority') || request()->filled('assignee')) open @endif>
-<summary class="cursor-pointer px-4 py-3 text-sm font-medium text-subtle">Cari dan filter tugas</summary>
+<details class="mb-5 rounded-xl border border-hairline bg-surface" @if(request()->filled('search') || request()->filled('status') || request()->filled('priority') || request()->filled('assignee')) open @endif>
+<summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-sm font-medium text-subtle hover:text-ink [&::-webkit-details-marker]:hidden"><i class="fa-solid fa-sliders text-xs" aria-hidden="true"></i>Cari dan filter tugas</summary>
 <form method="GET" action="{{ route('projects.show', $project) }}" class="grid items-end gap-3 border-t border-hairline p-4 sm:grid-cols-2 xl:grid-cols-[minmax(150px,1.5fr)_1fr_1fr_1fr_auto]" aria-label="Filter tugas">
     <input type="hidden" name="section" value="tasks"><input type="hidden" name="view" value="{{ $view }}">
     @if($taskPlan)<input type="hidden" name="plan" value="{{ $taskPlan->id }}">@endif
