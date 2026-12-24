@@ -5,7 +5,7 @@
     class="m-2 rounded-xl border border-hairline bg-surface p-3 shadow-xs {{ $item['status'] === 'planned' && !$event->all_day ? 'cursor-grab active:cursor-grabbing' : '' }}">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2"><i class="fa-solid fa-grip-vertical text-zinc-300"
+            <div class="flex flex-wrap items-center gap-2"><i class="fa-solid fa-grip-vertical text-subtle"
                     aria-hidden="true"></i>
                 <h4 class="font-semibold">{{ $event->title }}</h4><span
                     class="rounded-full px-2 py-0.5 text-[11px] {{ $item['status'] === 'completed' ? 'bg-emerald-50 dark:bg-success-soft text-emerald-700 dark:text-success' : 'bg-brand-soft text-accent' }}">{{ $item['status'] === 'completed' ? 'Selesai' : 'Direncanakan' }}</span>
@@ -26,10 +26,10 @@
             @if ($item['status'] === 'planned')@unless ($event->all_day)
                 <div class="flex items-center rounded-lg bg-sunken p-0.5"><button type="button"
                         data-calendar-duration-adjust="-15"
-                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-white hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]"
+                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]"
                         aria-label="Kurangi durasi 15 menit"><i class="fa-solid fa-minus text-[10px]"
                             aria-hidden="true"></i></button><button type="button" data-calendar-duration-adjust="15"
-                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-white hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]"
+                        class="grid size-9 place-items-center rounded-md text-subtle transition hover:bg-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-[var(--df-focus)]"
                         aria-label="Tambah durasi 15 menit"><i class="fa-solid fa-plus text-[10px]"
                             aria-hidden="true"></i></button></div>
             @endunless

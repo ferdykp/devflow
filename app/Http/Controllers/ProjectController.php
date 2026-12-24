@@ -26,7 +26,7 @@ class ProjectController extends Controller
             abort_unless($workspaces->contains('id', (int) $filters['workspace_id']), 404);
         }
         $projects = Project::whereHas('workspace', fn ($q) => $q->accessibleTo($request->user()->id))
-            ->with('workspace')->withCount('tasks')
+            ->with('workspace')->withCount(['tasks', 'tasks as open_tasks_count' => fn ($query) => $query->where('status', '!=', 'done')])
             ->when($filters['search'] ?? null, fn ($q, $v) => $q->where('name', 'like', '%'.addcslashes($v, '%_\\').'%'))
             ->when($filters['workspace_id'] ?? null, fn ($q, $workspaceId) => $q->where('workspace_id', $workspaceId))
             ->latest()->paginate(12)->withQueryString();
@@ -91,7 +91,7 @@ class ProjectController extends Controller
 
         if ($section === 'overview') {
             $project->load(['activities' => fn ($query) => $query->latest('occurred_at')->limit(5)]);
-            $project->loadCount(['activities', 'tasks as open_tasks_count' => fn ($query) => $query->where('status', '!=', 'done')]);
+            $project->loadCount(['activities', 'tasks', 'tasks as open_tasks_count' => fn ($query) => $query->where('status', '!=', 'done')]);
             $tasks = $project->tasks()->where('status', '!=', 'done')
                 ->orderByRaw("CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 WHEN 'low' THEN 2 ELSE 3 END")
                 ->orderBy('due_date')->limit(5)->get();

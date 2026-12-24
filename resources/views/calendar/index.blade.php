@@ -7,7 +7,7 @@
     <section class="min-w-0 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2"><a aria-label="Periode sebelumnya" href="{{ route('calendar.index', ['date' => $previousDate->toDateString(), 'view' => $viewType]) }}" class="grid size-10 place-items-center rounded-lg border border-hairline bg-surface text-subtle hover:text-ink"><i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></a><h2 class="min-w-[180px] text-center text-[15px] font-semibold tracking-tight">{{ $periodStart->locale('id')->translatedFormat($viewType === 'month' ? 'F Y' : 'd M').' – '.$periodEnd->locale('id')->translatedFormat('d M Y') }}</h2><a aria-label="Periode selanjutnya" href="{{ route('calendar.index', ['date' => $nextDate->toDateString(), 'view' => $viewType]) }}" class="grid size-10 place-items-center rounded-lg border border-hairline bg-surface text-subtle hover:text-ink"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i></a></div>
-            <div class="flex rounded-lg border border-hairline bg-surface p-0.5">@foreach(['day' => 'Hari', 'week' => 'Minggu', 'month' => 'Bulan'] as $type => $label)<a href="{{ route('calendar.index', ['date' => $date->toDateString(), 'view' => $type]) }}" class="rounded-md px-3 py-2 text-[13px] font-medium {{ $viewType === $type ? 'bg-sunken text-ink shadow-xs' : 'text-subtle hover:text-ink' }}">{{ $label }}</a>@endforeach</div>
+            <div class="flex rounded-xl border border-hairline bg-sunken p-1">@foreach(['day' => 'Hari', 'week' => 'Minggu', 'month' => 'Bulan'] as $type => $label)<a href="{{ route('calendar.index', ['date' => $date->toDateString(), 'view' => $type]) }}" class="rounded-lg px-3 py-1.5 text-[13px] font-medium {{ $viewType === $type ? 'bg-surface text-ink shadow-[inset_0_1px_0_var(--df-highlight-edge),0_1px_2px_rgb(0_0_0/20%)]' : 'text-subtle hover:text-ink' }}">{{ $label }}</a>@endforeach</div>
         </div>
         @if($conflicts)<x-ui.panel><div class="flex items-start gap-3"><i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-600 dark:text-warning" aria-hidden="true"></i><div><h2 class="font-semibold">Ada {{ count($conflicts) }} benturan agenda</h2><p class="mt-1 text-sm text-subtle">Periksa blok yang waktunya bertumpuk dan ubah jadwal bila perlu.</p><ul class="mt-2 space-y-1">@foreach($conflicts as [$first, $second])<li class="text-xs text-subtle">{{ $first['event']->title }} ↔ {{ $second['event']->title }} · {{ $first['starts_at']->format('d/m H:i') }} · <a class="font-medium text-accent" href="{{ route('calendar.index', ['date' => $first['starts_at']->toDateString(), 'view' => 'day']) }}">Tinjau hari</a></li>@endforeach</ul></div></div></x-ui.panel>@endif
         @if($viewType === 'day')
@@ -24,6 +24,69 @@
                     @endforeach
                 </div>
             </section>
+        @elseif($viewType === 'week')
+            @php($startWorkHour = (int) substr($workSchedule['start'] ?? '09:00', 0, 2))
+            @php($endWorkHour = (int) substr($workSchedule['end'] ?? '17:00', 0, 2))
+            @php($timedItems = collect($dayGroups)->flatten(1)->reject(fn ($item) => $item['event']->all_day))
+            @php($firstHour = min(max(0, $startWorkHour - 1), (int) ($timedItems->min(fn ($item) => (int) $item['starts_at']->format('G')) ?? 23)))
+            @php($lastHour = max(min(23, $endWorkHour + 1), (int) ($timedItems->max(fn ($item) => (int) $item['starts_at']->format('G')) ?? 0)))
+            @php($allDayItems = collect($dayGroups)->map(fn ($items) => collect($items)->where('event.all_day', true)))
+            <ol class="df-panel divide-y divide-hairline border sm:hidden" aria-label="Agenda minggu ini">
+                @foreach($dayGroups as $dayKey => $items)
+                    @php($day = Carbon\CarbonImmutable::parse($dayKey, $timezone))
+                    <li class="flex gap-3 px-4 py-3 {{ $day->isToday() ? 'bg-brand-soft/30' : '' }}">
+                        <a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="w-11 shrink-0 text-center" aria-label="Buka {{ $day->locale('id')->translatedFormat('l, d F') }}"><span class="block text-[11px] font-medium {{ $day->isToday() ? 'text-accent' : 'text-subtle' }}">{{ $day->locale('id')->translatedFormat('D') }}</span><span class="mt-0.5 inline-grid size-8 place-items-center rounded-full font-mono text-sm font-semibold {{ $day->isToday() ? 'bg-brand text-on-brand' : 'text-ink' }}">{{ $day->format('d') }}</span></a>
+                        <div class="min-w-0 flex-1 space-y-1.5 pt-0.5">
+                            @forelse($items as $item)
+                                <a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="block rounded-lg border-l-2 px-2.5 py-1.5 {{ $item['event']->all_day ? 'border-violet-400 bg-violet-50 text-violet-800 dark:bg-highlight-soft dark:text-highlight' : ($item['status'] === 'completed' ? 'border-success bg-emerald-50 text-emerald-800 dark:bg-success-soft dark:text-success' : 'border-brand bg-brand-soft text-accent') }}"><span class="block truncate text-sm font-medium">{{ $item['event']->title }}</span><span class="block font-mono text-[11px] opacity-80">{{ $item['event']->all_day ? 'Sepanjang hari' : $item['starts_at']->format('H:i').'–'.$item['ends_at']->format('H:i') }}</span></a>
+                            @empty
+                                <a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day', 'quick_add' => 'event']) }}" data-create-open="event" data-event-start="{{ $dayKey }}T{{ substr($workSchedule['start'] ?? '09:00', 0, 5) }}" class="flex min-h-9 items-center text-xs text-subtle hover:text-ink">Kosong · <span class="ml-1 text-accent">+ Agenda</span></a>
+                            @endforelse
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
+            <div class="df-panel hidden overflow-x-auto border sm:block" aria-label="Kalender mingguan">
+                <div class="min-w-[760px]">
+                    <div class="sticky top-0 grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-hairline bg-surface">
+                        <div aria-hidden="true"></div>
+                        @foreach($dayGroups as $dayKey => $items)
+                            @php($day = Carbon\CarbonImmutable::parse($dayKey, $timezone))
+                            <div class="flex items-center justify-between gap-2 border-l border-hairline px-3 py-2.5">
+                                <p class="text-xs font-medium {{ $day->isToday() ? 'text-accent' : 'text-subtle' }}">{{ $day->locale('id')->translatedFormat('D') }}</p>
+                                <a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" aria-label="Buka {{ $day->locale('id')->translatedFormat('l, d F') }}" class="inline-flex size-8 items-center justify-center rounded-full font-mono text-sm font-medium {{ $day->isToday() ? 'bg-brand text-on-brand shadow-[0_0_16px_var(--df-glow)]' : 'text-ink hover:bg-hover' }}">{{ $day->format('d') }}</a>
+                            </div>
+                        @endforeach
+                    </div>
+                    @if($allDayItems->flatten(1)->isNotEmpty())
+                        <div class="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-hairline bg-sunken/60">
+                            <div class="px-2 py-2 text-[10px] font-medium uppercase tracking-wider text-subtle">Hari</div>
+                            @foreach($allDayItems as $dayKey => $items)
+                                <div class="space-y-1 border-l border-hairline p-1.5">@foreach($items as $item)<a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="block truncate rounded-md border border-violet-200 bg-violet-50 px-2 py-1 text-[11px] font-medium text-violet-800 dark:border-transparent dark:bg-highlight-soft dark:text-highlight">{{ $item['event']->title }}</a>@endforeach</div>
+                            @endforeach
+                        </div>
+                    @endif
+                    @foreach(range($firstHour, $lastHour) as $hour)
+                        <div class="grid min-h-16 grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-hairline last:border-b-0">
+                            <div class="px-2 pt-1.5 text-right font-mono text-[11px] text-subtle">{{ sprintf('%02d:00', $hour) }}</div>
+                            @foreach($dayGroups as $dayKey => $items)
+                                @php($day = Carbon\CarbonImmutable::parse($dayKey, $timezone))
+                                @php($isWorkHour = in_array($day->dayOfWeekIso, $workSchedule['days'] ?? [1, 2, 3, 4, 5]) && $hour >= $startWorkHour && $hour < $endWorkHour)
+                                @php($hourItems = collect($items)->filter(fn ($item) => ! $item['event']->all_day && (int) $item['starts_at']->format('G') === $hour))
+                                <div data-calendar-drop-date="{{ $dayKey }}" data-calendar-drop-hour="{{ $hour }}" class="group/cell relative space-y-1 border-l border-hairline p-1 transition-colors {{ $isWorkHour ? '' : 'bg-sunken/70' }} {{ $day->isToday() ? 'bg-brand-soft/30' : '' }} [&.is-over]:bg-hover [&.is-over]:outline-2 [&.is-over]:-outline-offset-2 [&.is-over]:outline-dashed [&.is-over]:outline-brand-edge">
+                                    @forelse($hourItems as $item)
+                                        @php($event = $item['event'])
+                                        @php($isMovable = $item['status'] === 'planned')
+                                        <div @if($isMovable) draggable="true" data-calendar-event-id="{{ $event->id }}" data-calendar-event-title="{{ $event->title }}" data-calendar-event-description="{{ $event->description }}" data-calendar-event-start="{{ $item['starts_at']->format('Y-m-d\TH:i') }}" data-calendar-event-end="{{ $item['ends_at']->format('Y-m-d\TH:i') }}" data-calendar-event-timezone="{{ $timezone }}" data-calendar-event-update-url="{{ route('calendar.events.update', $event) }}" data-calendar-event-reschedule-url="{{ route('calendar.events.reschedule', $event) }}" @if($event->recurrence_rule) data-calendar-event-recurring="true" data-calendar-event-original-start="{{ $item['original_start']->utc()->format('Y-m-d H:i:s') }}" @endif @endif class="relative z-[1] rounded-lg border-l-2 px-2 py-1 {{ $item['status'] === 'completed' ? 'border-success bg-emerald-50 text-emerald-800 dark:bg-success-soft dark:text-success' : 'border-brand bg-brand-soft text-accent' }} {{ $isMovable ? 'cursor-grab active:cursor-grabbing' : '' }}"><a draggable="false" href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day']) }}" class="block hover:underline"><span class="block truncate text-[11px] font-semibold">{{ $event->title }}</span><span class="block font-mono text-[10px] opacity-80">{{ $item['starts_at']->format('H:i') }}–{{ $item['ends_at']->format('H:i') }}@if($item['status'] === 'completed') · Selesai @endif</span></a></div>
+                                    @empty
+                                        <a href="{{ route('calendar.index', ['date' => $dayKey, 'view' => 'day', 'quick_add' => 'event', 'hour' => $hour]) }}" data-create-open="event" data-event-start="{{ $dayKey }}T{{ sprintf('%02d:00', $hour) }}" aria-label="Tambah agenda {{ $day->locale('id')->translatedFormat('l') }} {{ sprintf('%02d:00', $hour) }}" class="absolute inset-1 grid place-items-center rounded-md text-xs text-subtle opacity-0 transition hover:bg-hover focus:opacity-100 group-hover/cell:opacity-100"><i class="fa-solid fa-plus" aria-hidden="true"></i></a>
+                                    @endforelse
+                                </div>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
+            </div>
         @elseif($viewType === 'week')
             <div class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-4 xl:grid-cols-7">
                 @foreach($dayGroups as $dayKey => $items)

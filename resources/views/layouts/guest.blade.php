@@ -15,13 +15,13 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="alternate icon" type="image/png" sizes="192x192" href="{{ asset('icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
-    <meta name="theme-color" content="#1b181c">
+    <meta name="theme-color" content="#08080a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
+<body class="min-h-screen bg-canvas bg-[radial-gradient(800px_420px_at_50%_-80px,var(--df-glow),transparent_70%)] bg-no-repeat font-sans text-ink antialiased">
     <div id="df-navigation-progress" class="df-navigation-progress" aria-hidden="true"></div>
     <button type="button" data-theme-toggle aria-label="Aktifkan tema terang" aria-pressed="true" class="fixed right-4 top-4 z-10 grid size-11 place-items-center rounded-xl border border-hairline bg-surface text-ink shadow-sm transition hover:bg-surface-muted" title="Ubah tema">
         <i class="fa-solid fa-sun" aria-hidden="true" data-theme-icon></i><span class="sr-only" data-theme-label>Tema terang</span>

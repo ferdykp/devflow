@@ -121,6 +121,7 @@ test('drag and drop tersimpan dan kegagalan request mengembalikan kartu', async 
   const initialOrder = await notStartedCards.locator('[data-task-status-title]').allTextContents();
   const reordered = page.waitForResponse(response => response.request().method() === 'POST'
     && new URL(response.url()).pathname === '/task-board/reorder' && response.status() === 200);
+  await notStartedCards.first().getByLabel(/^Pilihan tugas /).click();
   await notStartedCards.first().getByRole('button', { name: /Pindahkan .* ke bawah/ }).click();
   await reordered;
   await expect.poll(() => notStartedCards.locator('[data-task-status-title]').allTextContents())

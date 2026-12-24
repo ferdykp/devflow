@@ -8,7 +8,7 @@
 
  @if($section==='overview') @include('projects._section_overview')
  @else
-  @if($section!=='tasks')<div class="df-section-header [display:flex] [align-items:end] [justify-content:space-between] [gap:20px] [margin-bottom:22px] max-[650px]:[align-items:start] max-[650px]:[flex-direction:column]"><div><p class="df-kicker [text-transform:uppercase] [color:#757983] [font-size:10px] [letter-spacing:.15em] [font-weight:750] [margin-bottom:12px]">{{ $project->name }}</p><h2 class="df-section-title [font-size:24px] [letter-spacing:-.045em] [line-height:1.3] [font-weight:650]" id="current-section-heading">{{ ['backlog'=>'Ide nanti', 'milestones'=>'Tahapan', 'scope'=>'Cakupan', 'prd'=>'Dokumen', 'github'=>'GitHub', 'settings'=>'Pengaturan', 'activity'=>'Aktivitas', 'notes'=>'Catatan', 'resume'=>'Lanjutkan'][$section] ?? ucfirst($section) }}</h2></div></div>@endif
+  @if($section!=='tasks')<div class="df-section-header [display:flex] [align-items:end] [justify-content:space-between] [gap:20px] [margin-bottom:22px] max-[650px]:[align-items:start] max-[650px]:[flex-direction:column]"><div><p class="df-kicker mb-1.5 text-xs font-medium text-subtle">{{ $project->name }}</p><h2 class="df-section-title text-2xl font-semibold leading-tight tracking-[-.035em]" id="current-section-heading">{{ ['backlog'=>'Ide nanti', 'milestones'=>'Tahapan', 'scope'=>'Cakupan', 'prd'=>'Dokumen', 'github'=>'GitHub', 'settings'=>'Pengaturan', 'activity'=>'Aktivitas', 'notes'=>'Catatan', 'resume'=>'Lanjutkan'][$section] ?? ucfirst($section) }}</h2></div></div>@endif
   @include('projects._section_'.$section)
  @endif
  </section></div>

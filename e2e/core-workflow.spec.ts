@@ -69,7 +69,7 @@ test('project lifecycle, task views, resume and focus', async ({ page }) => {
 
   await page.goto('/dashboard');
   await expect(page.getByText(`E2E Task ${nonce}`, { exact: true }).first()).toBeVisible();
-  await page.getByRole('button', { name: 'Fokus hari ini' }).first().click();
+  await page.getByRole('button', { name: 'Jadikan prioritas' }).first().click();
   await expect(page.getByText('1/3 dipilih')).toBeVisible();
 });
 
