@@ -11,9 +11,10 @@ class ImportSelfnoteNotes extends Command
 {
     protected $signature = 'devflow:import-selfnote
         {email : Email of the DevFlow user who will own the notes}
-        {--url=https://selfnote.fdevsite.cloud/api/portfolio-notes : Selfnote published notes endpoint}';
+        {--url=https://selfnote.fdevsite.cloud/api/portfolio-notes : Selfnote published notes endpoint}
+        {--file= : JSON export of selfnote notes to read instead of the endpoint; only notes with status "published" get published}';
 
-    protected $description = 'Import published selfnote notes as published DevFlow personal notes';
+    protected $description = 'Import selfnote notes as DevFlow personal notes, published ones as published';
 
     public function handle(): int
     {
@@ -24,11 +25,15 @@ class ImportSelfnoteNotes extends Command
             return self::FAILURE;
         }
 
-        $response = Http::acceptJson()->timeout(30)->get((string) $this->option('url'));
-        $posts = $response->successful() ? $response->json() : null;
+        if ($file = $this->option('file')) {
+            $posts = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+        } else {
+            $response = Http::acceptJson()->timeout(30)->get((string) $this->option('url'));
+            $posts = $response->successful() ? $response->json() : null;
+        }
         $posts = is_array($posts) && array_is_list($posts) ? $posts : ($posts['data'] ?? null);
         if (! is_array($posts)) {
-            $this->error('Selfnote endpoint did not return a list of notes.');
+            $this->error('Selfnote source did not return a list of notes.');
 
             return self::FAILURE;
         }
@@ -51,7 +56,8 @@ class ImportSelfnoteNotes extends Command
                 'title' => mb_substr($title, 0, 200),
                 'content' => HtmlToMarkdown::convert($post['content'] ?? null),
                 'tags' => $this->tags($post['tags'] ?? null),
-                'published_at' => $createdAt,
+                // the endpoint only serves published notes, so a missing status means published
+                'published_at' => ($post['status'] ?? 'published') === 'published' ? $createdAt : null,
                 'created_at' => $createdAt,
                 'updated_at' => $post['updated_at'] ?? $createdAt,
             ]);

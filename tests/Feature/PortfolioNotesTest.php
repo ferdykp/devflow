@@ -75,6 +75,24 @@ class PortfolioNotesTest extends TestCase
         $this->assertSame('2025-05-06 07:08:09', $note->created_at->toDateTimeString());
     }
 
+    public function test_selfnote_import_from_file_keeps_drafts_unpublished(): void
+    {
+        $owner = User::factory()->create();
+        $file = tempnam(sys_get_temp_dir(), 'selfnote');
+        file_put_contents($file, json_encode([
+            ['title' => 'Draf', 'content' => '<p>isi</p>', 'status' => 'draft', 'created_at' => '2025-05-06T07:08:09.000000Z'],
+            ['title' => 'Terbit', 'content' => '<p>isi</p>', 'status' => 'published', 'created_at' => '2025-05-06T07:08:09.000000Z'],
+        ]));
+        Http::fake();
+
+        $this->artisan('devflow:import-selfnote', ['email' => $owner->email, '--file' => $file])->expectsOutputToContain('Imported 2')->assertSuccessful();
+        unlink($file);
+
+        Http::assertNothingSent();
+        $this->assertNull($owner->personalNotes()->where('title', 'Draf')->sole()->published_at);
+        $this->assertSame('2025-05-06 07:08:09', $owner->personalNotes()->where('title', 'Terbit')->sole()->published_at->toDateTimeString());
+    }
+
     public function test_selfnote_import_fails_for_unknown_user(): void
     {
         Http::fake();
