@@ -16,7 +16,7 @@ class PersonalNote extends Model
 
     protected function casts(): array
     {
-        return ['tags' => 'array', 'is_pinned' => 'boolean', 'archived_at' => 'datetime'];
+        return ['tags' => 'array', 'is_pinned' => 'boolean', 'archived_at' => 'datetime', 'published_at' => 'datetime'];
     }
 
     public function owner(): BelongsTo

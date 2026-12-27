@@ -9,6 +9,10 @@ return [
         'private_key' => env('GITHUB_APP_PRIVATE_KEY'),
     ],
 
+    'portfolio' => [
+        'owner_email' => env('PORTFOLIO_OWNER_EMAIL'),
+    ],
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),

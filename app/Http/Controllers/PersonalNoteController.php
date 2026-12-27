@@ -66,6 +66,10 @@ class PersonalNoteController extends Controller
             $data['archived_at'] = $data['archived'] ? now() : null;
             unset($data['archived']);
         }
+        if (array_key_exists('published', $data)) {
+            $data['published_at'] = $data['published'] ? ($noteModel->published_at ?? now()) : null;
+            unset($data['published']);
+        }
         if (! empty($data['task_id'])) {
             $this->accessibleTask($request, (int) $data['task_id']);
         }
@@ -84,6 +88,7 @@ class PersonalNoteController extends Controller
                     'id' => $noteModel->id,
                     'is_pinned' => $noteModel->is_pinned,
                     'archived' => $noteModel->archived_at !== null,
+                    'published' => $noteModel->published_at !== null,
                 ],
             ]);
         }
@@ -111,6 +116,7 @@ class PersonalNoteController extends Controller
             'learning_lesson_id' => ['sometimes', 'nullable', 'integer'],
             'is_pinned' => ['sometimes', 'boolean'],
             'archived' => ['sometimes', 'boolean'],
+            'published' => ['sometimes', 'boolean'],
         ];
     }
 

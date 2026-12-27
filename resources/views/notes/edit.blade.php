@@ -30,6 +30,8 @@
                 <x-ui.field label="Tag, pisahkan dengan koma" name="tags_input" :value="implode(', ', $note->tags ?? [])" data-note-field />
                 <input type="hidden" name="is_pinned" value="0">
                 <label class="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" name="is_pinned" value="1" @checked($note->is_pinned) data-note-field>Sematkan catatan</label>
+                <input type="hidden" name="published" value="0">
+                <label class="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" name="published" value="1" @checked($note->published_at) data-note-field>Tampilkan di portfolio (publik)</label>
             </div>
         </x-ui.panel>
         <x-ui.panel>
